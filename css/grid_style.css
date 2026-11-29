@@ -20,7 +20,7 @@
 
 .grid-item {
     position: relative;
-    background: var(--tile);
+    background: var(--kafelek-bg);
     color: white;
     border-radius: 10px;
     font-size: 1.2rem;
@@ -29,8 +29,8 @@
     flex-direction: row;
     justify-content: center;
     align-items: center;
-    border: 1px solid var(--settings-bg);
-    box-shadow: 0 4px 6px var(--bg);
+    border: 1px solid var(--kafelek-border);
+    box-shadow: 0 4px 6px var(--kafelek-shadow);
     
     /* pod Safari */
     min-width: 0;

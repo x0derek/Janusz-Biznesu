@@ -20,7 +20,7 @@
 .stan-etykieta {
     font-size: 1.5rem;
     letter-spacing: 0.8px;
-    color: var(--label-text);
+    color: var(--etykieta);
     font-weight: 600;
     line-height: 1;
 }
@@ -37,27 +37,27 @@
 }
 
 .stan-status.pozytywny {
-    background: var(--green)33;
-    color: var(--gielda-buy-button);
-    border: 1px solid var(--gielda-buy-button)4d;
+    background: var(--pozytywny-bg);
+    color: var(--pozytywny);
+    border: 1px solid var(--pozytywny-border);
 }
 
 .stan-status.pozytywny::before {
     content: "+ ";
-    color: var(--gielda-buy-button);
+    color: var(--pozytywny);
     font-weight: bold;
 }
 
 .stan-status.pozytywny::after {
     content: " ↑";
-    color: var(--gielda-buy-button);
+    color: var(--pozytywny);
     font-weight: bold;
 }
 
 .stan-status.negatywny {
-    background: var(--balans-negative-bg);
-    color: var(--red);
-    border: 1px solid var(--balans-negative-border);
+    background: var(--negatywny-bg);
+    color: var(--negatywny);
+    border: 1px solid var(--negatywny-border);
 }
 
 .stan-status.negatywny::before {
@@ -68,14 +68,14 @@
 
 .stan-status.negatywny::after {
     content: " ↓";
-    color: var(--red);
+    color: var(--negatywny);
     font-weight: bold;
 }
 
 .balans-wartosc {
     font-size: 2rem;
     font-weight: 800;
-    color: var(--white);
+    color: var(--biały);
     letter-spacing: -0.5px;
     white-space: nowrap;
     display: flex;
@@ -86,7 +86,7 @@
 
 .balans-wartosc .waluta {
     font-size: 1.3rem;
-    color: var(--gielda-buy-button);
+    color: var(--pozytywny);
     font-weight: 700;
     margin-left: 4px;
 }

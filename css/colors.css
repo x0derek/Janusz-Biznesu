@@ -1,24 +1,54 @@
 :root{
+    /* WSZYSTKO */
+    --etykieta: #cbd5e0;
+    --biały: #ffffff;
+
+    --przycisk: #cbd5e0;
+    --przycisk-bg: #ffffff1a;
+    --przycisk-border: #ffffff33;
+    --przycisk-hover-bg: #ffffff40;
+    --przycisk-active-bg: #487ebb;
+    --przycisk-active-border: #3182ce;
+    --przycisk-active-shadow: #3182ce66;
+
+    --input-bg: #1a202c;
+    --input-border: #4a5568;
+    --input-focus: #48bb78;
+
+    --zdjecie-border: #ffffff44;
+
+    /* BALANS */
+    --pozytywny-bg: #48bb7833;
+    --pozytywny: #48bb78;
+    --pozytywny-border:#48bb784d;
+
+    --negatywny-bg: #e4575733;
+    --negatywny: #f56565;
+    --negatywny-border: #993b3b4d;
+
+    /* BANK */
+
+    /* GIEŁDA */
+    --info: #a0aec0;
+
+    --kup-bg: #48bb78;
+    --kup-border: #38a169;
+    --kup-hover-shadow: #48bb784d;
+
+    --sprzedaj-bg: #f56565;
+    --sprzedaj-border: #e53e3e;
+    --sprzedaj-hover-shadow: #f565654d;
+
+    /* PRACOWNICY */
+    --pracownik-bg-parzysty: #314b70a8;
+
+    /* UŻYTKOWNIK */
+
+    /* KAFELKI */
+    --kafelek-bg: #2a4365a8;
+    --kafelek-border: #ffffff1a;
+    --kafelek-shadow: #00000033;
+
+    /* STRONA */
     --bg: #151515;
-    --tile: #2a4365a8;
-    --settings-bg: #ffffff1a;
-    --settings-border: #ffffff33;
-    --settings-active: #ffffff40;
-    --image-border: #ffffff44;
-    --label-text: #cbd5e0;
-    --employee-bg-even: #314b70a8;
-    --white: #ffffff;
-    --gielda-buttons: #487ebb;
-    --gielda-buttons-border: #3182ce;
-    --gielda-user-info: #a0aec0;
-    --trade-input: #1a202c;
-    --trade-input-border: #4a5568;
-    --green: #48bb78;
-    --gielda-buy-button-border: #38a169;
-    --gielda-buy-button-hover: #48bb784d;
-    --red: #f56565;
-    --gielda-sell-button-border: #e53e3e;
-    --gielda-sell-button-hover: #f565654d;
-    --balans-negative-bg: #e4575733;
-    --balans-negative-border: #993b3b4d;
 }
