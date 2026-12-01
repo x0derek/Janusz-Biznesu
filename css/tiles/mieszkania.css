@@ -1,0 +1,154 @@
+@import url('../colors.css');
+.mieszkania {
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 10px;
+    min-height: 0;
+    box-sizing: border-box; 
+}
+
+.mieszkanie {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 15px;
+    gap: 15px;
+    width: 100%;
+}
+
+.mieszkanie img {
+    width: 60px;
+    height: 60px;
+    border-radius: 10px;
+    object-fit: contain;
+    border: 2px solid var(--zdjecie-border);
+    -webkit-user-drag: none; /* Pod safari (wyłacza przeciąganie obrazka) */
+}
+
+.mieszkanie-info {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    flex-grow: 1;
+}
+
+.mieszkanie-nazwa {
+    font-size: 1.8rem;
+    font-weight: bold;
+}
+
+.mieszkanie-poziom {
+    font-size: 1.2rem;
+    color: var(--etykieta);
+    font-weight: normal;
+}
+
+.mieszkanie-ustawienia {
+    -webkit-appearance: none; /* Pod safari (wyłącza styl przycisków) */
+    appearance: none;
+    background: var(--przycisk-bg);
+    color: var(--przycisk);
+    border: 1px solid var(--przycisk-border);
+    border-radius: 50%;
+    width: 50px;
+    height: 50px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    font-size: 2rem;
+    transition: background 0.2s ease, transform 0.1s ease;
+}
+
+.mieszkanie-ustawienia:hover{
+    background: var(--przycisk-hover-bg);
+    color: var(--biały);
+}
+
+.mieszkanie-ustawienia:active {
+    transform: scale(0.95);
+    background: var(--przycisk-active-bg);
+}
+
+.mieszkanie:nth-child(even){
+    background-color: var(--mieszkanie-bg-parzysty);
+}
+
+@media (max-width: 880px) {
+    .mieszkanie img {
+        width: 50px;
+        height: 50px;
+    }
+
+    .mieszkanie-nazwa {
+        font-size: 1.4rem;
+    }
+
+    .mieszkanie-poziom {
+        font-size: 1rem;
+    }
+
+    .mieszkanie-ustawienia {
+        width: 40px;
+        height: 40px;
+        font-size: 1.5rem;
+    }
+}
+
+@media (max-width: 730px) {
+    .mieszkanie img {
+        width: 40px;
+        height: 40px;
+    }
+
+    .mieszkanie-nazwa {
+        font-size: 1.3rem;
+    }
+
+    .mieszkanie-ustawienia {
+        width: 35px;
+        height: 35px;
+        font-size: 1.3rem;
+    }
+}
+
+@media (max-height: 670px) {
+    .mieszkanie img {
+        width: 40px;
+        height: 40px;
+    }
+
+    .mieszkanie-nazwa {
+        font-size: 1.3rem;
+    }
+
+    .mieszkanie-ustawienia {
+        width: 35px;
+        height: 35px;
+        font-size: 1.3rem;
+    }
+}
+
+@media (max-height: 400px) {
+    .mieszkanie img {
+        width: 40px;
+        height: 40px;
+    }
+
+    .mieszkanie-nazwa {
+        font-size: 1rem;
+    }
+
+    .mieszkanie-poziom {
+        font-size: 0.8rem;
+    }
+
+    .mieszkanie-ustawienia {
+        width: 35px;
+        height: 35px;
+        font-size: 1.3rem;
+    }
+}

@@ -39,10 +39,33 @@
     --sprzedaj-border: #e53e3e;
     --sprzedaj-hover-shadow: #f565654d;
 
+    /* MIESZKANIA */
+    --mieszkanie-bg-parzysty: #314b70a8;
+
     /* PRACOWNICY */
     --pracownik-bg-parzysty: #314b70a8;
 
     /* UŻYTKOWNIK */
+
+    /* WYDARZENIA */
+    --ilosc-wydarzen-bg: #bb804833;
+    --ilosc-wydarzen: #bb8948;
+    --ilosc-wydarzen-border:#bb89484d;
+
+    --wydarzenie-mieszkanie-bg: #e4575733;
+    --wydarzenie-mieszkanie: #f56565;
+
+    --wydarzenie-pracownik-bg: #57e4e433;
+    --wydarzenie-pracownik: #65e4f5;
+
+    --wydarzenie-gielda-bg: #57e45e33;
+    --wydarzenie-gielda: #65f565;
+
+    --wydarzenie-bank-bg: #e4e25733;
+    --wydarzenie-bank: #f5f365;
+
+    --wydarzenie-ksiegowy-bg: #e4b35733;
+    --wydarzenie-ksiegowy: rgb(240, 178, 45);
 
     /* KAFELKI */
     --kafelek-bg: #2a4365a8;
