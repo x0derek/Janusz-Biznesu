@@ -65,7 +65,9 @@
     --wydarzenie-bank: #f5f365;
 
     --wydarzenie-ksiegowy-bg: #e4b35733;
-    --wydarzenie-ksiegowy: rgb(240, 178, 45);
+    --wydarzenie-ksiegowy: #f0b22d;
+
+    --rozdzielacz: #ffffff33;
 
     /* KAFELKI */
     --kafelek-bg: #2a4365a8;
