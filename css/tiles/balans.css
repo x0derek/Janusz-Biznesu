@@ -1,4 +1,5 @@
 @import url('../colors.css');
+
 .balans {
     display: flex;
     flex-direction: column;
@@ -6,8 +7,9 @@
     align-items: center;
     width: 100%;
     height: 100%;
-    padding: 12px 16px;
-    gap: 10px;
+    padding: clamp(6px, 1.5vh, 12px) clamp(8px, 2vw, 16px);
+    gap: clamp(2px, 1.7vh, 10px);
+    box-sizing: border-box;
 }
 
 .stan-konta {
@@ -15,10 +17,11 @@
     justify-content: space-between;
     align-items: center;
     width: 100%;
+    gap: clamp(4px, 1vw, 10px);
 }
 
 .stan-etykieta {
-    font-size: 1.5rem;
+    font-size: clamp(1rem, min(2.8vw, 4vh), 1.5rem);
     letter-spacing: 0.8px;
     color: var(--etykieta);
     font-weight: 600;
@@ -26,14 +29,15 @@
 }
 
 .stan-status {
-    font-size: 0.9rem;
-    padding: 6px 12px;
+    font-size: clamp(0.6rem, min(1.7vw, 2.4vh), 0.9rem);
+    padding: clamp(3px, 0.7vh, 6px) clamp(6px, 1.4vw, 12px);
     border-radius: 20px;
     font-weight: 600;
     display: inline-flex;
     align-items: center;
     justify-content: center;
     line-height: 1;
+    white-space: nowrap;
 }
 
 .stan-status.pozytywny {
@@ -73,7 +77,7 @@
 }
 
 .balans-wartosc {
-    font-size: 2rem;
+    font-size: clamp(1.3rem, min(3.8vw, 5.3vh), 2rem);
     font-weight: 800;
     color: var(--biały);
     letter-spacing: -0.5px;
@@ -85,89 +89,8 @@
 }
 
 .balans-wartosc .waluta {
-    font-size: 1.3rem;
+    font-size: clamp(0.9rem, min(2.5vw, 3.5vh), 1.3rem);
     color: var(--pozytywny);
     font-weight: 700;
     margin-left: 4px;
-}
-
-@media (max-width: 850px) {
-    .balans {
-        gap: 9px;
-    }
-    .stan-etykieta{
-        font-size: 1.35rem;
-    }
-    .stan-status{
-        font-size: 0.75rem;
-        padding: 4px 9px;
-    }
-    .balans-wartosc{
-        font-size: 1.7rem;
-    }
-}
-
-@media (max-width: 750px) {
-    .balans {
-        gap: 8px;
-    }
-    .stan-etykieta{
-        font-size: 1.2rem;
-    }
-    .stan-status{
-        padding: 3px 6px;
-    }
-    .balans-wartosc{
-        font-size: 1.5rem;
-    }
-}
-
-@media (max-height: 600px) {
-    .balans {
-        gap: 5px;
-    }
-    .stan-etykieta{
-        font-size: 1.2rem;
-    }
-    .stan-status{
-        font-size: 0.6rem;
-        padding: 3px 6px;
-    }
-    .balans-wartosc{
-        font-size: 1.5rem;
-    }
-}
-
-@media (max-width: 410px){
-    .stan-status{
-        font-size: 0.7rem;
-    }
-}
-
-@media (max-width: 400px) {
-    .balans {
-        gap: 5px;
-    }
-    .stan-etykieta{
-        font-size: 1rem;
-    }
-    .balans-wartosc{
-        font-size: 1.3rem;
-    }
-}
-
-@media (max-height: 380px) {
-    .balans {
-        gap: 0px;
-    }
-    .stan-etykieta{
-        font-size: 1rem;
-    }
-    .stan-status{
-        font-size: 0.5rem;
-        padding: 3px 6px;
-    }
-    .balans-wartosc{
-        font-size: 1.3rem;
-    }
 }

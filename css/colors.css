@@ -46,6 +46,10 @@
     --pracownik-bg-parzysty: #314b70a8;
 
     /* UŻYTKOWNIK */
+    --pasek-poziomu-bg: #cbd5e0;
+    --pasek-poziomu-border: #cbd5e0;
+
+    --wypelnienie-poziomu-bg: #2458c9c7;
 
     /* WYDARZENIA */
     --ilosc-wydarzen-bg: #bb804833;

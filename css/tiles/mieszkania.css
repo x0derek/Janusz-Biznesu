@@ -1,31 +1,36 @@
 @import url('../colors.css');
+
 .mieszkania {
     overflow-y: auto;
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: flex-start;
-    gap: 10px;
+    gap: clamp(4px, 1.2vh, 10px);
     min-height: 0;
-    box-sizing: border-box; 
+    box-sizing: border-box;
 }
 
 .mieszkanie {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding: 15px;
-    gap: 15px;
+    padding: clamp(8px, min(1.5vw, 2vh), 15px);
+    gap: clamp(8px, min(1.5vw, 2vh), 15px);
     width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
 }
 
 .mieszkanie img {
-    width: 60px;
-    height: 60px;
+    width: clamp(40px, min(6vw, 6vh), 60px);
+    height: clamp(40px, min(6vw, 6vh), 60px);
+    aspect-ratio: 1 / 1;
+    flex-shrink: 0;
     border-radius: 10px;
     object-fit: contain;
     border: 2px solid var(--zdjecie-border);
-    -webkit-user-drag: none; /* Pod safari (wyłacza przeciąganie obrazka) */
+    -webkit-user-drag: none;
 }
 
 .mieszkanie-info {
@@ -33,37 +38,47 @@
     flex-direction: column;
     justify-content: center;
     flex-grow: 1;
+    min-width: 0;
 }
 
 .mieszkanie-nazwa {
-    font-size: 1.8rem;
+    font-size: clamp(1rem, min(2.6vw, 3.1vh), 1.8rem);
     font-weight: bold;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
 }
 
 .mieszkanie-poziom {
-    font-size: 1.2rem;
+    font-size: clamp(0.8rem, min(1.8vw, 2.5vh), 1.2rem);
     color: var(--etykieta);
     font-weight: normal;
+    white-space: nowrap;
 }
 
 .mieszkanie-ustawienia {
-    -webkit-appearance: none; /* Pod safari (wyłącza styl przycisków) */
+    -webkit-appearance: none;
     appearance: none;
     background: var(--przycisk-bg);
     color: var(--przycisk);
     border: 1px solid var(--przycisk-border);
     border-radius: 50%;
-    width: 50px;
-    height: 50px;
+    width: clamp(35px, min(4.5vw, 5vh), 50px);
+    height: clamp(35px, min(4.5vw, 5vh), 50px);
+    aspect-ratio: 1 / 1;
+    flex-shrink: 0;
+    padding: 0;
     display: flex;
     justify-content: center;
     align-items: center;
     cursor: pointer;
-    font-size: 2rem;
+    font-size: clamp(1.3rem, min(2.7vw, 3.2vh), 2rem);
+    line-height: 1;
+    touch-action: manipulation;
     transition: background 0.2s ease, transform 0.1s ease;
 }
 
-.mieszkanie-ustawienia:hover{
+.mieszkanie-ustawienia:hover {
     background: var(--przycisk-hover-bg);
     color: var(--biały);
 }
@@ -73,82 +88,6 @@
     background: var(--przycisk-active-bg);
 }
 
-.mieszkanie:nth-child(even){
+.mieszkanie:nth-child(even) {
     background-color: var(--mieszkanie-bg-parzysty);
-}
-
-@media (max-width: 880px) {
-    .mieszkanie img {
-        width: 50px;
-        height: 50px;
-    }
-
-    .mieszkanie-nazwa {
-        font-size: 1.4rem;
-    }
-
-    .mieszkanie-poziom {
-        font-size: 1rem;
-    }
-
-    .mieszkanie-ustawienia {
-        width: 40px;
-        height: 40px;
-        font-size: 1.5rem;
-    }
-}
-
-@media (max-width: 730px) {
-    .mieszkanie img {
-        width: 40px;
-        height: 40px;
-    }
-
-    .mieszkanie-nazwa {
-        font-size: 1.3rem;
-    }
-
-    .mieszkanie-ustawienia {
-        width: 35px;
-        height: 35px;
-        font-size: 1.3rem;
-    }
-}
-
-@media (max-height: 670px) {
-    .mieszkanie img {
-        width: 40px;
-        height: 40px;
-    }
-
-    .mieszkanie-nazwa {
-        font-size: 1.3rem;
-    }
-
-    .mieszkanie-ustawienia {
-        width: 35px;
-        height: 35px;
-        font-size: 1.3rem;
-    }
-}
-
-@media (max-height: 400px) {
-    .mieszkanie img {
-        width: 40px;
-        height: 40px;
-    }
-
-    .mieszkanie-nazwa {
-        font-size: 1rem;
-    }
-
-    .mieszkanie-poziom {
-        font-size: 0.8rem;
-    }
-
-    .mieszkanie-ustawienia {
-        width: 35px;
-        height: 35px;
-        font-size: 1.3rem;
-    }
 }

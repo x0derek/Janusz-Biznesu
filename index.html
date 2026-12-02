@@ -27,11 +27,19 @@
     <section id="strona-glowna">
         <div class="grid-container">
             <!-- uzytkownik -->
+            <!-- TRZEBA DODAC PASEK LVLA -->
             <div class="grid-item uzytkownik">
                 <img src="obrazy/pracownicy/w-man-brown.svg" alt="uzytkownik_pp">
                 <div class="uzytkownik-info">
-                    <div class="uzytkownik-nazwa">Janusz Karaś</div>
-                    <div class="uzytkownik-poziom">Poziom: <span id="player-level">1</span></div>
+                    <div class="uzytkownik-info-text">
+                        <div class="uzytkownik-nazwa">Janusz Karaś</div>
+                        <div class="uzytkownik-poziom"><span id="poziom-tekst">Poziom: </span><span
+                                id="player-level">1</span>
+                        </div>
+                    </div>
+                    <div id="pasek-poziomu">
+                        <div id="wypelnienie-poziomu"></div>
+                    </div>
                 </div>
                 <button class="uzytkownik-ustawienia" name="setting">⚙️</button>
             </div>
@@ -141,52 +149,52 @@
                         <option>EUR</option>
                         <option>USD</option>
                     </select>
-                </dialog>
-                <div class="popup-wiersz">
-                    <label for="ustaw-tempo">Tempo giełdy</label>
-                    <select id="ustaw-tempo" class="popup-input">
-                        <option>Wolne</option>
-                        <option selected>Normalne</option>
-                        <option>Szybkie</option>
-                    </select>
-                </div>
-                <div class="popup-wiersz">
-                    <span>Potwierdzaj transakcje</span>
-                    <label class="przelacznik">
-                        <input type="checkbox" checked>
-                        <span class="przelacznik-suwak"></span>
-                    </label>
-                </div>
-            </section>
+    </dialog>
+    <div class="popup-wiersz">
+        <label for="ustaw-tempo">Tempo giełdy</label>
+        <select id="ustaw-tempo" class="popup-input">
+            <option>Wolne</option>
+            <option selected>Normalne</option>
+            <option>Szybkie</option>
+        </select>
+    </div>
+    <div class="popup-wiersz">
+        <span>Potwierdzaj transakcje</span>
+        <label class="przelacznik">
+            <input type="checkbox" checked>
+            <span class="przelacznik-suwak"></span>
+        </label>
+    </div>
+    </section>
 
-            <section class="popup-sekcja">
-                <h3 class="popup-naglowek">Wygląd</h3>
-                <div class="popup-wiersz">
-                    <label for="ustaw-motyw">Motyw</label>
-                    <select id="ustaw-motyw" class="popup-input">
-                        <option>Granatowy</option>
-                        <option>Ciemny</option>
-                        <option>Jasny</option>
-                    </select>
-                </div>
-                <div class="popup-wiersz">
-                    <span>Animacje</span>
-                    <label class="przelacznik">
-                        <input type="checkbox" checked>
-                        <span class="przelacznik-suwak"></span>
-                    </label>
-                </div>
-            </section>
-
-            <section class="popup-sekcja">
-                <h3 class="popup-naglowek">Dane</h3>
-                <div class="popup-wiersz">
-                    <span>Reset gry</span>
-                    <button class="popup-przycisk popup-przycisk--groza">Resetuj</button>
-                </div>
-            </section>
-
+    <section class="popup-sekcja">
+        <h3 class="popup-naglowek">Wygląd</h3>
+        <div class="popup-wiersz">
+            <label for="ustaw-motyw">Motyw</label>
+            <select id="ustaw-motyw" class="popup-input">
+                <option>Granatowy</option>
+                <option>Ciemny</option>
+                <option>Jasny</option>
+            </select>
         </div>
+        <div class="popup-wiersz">
+            <span>Animacje</span>
+            <label class="przelacznik">
+                <input type="checkbox" checked>
+                <span class="przelacznik-suwak"></span>
+            </label>
+        </div>
+    </section>
+
+    <section class="popup-sekcja">
+        <h3 class="popup-naglowek">Dane</h3>
+        <div class="popup-wiersz">
+            <span>Reset gry</span>
+            <button class="popup-przycisk popup-przycisk--groza">Resetuj</button>
+        </div>
+    </section>
+
+    </div>
     </div>
 </body>
 

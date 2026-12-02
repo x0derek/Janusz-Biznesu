@@ -1,6 +1,7 @@
 @import url('../colors.css');
+
 .bank {
-    padding: 5px;
+    padding: clamp(3px, 0.6vh, 5px);
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -17,15 +18,14 @@
     max-height: 100%;
     object-fit: contain;
     display: block;
+    min-height: 0;
 }
 
-.bank-etykieta{
+.bank-etykieta {
     margin-top: 3%;
-    font-size: 1.5rem;
+    font-size: clamp(1rem, min(2.8vw, 4vh), 1.5rem);
     letter-spacing: 0.8px;
     color: var(--etykieta);
     font-weight: 600;
     line-height: 1;
 }
-
-/* CALA RESPONSYWNOSC DO ZROBIENIA I WSM TO CALA RESZTA JESZCZE!! */
