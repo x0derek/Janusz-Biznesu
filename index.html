@@ -17,7 +17,8 @@
 
     <script type="module" src="js/pieniadze.js"></script>
     <script type="module" src="js/pracownicy.js"></script>
-    <script type="module" src="js/popup.js"></script>
+    <script type="module" src="js/mieszkania.js"></script>
+    <script type="module" src="js/popupy/uzytkownik-popup.js"></script>
     <script type="module" src="js/gielda.js"></script>
     <title>Janusz_Biznesu</title>
 </head>
@@ -49,72 +50,8 @@
             <div class="grid-item ksiegowy">ZADANIA</div>
 
             <!-- lista pracownikow -->
-            <!-- w tym divie aby zablokowac dodaj to id="pracownicy-kontener" -->
-            <div class="grid-item pracownicy">
-                <div class="pracownik">
-                    <img src="obrazy/pracownicy/b-woman-ginger.svg" alt="pracownik_pp">
-                    <div class="pracownik-info">
-                        <div class="pracownik-nazwa">Amanda Ryc</div>
-                        <div class="pracownik-poziom">Poziom: 2</div>
-                    </div>
-                    <button class="pracownik-ustawienia">⚙️</button>
-                </div>
-                <div class="pracownik">
-                    <img src="obrazy/pracownicy/b-woman-ginger.svg" alt="pracownik_pp">
-                    <div class="pracownik-info">
-                        <div class="pracownik-nazwa">Amanda Ryc</div>
-                        <div class="pracownik-poziom">Poziom: 2</div>
-                    </div>
-                    <button class="pracownik-ustawienia">⚙️</button>
-                </div>
-                <div class="pracownik">
-                    <img src="obrazy/pracownicy/b-woman-ginger.svg" alt="pracownik_pp">
-                    <div class="pracownik-info">
-                        <div class="pracownik-nazwa">Amanda Ryc</div>
-                        <div class="pracownik-poziom">Poziom: 2</div>
-                    </div>
-                    <button class="pracownik-ustawienia">⚙️</button>
-                </div>
-                <div class="pracownik">
-                    <img src="obrazy/pracownicy/b-woman-ginger.svg" alt="pracownik_pp">
-                    <div class="pracownik-info">
-                        <div class="pracownik-nazwa">Amanda Ryc</div>
-                        <div class="pracownik-poziom">Poziom: 2</div>
-                    </div>
-                    <button class="pracownik-ustawienia">⚙️</button>
-                </div>
-                <div class="pracownik">
-                    <img src="obrazy/pracownicy/b-woman-ginger.svg" alt="pracownik_pp">
-                    <div class="pracownik-info">
-                        <div class="pracownik-nazwa">Amanda Ryc</div>
-                        <div class="pracownik-poziom">Poziom: 2</div>
-                    </div>
-                    <button class="pracownik-ustawienia">⚙️</button>
-                </div>
-                <div class="pracownik">
-                    <img src="obrazy/pracownicy/b-woman-ginger.svg" alt="pracownik_pp">
-                    <div class="pracownik-info">
-                        <div class="pracownik-nazwa">Amanda Ryc</div>
-                        <div class="pracownik-poziom">Poziom: 2</div>
-                    </div>
-                    <button class="pracownik-ustawienia">⚙️</button>
-                </div>
-                <div class="pracownik">
-                    <img src="obrazy/pracownicy/b-woman-ginger.svg" alt="pracownik_pp">
-                    <div class="pracownik-info">
-                        <div class="pracownik-nazwa">Amanda Ryc</div>
-                        <div class="pracownik-poziom">Poziom: 2</div>
-                    </div>
-                    <button class="pracownik-ustawienia">⚙️</button>
-                </div>
-                <div class="pracownik">
-                    <img src="obrazy/pracownicy/b-woman-ginger.svg" alt="pracownik_pp">
-                    <div class="pracownik-info">
-                        <div class="pracownik-nazwa">Amanda Ryc</div>
-                        <div class="pracownik-poziom">Poziom: 2</div>
-                    </div>
-                    <button class="pracownik-ustawienia">⚙️</button>
-                </div>
+            <div class="grid-item pracownicy" id="pracownicy-kontener">
+                <div class="pracownicy-blokada" aria-label="Pracownicy odblokują się na poziomie 2">🔒</div>
             </div>
 
             <!-- gielda -->
@@ -150,63 +87,7 @@
             </div>
 
             <!-- mieszkania -->
-            <div class="grid-item mieszkania">
-                <div class="mieszkanie">
-                    <img src="obrazy/mieszkania/mieszkanie.svg" alt="mieszkanie_pp">
-                    <div class="mieszkanie-info">
-                        <div class="mieszkanie-nazwa">Kawalerka</div>
-                        <div class="mieszkanie-poziom">Standard: 1</div>
-                    </div>
-                    <button class="mieszkanie-ustawienia">⚙️</button>
-                </div>
-                <div class="mieszkanie">
-                    <img src="obrazy/mieszkania/mieszkanie.svg" alt="mieszkanie_pp">
-                    <div class="mieszkanie-info">
-                        <div class="mieszkanie-nazwa">Kawalerka</div>
-                        <div class="mieszkanie-poziom">Standard: 1</div>
-                    </div>
-                    <button class="mieszkanie-ustawienia">⚙️</button>
-                </div>
-                <div class="mieszkanie">
-                    <img src="obrazy/mieszkania/mieszkanie.svg" alt="mieszkanie_pp">
-                    <div class="mieszkanie-info">
-                        <div class="mieszkanie-nazwa">Kawalerka</div>
-                        <div class="mieszkanie-poziom">Standard: 1</div>
-                    </div>
-                    <button class="mieszkanie-ustawienia">⚙️</button>
-                </div>
-                <div class="mieszkanie">
-                    <img src="obrazy/mieszkania/mieszkanie.svg" alt="mieszkanie_pp">
-                    <div class="mieszkanie-info">
-                        <div class="mieszkanie-nazwa">Kawalerka</div>
-                        <div class="mieszkanie-poziom">Standard: 1</div>
-                    </div>
-                    <button class="mieszkanie-ustawienia">⚙️</button>
-                </div>
-                <div class="mieszkanie">
-                    <img src="obrazy/mieszkania/mieszkanie.svg" alt="mieszkanie_pp">
-                    <div class="mieszkanie-info">
-                        <div class="mieszkanie-nazwa">Kawalerka</div>
-                        <div class="mieszkanie-poziom">Standard: 1</div>
-                    </div>
-                    <button class="mieszkanie-ustawienia">⚙️</button>
-                </div>
-                <div class="mieszkanie">
-                    <img src="obrazy/mieszkania/mieszkanie.svg" alt="mieszkanie_pp">
-                    <div class="mieszkanie-info">
-                        <div class="mieszkanie-nazwa">Kawalerka</div>
-                        <div class="mieszkanie-poziom">Standard: 1</div>
-                    </div>
-                    <button class="mieszkanie-ustawienia">⚙️</button>
-                </div>
-                <div class="mieszkanie">
-                    <img src="obrazy/mieszkania/mieszkanie.svg" alt="mieszkanie_pp">
-                    <div class="mieszkanie-info">
-                        <div class="mieszkanie-nazwa">Kawalerka</div>
-                        <div class="mieszkanie-poziom">Standard: 1</div>
-                    </div>
-                    <button class="mieszkanie-ustawienia">⚙️</button>
-                </div>
+            <div class="grid-item mieszkania" id="mieszkania-kontener">
             </div>
             <!-- wydarzenia -->
             <div class="grid-item wydarzenia">
@@ -230,9 +111,9 @@
         </div>
     </section>
 
-    <div id="uzytkownik-popup">
+    <dialog id="uzytkownik-popup" aria-labelledby="uzytkownik-popup-tytul">
         <div class="popup-pracownik-info">
-            <span class="popup-etykieta">Ustawienia użytkownika</span>
+            <span class="popup-etykieta" id="uzytkownik-popup-tytul">Ustawienia użytkownika</span>
             <button class="wyjdz" id="uzytkownik-wyjdz">❌</button>
         </div>
         <!-- TO ZROBIL CLAUDE BO NIE WIEDZIALEM CO I JAK ZROBIC *TRZEBA PRZEEDYTOWAC* -->
@@ -245,12 +126,7 @@
                     <button class="popup-przycisk">Zmień</button>
                 </div>
                 <div class="popup-wiersz">
-                    <label for="ustaw-pracownik-nazwa">pracownik-nazwa użytkownika</label>
-                    <input type="text" id="ustaw-pracownik-nazwa" class="popup-input" value="Janusz Karaś"
-                        maxlength="20">
-                </div>
-                <div class="popup-wiersz">
-                    <label for="ustaw-pracownik-nazwa">pracownik-nazwa użytkownika</label>
+                    <label for="ustaw-pracownik-nazwa">Nazwa użytkownika</label>
                     <input type="text" id="ustaw-pracownik-nazwa" class="popup-input" value="Janusz Karaś"
                         maxlength="20">
                 </div>
@@ -265,7 +141,7 @@
                         <option>EUR</option>
                         <option>USD</option>
                     </select>
-                </div>
+                </dialog>
                 <div class="popup-wiersz">
                     <label for="ustaw-tempo">Tempo giełdy</label>
                     <select id="ustaw-tempo" class="popup-input">

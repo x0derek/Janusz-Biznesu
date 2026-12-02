@@ -51,7 +51,11 @@ function renderujPracownikow() {
     if (!kontener) return;
 
     if (!bank.osiagnietePoziomy[2]) {
-        kontener.innerHTML = `<div>🔒</div>`;
+        kontener.innerHTML = `
+            <div class="pracownicy-blokada" aria-label="Pracownicy odblokują się na poziomie 2">
+                <span aria-hidden="true">🔒</span>
+            </div>
+        `;
         return;
     }
 
@@ -68,10 +72,10 @@ function renderujPracownikow() {
                     <div class="nazwa">${p.nazwa}</div>
                     <div class="poziom">Poziom: ${p.poziom} (${obecnyZarobek}$/s)</div>
                 </div>
-                <button 
-                    class="btn-kup-pracownika" 
-                    data-id="${p.id}" 
-                    ${!stacGracza ? '' : ''}>
+                <button
+                    class="btn-kup-pracownika"
+                    data-id="${p.id}"
+                    ${stacGracza ? '' : 'disabled'}>
                     ${tekstPrzycisku}
                 </button>
             </div>
@@ -97,11 +101,8 @@ function renderujPracownikow() {
 document.addEventListener('DOMContentLoaded', () => {
     wczytajPracownikow();
     renderujPracownikow();
-
-    // Odśwież widok
     bank.onAktualizacja(renderujPracownikow);
 
-    // Pasywny zarobek
     setInterval(() => {
         let sumaZarobku = 0;
         listaPracownikow.forEach(p => {
