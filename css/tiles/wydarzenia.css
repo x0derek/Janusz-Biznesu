@@ -22,6 +22,7 @@
 #wydarzenia-lista {
     display: flex;
     flex-direction: column;
+    justify-content: center;
     flex-wrap: wrap;
     align-content: flex-start;
     row-gap: clamp(3px, 0.8vh, 6px);

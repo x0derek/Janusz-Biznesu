@@ -51,7 +51,7 @@
     grid-row: span 2;
 }
 
-.ksiegowy {
+.zadania {
     grid-column: span 3;
     grid-row: span 2;
 }
@@ -98,7 +98,7 @@
         grid-row: span 3;
     }
 
-    .ksiegowy {
+    .zadania {
         grid-column: span 10;
         grid-row: span 3;
     }

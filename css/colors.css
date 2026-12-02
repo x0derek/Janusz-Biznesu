@@ -52,9 +52,9 @@
     --wypelnienie-poziomu-bg: #2458c9c7;
 
     /* WYDARZENIA */
-    --ilosc-wydarzen-bg: #bb804833;
-    --ilosc-wydarzen: #bb8948;
-    --ilosc-wydarzen-border:#bb89484d;
+    --ilosc-wydarzen-bg: #c06c1e48;
+    --ilosc-wydarzen: #d38928;
+    --ilosc-wydarzen-border:#d38928;
 
     --wydarzenie-mieszkanie-bg: #e4575733;
     --wydarzenie-mieszkanie: #f56565;
@@ -74,6 +74,11 @@
     --rozdzielacz: #ffffff33;
 
     /* ZADANIA */
+    --ilosc-zadan-bg: #e4e25733;
+    --ilosc-zadan: #f5f365;
+    --ilosc-zadan-border:#f5f365;
+
+    --wykonane: #f5f365;
 
     /* KAFELKI */
     --kafelek-bg: #2a4365a8;
