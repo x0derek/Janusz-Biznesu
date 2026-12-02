@@ -14,7 +14,7 @@ const nasluchiwacze = [];
 
 export const bank = {
     poczatkowaGotowka: 1000.00,
-    gotowka: 1000000000000000.00,
+    gotowka: 100.00,
     najwyzszaGotowka: 100.00,
     poziom: 1,
 
