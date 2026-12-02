@@ -18,7 +18,6 @@ export const bank = {
     najwyzszaGotowka: 100.00,
     poziom: 1,
 
-    // Flagi - Do naprawy
     osiagnietePoziomy: {
         1: true,
         2: false,
