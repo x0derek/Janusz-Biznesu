@@ -50,9 +50,9 @@ function renderujPracownikow() {
     const kontener = document.getElementById('pracownicy-kontener');
     if (!kontener) return;
 
-    if (!bank.osiagnietePoziomy[2]) {
+    if (!bank.osiagnietePoziomy[3]) {
         kontener.innerHTML = `
-            <div class="pracownicy-blokada" aria-label="Pracownicy odblokują się na poziomie 2">
+            <div class="pracownicy-blokada" aria-label="Pracownicy odblokują się na poziomie 3">
                 <span aria-hidden="true">🔒</span>
             </div>
         `;
@@ -68,9 +68,9 @@ function renderujPracownikow() {
         return `
             <div class="pracownik">
                 <img src="${p.obrazek}" alt="pracownik_pp">
-                <div class="info">
-                    <div class="nazwa">${p.nazwa}</div>
-                    <div class="poziom">Poziom: ${p.poziom} (${obecnyZarobek}$/s)</div>
+                <div class="pracownik-info">
+                    <div class="pracownik-nazwa">${p.nazwa}</div>
+                    <div class="pracownik-poziom">Poziom: ${p.poziom} (${obecnyZarobek}$/s)</div>
                 </div>
                 <button
                     class="btn-kup-pracownika"

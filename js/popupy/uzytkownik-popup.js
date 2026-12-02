@@ -1,30 +1,54 @@
-document.addEventListener("DOMContentLoaded", () => {
-    const popup = document.getElementById("uzytkownik-popup");
-    const stronaGlowna = document.getElementById("strona-glowna");
-    const wyjdz = document.getElementById("uzytkownik-wyjdz");
+document.addEventListener('DOMContentLoaded', () => {
+    const popup = document.getElementById('uzytkownik-popup');
+    const stronaGlowna = document.getElementById('strona-glowna');
+    const przyciskUstawien = document.querySelector('.uzytkownik-ustawienia');
+    const przyciskZamknij = document.getElementById('uzytkownik-wyjdz');
+    const przyciskResetuj = document.getElementById('resetuj-gre');
+    const inputNazwy = document.getElementById('ustaw-pracownik-nazwa');
+    const nazwaGracza = document.querySelector('.uzytkownik-nazwa');
 
+    if (!popup || !stronaGlowna) return;
 
-    function openPopup(name) {
+    function otworzPopup() {
+        popup.style.display = 'flex';
+        popup.setAttribute('aria-hidden', 'false');
         stronaGlowna.inert = true;
-        stronaGlowna.style.filter = "blur(0.2rem)";
-        popup.style.display = "block";
-
-        window.dispatchEvent(new Event("resize"));
+        stronaGlowna.style.filter = 'blur(0.2rem)';
+        inputNazwy?.focus();
     }
 
-    function closePopup() {
+    function zamknijPopup() {
+        popup.style.display = 'none';
+        popup.setAttribute('aria-hidden', 'true');
         stronaGlowna.inert = false;
-        stronaGlowna.style.filter = "none";
-        popup.style.display = "none";
+        stronaGlowna.style.filter = 'none';
+        przyciskUstawien?.focus();
     }
 
-    document.querySelectorAll(".uzytkownik-ustawienia, #ustawienia").forEach(button => {
-        button.addEventListener("click", () => openPopup(button.name));
+    if (inputNazwy && nazwaGracza) {
+        inputNazwy.value = localStorage.getItem('JanuszBiznesu-Nazwa')
+            || nazwaGracza.textContent.trim();
+
+        inputNazwy.addEventListener('input', () => {
+            const nazwa = inputNazwy.value.trim() || 'Janusz Karaś';
+            nazwaGracza.textContent = nazwa;
+            localStorage.setItem('JanuszBiznesu-Nazwa', nazwa);
+        });
+    }
+
+    przyciskUstawien?.addEventListener('click', otworzPopup);
+    przyciskZamknij?.addEventListener('click', zamknijPopup);
+    przyciskResetuj?.addEventListener('click', () => {
+        if (!window.confirm('Czy na pewno zresetować całą grę?')) return;
+
+        ['Portfel', 'Pracownicy', 'Mieszkania', 'JanuszBiznesu-Nazwa']
+            .forEach(klucz => localStorage.removeItem(klucz));
+        window.location.reload();
     });
 
-    if (wyjdz) wyjdz.addEventListener("click", closePopup);
-
-    document.addEventListener("keydown", (e) => {
-        if (e.key === "Escape") closePopup();
+    document.addEventListener('keydown', event => {
+        if (event.key === 'Escape' && popup.style.display !== 'none') {
+            zamknijPopup();
+        }
     });
 });

@@ -23,9 +23,9 @@ function renderujMieszkania() {
     const kontener = document.getElementById('mieszkania-kontener');
     if (!kontener) return;
 
-    if (!bank.osiagnietePoziomy[3]) {
+    if (!bank.osiagnietePoziomy[4]) {
         kontener.innerHTML = `
-            <div class="mieszkania-blokada" aria-label="Mieszkania odblokują się na poziomie 2">
+            <div class="mieszkania-blokada" aria-label="Mieszkania odblokują się na poziomie 4">
                 <span aria-hidden="true">🔒</span>
             </div>
         `;

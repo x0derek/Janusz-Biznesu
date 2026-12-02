@@ -1,4 +1,5 @@
 import { bank } from './pieniadze.js';
+import { mnoznikiWydarzen } from './wydarzenia.js';
 
 document.addEventListener('DOMContentLoaded', () => {
     let aktualnyRynek = 'KRYPTO';
@@ -12,7 +13,7 @@ document.addEventListener('DOMContentLoaded', () => {
         KRYPTO: {
             etykieta: 'KRYPTO (PLN)',
             cena: 1,
-            wzrost: 0.09,
+            wzrost: 0.04,
             zmiennosc: 0.025
         },
         ZLOTO: {
@@ -137,7 +138,7 @@ document.addEventListener('DOMContentLoaded', () => {
         const ilosc = Number.parseInt(input?.value ?? '1');
         if (!Number.isInteger(ilosc) || ilosc <= 0) return;
 
-        const koszt = ilosc * aktualnaCena();
+        const koszt = ilosc * aktualnaCena() * mnoznikiWydarzen.zakup;
         if (!bank.odejmij(koszt)) {
             alert('Brak środków!');
             return;
@@ -162,7 +163,7 @@ document.addEventListener('DOMContentLoaded', () => {
             return;
         }
 
-        bank.dodaj(ilosc * aktualnaCena());
+        bank.dodaj(ilosc * aktualnaCena() * mnoznikiWydarzen.sprzedaz);
         aktywo.ilosc -= ilosc;
         if (aktywo.ilosc === 0) aktywo.sredniaCena = 0;
         aktualizujInterfejs();

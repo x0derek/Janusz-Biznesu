@@ -18,6 +18,7 @@
     <script type="module" src="js/pieniadze.js"></script>
     <script type="module" src="js/pracownicy.js"></script>
     <script type="module" src="js/mieszkania.js"></script>
+    <script type="module" src="js/wydarzenia.js"></script>
     <script type="module" src="js/popupy/uzytkownik-popup.js"></script>
     <script type="module" src="js/gielda.js"></script>
     <title>Janusz_Biznesu</title>
@@ -45,8 +46,8 @@
                     <span id="player-cash">100,00</span> <span class="waluta">PLN</span>
                 </div>
             </div>
-            <!-- ksiegowy -->
-            <div class="grid-item ksiegowy">KSIĘGOWY</div>
+            <!-- Zadania -->
+            <div class="grid-item zadania">Zadania</div>
 
             <!-- lista pracownikow -->
             <div class="grid-item pracownicy" id="pracownicy-kontener">
@@ -89,18 +90,8 @@
             <div class="grid-item mieszkania" id="mieszkania-kontener">
             </div>
             <!-- wydarzenia -->
-            <div class="grid-item wydarzenia">
-                <div id="wydarzenia-naglowek">
-                    <span class="wydarzenia-etykieta">Wydarzenia</span>
-                    <span id="ilosc-wydarzen">5</span>
-                </div>
-                <div id="wydarzenia-lista">
-                    <span class="opis wydarzenie-mieszkanie">Twoje Mieszkanie zostało zalane!</span>
-                    <span class="opis wydarzenie-pracownik">Twój pracownik domaga się premii!</span>
-                    <span class="opis wydarzenie-gielda">Gielda upadła ziomek sprawdź szybko!</span>
-                    <span class="opis wydarzenie-bank">Masz nie spłacone długi, kredyt rośnie!</span>
-                    <span class="opis wydarzenie-ksiegowy">Ksiegowy stwierdził, że to wszystko pierdoli!</span>
-                </div>
+            <div class="grid-item wydarzenia" id="wydarzenia-kontener">
+                <div id="wydarzenia-lista" aria-live="polite"></div>
             </div>
             <!-- bank -->
             <div class="grid-item bank">
@@ -109,13 +100,11 @@
             </div>
         </div>
     </section>
-
-    <dialog id="uzytkownik-popup" aria-labelledby="uzytkownik-popup-tytul">
-        <div class="popup-pracownik-info">
-            <span class="popup-etykieta" id="uzytkownik-popup-tytul">Ustawienia użytkownika</span>
-            <button class="wyjdz" id="uzytkownik-wyjdz">❌</button>
+    <div id="uzytkownik-popup" aria-hidden="true">
+        <div class="popup-info">
+            <span class="popup-etykieta">Ustawienia użytkownika</span>
+            <button class="wyjdz" id="uzytkownik-wyjdz" type="button" aria-label="Zamknij">❌</button>
         </div>
-        <!-- TO ZROBIL CLAUDE BO NIE WIEDZIALEM CO I JAK ZROBIC *TRZEBA PRZEEDYTOWAC* -->
         <div class="popup-tresc">
 
             <section class="popup-sekcja">
@@ -140,7 +129,7 @@
                         <option>EUR</option>
                         <option>USD</option>
                     </select>
-                </dialog>
+                </div>
                 <div class="popup-wiersz">
                     <label for="ustaw-tempo">Tempo giełdy</label>
                     <select id="ustaw-tempo" class="popup-input">
@@ -181,7 +170,7 @@
                 <h3 class="popup-naglowek">Dane</h3>
                 <div class="popup-wiersz">
                     <span>Reset gry</span>
-                    <button class="popup-przycisk popup-przycisk--groza">Resetuj</button>
+                    <button class="popup-przycisk popup-przycisk--groza" id="resetuj-gre" type="button">Resetuj</button>
                 </div>
             </section>
 

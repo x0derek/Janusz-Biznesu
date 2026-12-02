@@ -1,4 +1,5 @@
 @import url('../colors.css');
+
 .wydarzenia {
     padding: 12px 16px;
     display: flex;
@@ -15,7 +16,8 @@
     justify-content: space-between;
     width: 100%;
     min-width: 0;
-    flex-shrink: 0; /* Zabezpiecza nagłówek przed ściskaniem */
+    flex-shrink: 0;
+    /* Zabezpiecza nagłówek przed ściskaniem */
 }
 
 #wydarzenia-lista {
@@ -58,7 +60,7 @@
     font-weight: bold;
 }
 
-.opis{
+.opis {
     font-size: 1.2rem;
     color: var(--etykieta);
     font-weight: normal;
@@ -82,7 +84,7 @@
     line-height: 1;
 }
 
-.wydarzenie-mieszkanie::before{
+.wydarzenie-mieszkanie::before {
 
     content: "M";
     background-color: var(--wydarzenie-mieszkanie-bg);
@@ -92,16 +94,16 @@
     font-weight: bold;
 }
 
-.wydarzenie-pracownik::before{
+.wydarzenie-pracownik::before {
     content: "P";
-    background-color: var(--wydarzenie-pracownik-bg); 
+    background-color: var(--wydarzenie-pracownik-bg);
     color: var(--wydarzenie-pracownik);
     border: 1px solid var(--wydarzenie-pracownik);
     margin-right: 2%;
     font-weight: bold;
 }
 
-.wydarzenie-gielda::before{
+.wydarzenie-gielda::before {
     content: "G";
     background-color: var(--wydarzenie-gielda-bg);
     color: var(--wydarzenie-gielda);
@@ -110,7 +112,7 @@
     font-weight: bold;
 }
 
-.wydarzenie-bank::before{
+.wydarzenie-bank::before {
     content: "B";
     background-color: var(--wydarzenie-bank-bg);
     color: var(--wydarzenie-bank);
@@ -120,11 +122,11 @@
 }
 
 
-.wydarzenie-ksiegowy::before{
-    content: "K";
-    background-color: var(--wydarzenie-ksiegowy-bg);
-    color: var(--wydarzenie-ksiegowy);
-    border: 1px solid var(--wydarzenie-ksiegowy);
+.wydarzenie-zadania::before {
+    content: "Z";
+    background-color: var(--wydarzenie-zadania-bg);
+    color: var(--wydarzenie-zadania);
+    border: 1px solid var(--wydarzenie-zadania);
     margin-right: 2%;
     font-weight: bold;
 }
