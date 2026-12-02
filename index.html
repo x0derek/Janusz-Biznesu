@@ -31,8 +31,15 @@
             <div class="grid-item uzytkownik">
                 <img src="obrazy/pracownicy/w-man-brown.svg" alt="uzytkownik_pp">
                 <div class="uzytkownik-info">
-                    <div class="uzytkownik-nazwa">Janusz Karaś</div>
-                    <div class="uzytkownik-poziom">Poziom: <span id="player-level">1</span></div>
+                    <div class="uzytkownik-info-text">
+                        <div class="uzytkownik-nazwa">Janusz Karaś</div>
+                        <div class="uzytkownik-poziom"><span id="poziom-tekst">Poziom: </span><span
+                                id="player-level">1</span>
+                        </div>
+                    </div>
+                    <div id="pasek-poziomu">
+                        <div id="wypelnienie-poziomu"></div>
+                    </div>
                 </div>
                 <button class="uzytkownik-ustawienia" name="setting">⚙️</button>
             </div>
@@ -46,8 +53,25 @@
                     <span id="player-cash">100,00</span> <span class="waluta">PLN</span>
                 </div>
             </div>
-            <!-- Zadania -->
-            <div class="grid-item zadania">Zadania</div>
+            <!-- zadania -->
+            <div class="grid-item zadania">
+                <div id="zadania-naglowek">
+                    <span class="zadania-etykieta">Zadania</span>
+                    <span id="ilosc-zadan">3</span>
+                </div>
+                <div id="zadania-lista">
+                    <div id="zadania-lista">
+                        <button class="zadanie-opis wykonane">Zarób 1 000 000 PLN</button>
+                        <button class="zadanie-opis wykonane">Urodź się</button>
+                        <button class="zadanie-opis wykonane">Przeżyj 2 wojnę światową czy coś</button>
+                        <button class="zadanie-opis niewykonane">Wygraj walkę z Tomkiem mówiąc mu, że windows jest
+                            lepszy</button>
+                        <button class="zadanie-opis niewykonane">Umyj się</button>
+                        <button class="zadanie-opis niewykonane">Zjedz śniadanie</button>
+                    </div>
+
+                </div>
+            </div>
 
             <!-- lista pracownikow -->
             <div class="grid-item pracownicy" id="pracownicy-kontener">
@@ -61,9 +85,9 @@
                     <span class="gielda-etykieta">Giełda:</span>
                     <div class="gielda-zakladki-wrapper">
                         <div class="gielda-zakladki">
-                            <button class="zakladka-przyciskow active" data-market="KRYPTO">Krypto</button>
+                            <button class="zakladka-przyciskow active" data-market="KRYPTO">Bitcoin</button>
                             <button class="zakladka-przyciskow" data-market="ZLOTO">Złoto</button>
-                            <button class="zakladka-przyciskow" data-market="KGHM">Akcje</button>
+                            <button class="zakladka-przyciskow" data-market="KGHM">ORLEN</button>
                         </div>
                     </div>
                     <span class="gielda-cena">Cena: <span id="user-price">0.00</span> PLN</span>
@@ -172,6 +196,7 @@
                     <span>Reset gry</span>
                     <button class="popup-przycisk popup-przycisk--groza" id="resetuj-gre" type="button">Resetuj</button>
                 </div>
+            </section>
             </section>
 
         </div>

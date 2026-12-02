@@ -1,57 +1,101 @@
 @import url('../colors.css');
+
 .uzytkownik {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding: 0 15px;
-    gap: 15px;
+    gap: clamp(6px, 1.5vw, 15px);
+    padding: 0 clamp(6px, 1.5vw, 15px);
+    min-width: 0;
+    box-sizing: border-box;
 }
 
 .uzytkownik img {
-    width: 60px;
-    height: 60px;
+    width: clamp(36px, min(6vw, 7vh), 60px);
+    height: clamp(36px, min(6vw, 7vh), 60px);
+    aspect-ratio: 1 / 1;
+    flex-shrink: 0;
     border-radius: 50%;
     object-fit: contain;
     border: 2px solid var(--zdjecie-border);
-    -webkit-user-drag: none; /* Pod safari (wyłacza przeciąganie obrazka) */
+    -webkit-user-drag: none;
 }
 
-.uzytkownik .uzytkownik-info {
+.uzytkownik-info {
     display: flex;
     flex-direction: column;
     justify-content: center;
     flex-grow: 1;
+    min-width: 0;
+    gap: 4px;
 }
 
-.uzytkownik .uzytkownik-nazwa {
-    font-size: 1.8rem;
+.uzytkownik-info-text {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    min-width: 0;
+}
+
+.uzytkownik-nazwa {
+    font-size: clamp(0.9rem, min(2.4vw, 3vh), 1.8rem);
     font-weight: bold;
+    line-height: 1.2;
+    min-width: 0;
+    max-width: 100%;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
 }
 
-.uzytkownik .uzytkownik-poziom {
-    font-size: 1.2rem;
+.uzytkownik-poziom {
+    font-size: clamp(0.75rem, min(1.8vw, 2.2vh), 1.2rem);
     color: var(--etykieta);
     font-weight: normal;
+    line-height: 1.2;
+    white-space: nowrap;
+}
+
+#pasek-poziomu {
+    width: 100%;
+    max-width: 200px;
+    height: clamp(8px, 1.4vh, 12px);
+    box-sizing: border-box;
+    background-color: var(--pasek-poziomu-bg);
+    border: 1px solid var(--pasek-poziomu-border);
+    border-radius: 5px;
+    overflow: hidden;
+}
+
+#wypelnienie-poziomu {
+    height: 100%;
+    background-color: var(--wypelnienie-poziomu-bg);
+    transition: width 0.3s ease;
 }
 
 .uzytkownik-ustawienia {
-    -webkit-appearance: none; /* Pod safari (wyłącza styl przycisków) */
+    -webkit-appearance: none;
     appearance: none;
     background: var(--przycisk-bg);
     color: var(--przycisk);
     border: 1px solid var(--przycisk-border);
     border-radius: 50%;
-    width: 50px;
-    height: 50px;
+    width: clamp(34px, min(5vw, 6vh), 50px);
+    height: clamp(34px, min(5vw, 6vh), 50px);
+    aspect-ratio: 1 / 1;
+    flex-shrink: 0;
+    padding: 0;
     display: flex;
     justify-content: center;
     align-items: center;
     cursor: pointer;
-    font-size: 2rem;
+    font-size: clamp(1.1rem, min(3.4vw, 4vh), 2rem);
+    line-height: 1;
+    touch-action: manipulation;
     transition: background 0.2s ease, transform 0.1s ease;
 }
 
-.uzytkownik-ustawienia:hover{
+.uzytkownik-ustawienia:hover {
     background: var(--przycisk-hover-bg);
     color: var(--biały);
 }
@@ -61,78 +105,35 @@
     background: var(--przycisk-active-bg);
 }
 
-@media (max-width: 880px) {
-    .uzytkownik img {
-        width: 50px;
-        height: 50px;
-    }
-
-    .uzytkownik .uzytkownik-nazwa {
-        font-size: 1.4rem;
-    }
-
-    .uzytkownik .uzytkownik-poziom {
-        font-size: 1rem;
-    }
-
-    .uzytkownik-ustawienia {
-        width: 40px;
-        height: 40px;
-        font-size: 1.5rem;
-    }
-}
-
-@media (max-width: 730px) {
-    .uzytkownik img {
-        width: 40px;
-        height: 40px;
-    }
-
-    .uzytkownik .uzytkownik-nazwa {
-        font-size: 1.3rem;
-    }
-
-    .uzytkownik-ustawienia {
-        width: 35px;
-        height: 35px;
-        font-size: 1.3rem;
-    }
-}
-
-@media (max-height: 670px) {
-    .uzytkownik img {
-        width: 40px;
-        height: 40px;
-    }
-
-    .uzytkownik .uzytkownik-nazwa {
-        font-size: 1.3rem;
-    }
-
-    .uzytkownik-ustawienia {
-        width: 35px;
-        height: 35px;
-        font-size: 1.3rem;
+@media (max-height: 850px) {
+    .uzytkownik-info-text {
+        flex-direction: row;
+        flex-wrap: wrap;
+        align-items: baseline;
+        column-gap: clamp(6px, 1.5vw, 15px);
     }
 }
 
 @media (max-height: 400px) {
-    .uzytkownik img {
-        width: 40px;
-        height: 40px;
+    .uzytkownik-info {
+        gap: 2px;
     }
 
-    .uzytkownik .uzytkownik-nazwa {
-        font-size: 1rem;
+    #pasek-poziomu {
+        max-width: 140px;
+        height: 6px;
     }
+}
 
-    .uzytkownik .uzytkownik-poziom {
-        font-size: 0.8rem;
+@media (max-width: 400px) {
+    #pasek-poziomu {
+        max-width: 100%;
     }
+}
 
+@media (pointer: coarse) {
     .uzytkownik-ustawienia {
-        width: 35px;
-        height: 35px;
-        font-size: 1.3rem;
+        min-width: 40px;
+        min-height: 40px;
     }
 }

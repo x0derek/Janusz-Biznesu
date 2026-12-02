@@ -1,0 +1,118 @@
+@import url('../colors.css');
+
+.zadania {
+    padding: clamp(8px, 1.5vh, 12px) clamp(10px, 2vw, 16px);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    min-width: 0;
+    min-height: 0;
+    gap: clamp(4px, 1vh, 8px);
+}
+
+#zadania-naglowek {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    min-width: 0;
+    flex-shrink: 0;
+}
+
+#zadania-lista {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    flex-wrap: nowrap;
+    align-content: flex-start;
+    row-gap: clamp(3px, 0.8vh, 6px);
+    column-gap: 0;
+    flex: 1 1 0;
+    min-height: 0;
+    width: 100%;
+    overflow-y: auto;
+    overflow-x: hidden;
+}
+
+.zadania-etykieta {
+    font-size: clamp(1rem, min(2.8vw, 4vh), 1.5rem);
+    letter-spacing: 0.8px;
+    color: var(--etykieta);
+    font-weight: 600;
+    line-height: 1;
+}
+
+#ilosc-zadan {
+    font-size: clamp(0.7rem, min(1.7vw, 2.4vh), 0.9rem);
+    width: clamp(1.2rem, min(2.8vw, 4vh), 1.6rem);
+    height: clamp(1.2rem, min(2.8vw, 4vh), 1.6rem);
+    aspect-ratio: 1 / 1;
+    padding: 0;
+    border-radius: 50%;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    line-height: 1;
+    flex-shrink: 0;
+    background: var(--ilosc-zadan-bg);
+    color: var(--ilosc-zadan);
+    border: 1px solid var(--ilosc-zadan-border);
+}
+
+#ilosc-zadan::before {
+    content: "!";
+    color: var(--ilosc-zadan);
+    font-weight: bold;
+}
+
+.zadanie-opis {
+    width: 100%;
+    box-sizing: border-box;
+    flex: 0 0 auto;
+    font-size: clamp(0.8rem, min(1.8vw, 2.4vh), 1.2rem);
+    color: var(--etykieta);
+    font-weight: normal;
+    display: flex;
+    align-items: center;
+    gap: clamp(5px, 1vw, 8px);
+    border: none;
+    border-bottom: 1px solid var(--rozdzielacz);
+    background: transparent;
+    padding: 0;
+    margin: 0;
+    text-align: left;
+    cursor: pointer;
+    font-family: inherit;
+}
+
+.zadanie-opis::before {
+    content: "";
+    display: inline-block;
+    width: clamp(30px, min(5vw, 5vh), 50px);
+    height: clamp(30px, min(5vw, 5vh), 50px);
+    aspect-ratio: 1 / 1;
+    flex-shrink: 0;
+    object-fit: contain;
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+    margin-right: 2%;
+}
+
+.zadanie-opis.niewykonane {
+    pointer-events: none;
+    cursor: default;
+}
+
+.wykonane {
+    color: var(--wykonane);
+}
+
+.wykonane::before {
+    background-image: url("../../obrazy/pieniadze/gold-izomeric.svg");
+}
+
+.niewykonane::before {
+    background-image: url("../../obrazy/pieniadze/silver-izomeric.svg");
+}

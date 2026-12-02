@@ -66,20 +66,23 @@ function renderujPracownikow() {
         const obecnyZarobek = p.poziom * p.zarobekBazowy;
 
         return `
-            <div class="pracownik">
-                <img src="${p.obrazek}" alt="pracownik_pp">
-                <div class="pracownik-info">
-                    <div class="pracownik-nazwa">${p.nazwa}</div>
-                    <div class="pracownik-poziom">Poziom: ${p.poziom} (${obecnyZarobek}$/s)</div>
-                </div>
-                <button
-                    class="btn-kup-pracownika"
-                    data-id="${p.id}"
-                    ${stacGracza ? '' : 'disabled'}>
-                    ${tekstPrzycisku}
-                </button>
-            </div>
-        `;
+    <div class="pracownik">
+        <img src="${p.obrazek}" alt="pracownik_pp">
+        <div class="pracownik-info">
+            <div class="pracownik-nazwa">${p.nazwa}</div>
+            <div class="pracownik-poziom">Poziom: ${p.poziom} (${obecnyZarobek}$/s)</div>
+        </div>
+        <div class="pracownik-akcja">
+            <button
+                class="btn-kup-pracownika"
+                data-id="${p.id}"
+                ${stacGracza ? '' : 'disabled'}>
+                ${p.poziom === 0 ? 'Zatrudnij' : 'Ulepsz'}
+            </button>
+            <span class="cena-pracownika">${koszt}$</span>
+        </div>
+    </div>
+`;
     }).join('');
 
     kontener.querySelectorAll('.btn-kup-pracownika').forEach(btn => {

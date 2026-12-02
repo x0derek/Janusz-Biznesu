@@ -40,20 +40,23 @@ function renderujMieszkania() {
             : 'Nie posiadasz';
 
         return `
-            <div class="mieszkanie">
-                <img src="obrazy/pieniadze/prop-stack.svg" alt="${mieszkanie.nazwa}">
-                <div class="mieszkanie-info">
-                    <div class="mieszkanie-nazwa">${mieszkanie.nazwa}</div>
-                    <div class="mieszkanie-poziom">${opisStandardu}</div>
-                </div>
-                <button
-                    class="btn-kup-mieszkania"
-                    data-id="${mieszkanie.id}"
-                    ${bank.gotowka < koszt ? 'disabled' : ''}>
-                    ${mieszkanie.standard ? 'Ulepsz' : 'Kup'} (${koszt}$)
-                </button>
-            </div>
-        `;
+    <div class="mieszkanie">
+        <img src="obrazy/pieniadze/prop-stack.svg" alt="${mieszkanie.nazwa}">
+        <div class="mieszkanie-info">
+            <div class="mieszkanie-nazwa">${mieszkanie.nazwa}</div>
+            <div class="mieszkanie-poziom">${opisStandardu}</div>
+        </div>
+        <div class="mieszkanie-akcja">
+            <button
+                class="btn-kup-mieszkania"
+                data-id="${mieszkanie.id}"
+                ${bank.gotowka < koszt ? 'disabled' : ''}>
+                ${mieszkanie.standard ? 'Ulepsz' : 'Kup'}
+            </button>
+            <span class="cena-mieszkania">${koszt}$</span>
+        </div>
+    </div>
+`;
     }).join('');
 
     kontener.querySelectorAll('.btn-kup-mieszkania').forEach(przycisk => {
