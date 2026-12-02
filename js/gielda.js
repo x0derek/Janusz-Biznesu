@@ -1,229 +1,172 @@
 import { bank } from './pieniadze.js';
 
-document.addEventListener('DOMContentLoaded', function () {
-    let portfelGracza = {
-        gotowka: bank.poczatkowaGotowka,
-        aktywa: {
-            KRYPTO: { ilosc: 0, sredniaCena: 0 },
-            ZLOTO: { ilosc: 0, sredniaCena: 0 },
-            KGHM: { ilosc: 0, sredniaCena: 0 }
-        }
+document.addEventListener('DOMContentLoaded', () => {
+    let aktualnyRynek = 'KRYPTO';
+    const aktywa = {
+        KRYPTO: { ilosc: 0, sredniaCena: 0 },
+        ZLOTO: { ilosc: 0, sredniaCena: 0 },
+        KGHM: { ilosc: 0, sredniaCena: 0 }
     };
 
-    let aktualnyRynek = "KRYPTO";
-    const bazowyCzas = Date.now();
-
-    const konfiguracjaRynkow = {
+    const rynki = {
         KRYPTO: {
             etykieta: 'KRYPTO (PLN)',
-            bazowaCena: 10,
-            zmiennosc: 12,
-            tendencja: 0.02,
-            opor: 0.05
+            cena: 1,
+            wzrost: 0.09,
+            zmiennosc: 0.025
         },
         ZLOTO: {
             etykieta: 'ZŁOTO (PLN/oz)',
-            bazowaCena: 250,
-            zmiennosc: 3,
-            tendencja: 0.005,
-            opor: 0.01
+            cena: 250,
+            wzrost: 0,
+            zmiennosc: 0.03
         },
         KGHM: {
             etykieta: 'KGHM (PLN)',
-            bazowaCena: 50,
-            zmiennosc: 6,
-            tendencja: 0.01,
-            opor: 0.03
+            cena: 50,
+            wzrost: 0,
+            zmiennosc: 0.06
         }
     };
 
+    const teraz = Date.now();
     const daneRynkow = {};
-    Object.keys(konfiguracjaRynkow).forEach(rynek => {
-        daneRynkow[rynek] = [];
-        const config = konfiguracjaRynkow[rynek];
-        let poprzednieZamkniecie = config.bazowaCena;
+
+    Object.entries(rynki).forEach(([nazwa, rynek]) => {
+        daneRynkow[nazwa] = [];
+        let cena = rynek.cena;
 
         for (let i = 25; i >= 0; i--) {
-            let otwarcie = poprzednieZamkniecie;
+            const otwarcie = cena;
+            const zmiana = rynek.wzrost + (Math.random() - 0.5) * rynek.zmiennosc;
+            cena = Math.max(1, Number((otwarcie * (1 + zmiana)).toFixed(2)));
 
-            const odlegloscOdCenyBazowej = (otwarcie - config.bazowaCena) / config.bazowaCena;
-            const procentZmiany = (Math.random() - 0.5) * (config.zmiennosc / 100) - (odlegloscOdCenyBazowej * config.opor);
-
-            let zamkniecie = Math.max(1, parseFloat((otwarcie * (1 + procentZmiany)).toFixed(2)));
-            let maksimum = parseFloat((Math.max(otwarcie, zamkniecie) + (Math.random() * (otwarcie * (config.zmiennosc / 300)))).toFixed(2));
-            let minimum = parseFloat((Math.min(otwarcie, zamkniecie) - (Math.random() * (otwarcie * (config.zmiennosc / 300)))).toFixed(2));
-
-            daneRynkow[rynek].push({
-                x: bazowyCzas - (i * 1000),
-                o: otwarcie, h: maksimum, l: minimum, c: zamkniecie
+            daneRynkow[nazwa].push({
+                x: teraz - i * 250,
+                o: otwarcie,
+                h: Math.max(otwarcie, cena) * 1.01,
+                l: Math.min(otwarcie, cena) * 0.99,
+                c: cena
             });
-            poprzednieZamkniecie = zamkniecie;
         }
     });
 
-    function utworzWykres(idKanwy) {
-        const kanwa = document.getElementById(idKanwy);
-        if (!kanwa) return null;
+    const kanwa = document.getElementById('gieldaCanvas');
+    if (!kanwa) return;
 
-        return new Chart(kanwa.getContext('2d'), {
-            type: 'candlestick',
-            data: {
-                datasets: [{
-                    label: konfiguracjaRynkow[aktualnyRynek].etykieta,
-                    data: daneRynkow[aktualnyRynek],
-                    color: {
-                        up: '#48bb78',
-                        down: '#f56565',
-                        unchanged: '#cbd5e0'
-                    }
-                }]
-            },
-            options: {
-                responsive: true,
-                maintainAspectRatio: false,
-                animation: false,
-                plugins: { legend: { display: false } },
-                scales: {
-                    x: {
-                        type: 'time',
-                        time: { unit: 'second', displayFormats: { second: 'HH:mm:ss' } },
-                        ticks: { color: 'rgba(255, 255, 255, 0.6)', font: { size: 10 } },
-                        grid: { color: 'rgba(255, 255, 255, 0.05)' }
-                    },
-                    y: {
-                        ticks: { color: 'rgba(255, 255, 255, 0.6)', font: { size: 10 } },
-                        grid: { color: 'rgba(255, 255, 255, 0.05)' }
-                    }
+    const wykres = new Chart(kanwa.getContext('2d'), {
+        type: 'candlestick',
+        data: {
+            datasets: [{
+                label: rynki[aktualnyRynek].etykieta,
+                data: daneRynkow[aktualnyRynek],
+                color: {
+                    up: '#48bb78',
+                    down: '#f56565',
+                    unchanged: '#cbd5e0'
+                }
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            animation: false,
+            plugins: { legend: { display: false } },
+            scales: {
+                x: {
+                    type: 'time',
+                    time: { unit: 'second', displayFormats: { second: 'HH:mm:ss' } },
+                    ticks: { color: 'rgba(255,255,255,.6)', font: { size: 10 } }
+                },
+                y: {
+                    ticks: { color: 'rgba(255,255,255,.6)', font: { size: 10 } }
                 }
             }
-        });
-    }
+        }
+    });
 
-    let wykresGlowny = utworzWykres('gieldaCanvas');
-    let wykresPopup = utworzWykres('gieldaCanvasPopup');
+    function aktualnaCena() {
+        const dane = daneRynkow[aktualnyRynek];
+        return dane[dane.length - 1].c;
+    }
 
     function aktualizujInterfejs() {
-        const cashEl = document.getElementById('player-cash');
-        if (cashEl) cashEl.innerText = portfelGracza.gotowka.toLocaleString('pl-PL', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-
-        const procentZysku = ((portfelGracza.gotowka - poczatkowaGotowka) / poczatkowaGotowka) * 100;
-        const procentEl = document.getElementById('stan-procent');
-        if (procentEl) {
-            procentEl.innerText = Math.abs(procentZysku).toFixed(1) + "%";
-            procentEl.className = "stan-status " + (procentZysku >= 0 ? "pozytywny" : "negatywny");
-        }
-
-        const currentSymbolEl = document.getElementById('aktualne-symbol');
-        if (currentSymbolEl) currentSymbolEl.innerText = aktualnyRynek;
-
-        const userHasEl = document.getElementById('user-has');
-        if (userHasEl) userHasEl.innerText = portfelGracza.aktywa[aktualnyRynek].ilosc;
-
-        const userPriceEl = document.getElementById('user-price');
-        if (userPriceEl) userPriceEl.innerText = portfelGracza.aktywa[aktualnyRynek].sredniaCena.toFixed(2);
+        const cena = document.getElementById('user-price');
+        const ilosc = document.getElementById('user-has');
+        if (cena) cena.textContent = aktualnaCena().toFixed(2);
+        if (ilosc) ilosc.textContent = aktywa[aktualnyRynek].ilosc;
     }
 
-    // Obsługa zakładek giełdy
-    document.querySelectorAll('.btn-tab').forEach(zakladka => {
-        zakladka.addEventListener('click', function () {
-            const activeTab = document.querySelector('.btn-tab.active');
-            if (activeTab) activeTab.classList.remove('active');
-            this.classList.add('active');
+    document.querySelectorAll('.zakladka-przyciskow').forEach(zakladka => {
+        zakladka.addEventListener('click', () => {
+            document.querySelector('.zakladka-przyciskow.active')?.classList.remove('active');
+            zakladka.classList.add('active');
+            aktualnyRynek = zakladka.dataset.market;
 
-            aktualnyRynek = this.getAttribute('data-market');
-
-            [wykresGlowny, wykresPopup].forEach(wykres => {
-                if (wykres) {
-                    wykres.data.datasets[0].label = konfiguracjaRynkow[aktualnyRynek].etykieta;
-                    wykres.data.datasets[0].data = daneRynkow[aktualnyRynek];
-                    wykres.update('none');
-                }
-            });
+            wykres.data.datasets[0].label = rynki[aktualnyRynek].etykieta;
+            wykres.data.datasets[0].data = daneRynkow[aktualnyRynek];
+            wykres.update('none');
             aktualizujInterfejs();
         });
     });
 
-    function generujKolejneSwiece() {
-        Object.keys(konfiguracjaRynkow).forEach(rynek => {
-            const daneSwiec = daneRynkow[rynek];
-            const ostatniaSwieca = daneSwiec[daneSwiec.length - 1];
-            const config = konfiguracjaRynkow[rynek];
+    setInterval(() => {
+        Object.entries(rynki).forEach(([nazwa, rynek]) => {
+            const dane = daneRynkow[nazwa];
+            const ostatnia = dane[dane.length - 1];
+            const otwarcie = ostatnia.c;
+            const zmiana = rynek.wzrost + (Math.random() - 0.5) * rynek.zmiennosc;
+            const zamkniecie = Math.max(1, Number((otwarcie * (1 + zmiana)).toFixed(2)));
 
-            const cenaOtwarcia = ostatniaSwieca.c;
-            const odlegloscOdCenyBazowej = (cenaOtwarcia - config.bazowaCena) / config.bazowaCena;
-            const procentZmiany = (Math.random() - 0.5) * (config.zmiennosc / 100) - (odlegloscOdCenyBazowej * config.opor);
-
-            const cenaZamkniecia = Math.max(1, parseFloat((cenaOtwarcia * (1 + procentZmiany)).toFixed(2)));
-            const cenaMaksymalna = parseFloat((Math.max(cenaOtwarcia, cenaZamkniecia) + (Math.random() * (cenaOtwarcia * (config.zmiennosc / 400)))).toFixed(2));
-            const cenaMinimalna = parseFloat((Math.min(cenaOtwarcia, cenaZamkniecia) - (Math.random() * (cenaOtwarcia * (config.zmiennosc / 400)))).toFixed(2));
-
-            daneSwiec.push({
-                x: ostatniaSwieca.x + 1000,
-                o: cenaOtwarcia, h: cenaMaksymalna, l: cenaMinimalna, c: cenaZamkniecia
+            dane.push({
+                x: ostatnia.x + 250,
+                o: otwarcie,
+                h: Math.max(otwarcie, zamkniecie) * 1.01,
+                l: Math.min(otwarcie, zamkniecie) * 0.99,
+                c: zamkniecie
             });
-
-            if (daneSwiec.length > 40) {
-                daneSwiec.shift();
-            }
+            if (dane.length > 40) dane.shift();
         });
 
-        if (wykresGlowny) wykresGlowny.update('none');
-        if (wykresPopup) wykresPopup.update('none');
+        wykres.update('none');
         aktualizujInterfejs();
-    }
+    }, 250);
 
-    setInterval(generujKolejneSwiece, 1000);
+    document.getElementById('action-buy')?.addEventListener('click', () => {
+        const input = document.getElementById('wymiana-amount');
+        const ilosc = Number.parseInt(input?.value ?? '1');
+        if (!Number.isInteger(ilosc) || ilosc <= 0) return;
 
-    // Kupowanie aktywów
-    const btnBuy = document.getElementById('action-buy');
-    if (btnBuy) {
-        btnBuy.addEventListener('click', function () {
-            const iloscInput = document.getElementById('wymiana-amount');
-            const ilosc = parseInt(iloscInput ? iloscInput.value : 1);
-            if (isNaN(ilosc) || ilosc <= 0) return;
+        const koszt = ilosc * aktualnaCena();
+        if (!bank.odejmij(koszt)) {
+            alert('Brak środków!');
+            return;
+        }
 
-            const aktualneDane = daneRynkow[aktualnyRynek];
-            const aktualnaCena = aktualneDane[aktualneDane.length - 1].c;
-            const calkowityKoszt = ilosc * aktualnaCena;
+        const aktywo = aktywa[aktualnyRynek];
+        const nowaIlosc = aktywo.ilosc + ilosc;
+        aktywo.sredniaCena =
+            (aktywo.ilosc * aktywo.sredniaCena + koszt) / nowaIlosc;
+        aktywo.ilosc = nowaIlosc;
+        aktualizujInterfejs();
+    });
 
-            if (portfelGracza.gotowka >= calkowityKoszt) {
-                portfelGracza.gotowka -= calkowityKoszt;
+    document.getElementById('action-sell')?.addEventListener('click', () => {
+        const input = document.getElementById('wymiana-amount');
+        const ilosc = Number.parseInt(input?.value ?? '1');
+        if (!Number.isInteger(ilosc) || ilosc <= 0) return;
 
-                const aktualneAktywo = portfelGracza.aktywa[aktualnyRynek];
-                const nowaIlosc = aktualneAktywo.ilosc + ilosc;
-                aktualneAktywo.sredniaCena = ((aktualneAktywo.ilosc * aktualneAktywo.sredniaCena) + calkowityKoszt) / nowaIlosc;
-                aktualneAktywo.ilosc = nowaIlosc;
+        const aktywo = aktywa[aktualnyRynek];
+        if (aktywo.ilosc < ilosc) {
+            alert('Nie masz tylu aktywów na sprzedaż!');
+            return;
+        }
 
-                aktualizujInterfejs();
-            } else {
-                alert("Brak środków! Zarób więcej hajsu.");
-            }
-        });
-    }
-
-    // Sprzedawanie aktywów
-    const btnSell = document.getElementById('action-sell');
-    if (btnSell) {
-        btnSell.addEventListener('click', function () {
-            const iloscInput = document.getElementById('wymiana-amount');
-            const ilosc = parseInt(iloscInput ? iloscInput.value : 1);
-            if (isNaN(ilosc) || ilosc <= 0) return;
-
-            const aktualneAktywo = portfelGracza.aktywa[aktualnyRynek];
-
-            if (aktualneAktywo.ilosc >= ilosc) {
-                const aktualneDane = daneRynkow[aktualnyRynek];
-                const aktualnaCena = aktualneDane[aktualneDane.length - 1].c;
-
-                portfelGracza.gotowka += ilosc * aktualnaCena;
-                aktualneAktywo.ilosc -= ilosc;
-
-                aktualizujInterfejs();
-            } else {
-                alert("Nie masz tylu aktywów na sprzedaż!");
-            }
-        });
-    }
+        bank.dodaj(ilosc * aktualnaCena());
+        aktywo.ilosc -= ilosc;
+        if (aktywo.ilosc === 0) aktywo.sredniaCena = 0;
+        aktualizujInterfejs();
+    });
 
     aktualizujInterfejs();
 });
