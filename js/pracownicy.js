@@ -68,9 +68,9 @@ function renderujPracownikow() {
         return `
             <div class="pracownik">
                 <img src="${p.obrazek}" alt="pracownik_pp">
-                <div class="info">
-                    <div class="nazwa">${p.nazwa}</div>
-                    <div class="poziom">Poziom: ${p.poziom} (${obecnyZarobek}$/s)</div>
+                <div class="pracownik-info">
+                    <div class="pracownik-nazwa">${p.nazwa}</div>
+                    <div class="pracownik-poziom">Poziom: ${p.poziom} (${obecnyZarobek}$/s)</div>
                 </div>
                 <button
                     class="btn-kup-pracownika"
