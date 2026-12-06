@@ -1,134 +1,302 @@
+@import url('../colors.css');
+
 #uzytkownik-popup {
-    /* PODSTAWOWE USTAWIENIA */
     display: none;
     flex-direction: column;
-    position: absolute;
-    left: 50%;
-    top: 50%;
-    transform: translate(-50%, -50%);
-    width: 85%;
-    height: 90%;
-    background-color: #324f77ee;
-    color: white;
-    border-radius: 10px;
-    overflow-y: auto;
+    position: fixed;
+    inset: 0;
+    margin: auto;
+    width: min(92vw, 640px);
+    height: min(90vh, 760px);
+    height: min(90dvh, 760px);
+    padding: 0;
+    box-sizing: border-box;
+    overflow: hidden;
 
+    background: var(--popup-bg);
+    color: var(--biały);
+    border: 1px solid var(--kafelek-border);
+    border-radius: 10px;
+    box-shadow: 0 10px 30px var(--kafelek-shadow), 0 4px 6px var(--kafelek-shadow);
+    -webkit-backdrop-filter: blur(5px);
+    backdrop-filter: blur(5px);
 }
 
-.popup-info {
-    margin: 2%;
+#uzytkownik-popup[open] {
+    display: flex;
+}
+
+#uzytkownik-popup::backdrop {
+    background: #000000b3;
+    -webkit-backdrop-filter: blur(3px);
+    backdrop-filter: blur(3px);
+}
+
+#uzytkownik-popup .popup-info,
+#uzytkownik-popup .popup-pracownik-info {
+    flex-shrink: 0;
+    height: clamp(48px, 8vh, 64px);
     display: grid;
     grid-template-columns: 1fr auto 1fr;
     align-items: center;
+    margin: 0;
+    padding: 0 clamp(10px, 2vw, 18px);
+    border-bottom: 1px solid var(--rozdzielacz);
 }
 
-.popup-etykieta{
-    font-size: 1.5rem;
+#uzytkownik-popup .popup-etykieta {
+    grid-column: 2;
+    font-size: clamp(1.05rem, min(3.4vw, 3.6vh), 1.5rem);
     letter-spacing: 0.8px;
-    color: #cbd5e0;
+    color: var(--etykieta);
     font-weight: 600;
     line-height: 1;
+    text-align: center;
 }
 
-.popup-info .popup-etykieta {
-    grid-column: 2;
-}
-
-.popup-info .wyjdz {
+#uzytkownik-popup .wyjdz {
     grid-column: 3;
     justify-self: end;
+    width: clamp(34px, min(5vw, 6vh), 46px);
+    height: clamp(34px, min(5vw, 6vh), 46px);
+    aspect-ratio: 1 / 1;
+    padding: 0;
+    flex-shrink: 0;
+    font-size: clamp(1rem, min(3.2vw, 3.6vh), 1.5rem);
+    line-height: 1;
+    touch-action: manipulation;
 }
 
-/* TO ZROBIL CLAUDE BO NIE WIEDZIALEM CO I JAK ZROBIC *TRZEBA PRZEEDYTOWAC* */
+#uzytkownik-popup .wyjdz:hover {
+    background: var(--przycisk-hover-bg);
+    color: var(--biały);
+}
+
+#uzytkownik-popup .wyjdz:active {
+    transform: scale(0.95);
+    background: var(--przycisk-active-bg);
+}
 
 .popup-tresc {
-    flex: 1;
-    min-height: 0;
+    height: calc(100% - clamp(48px, 8vh, 64px));
+    overflow-x: hidden;
     overflow-y: auto;
-    margin: 0 2% 2%;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior: contain;
+    margin: 0;
+    padding: clamp(8px, 1.8vh, 16px) clamp(10px, 2vw, 18px);
     display: flex;
     flex-direction: column;
-    gap: 16px;
+    gap: clamp(8px, 1.6vh, 16px);
 }
 
 .popup-sekcja {
-    background: #ffffff0f;
-    border: 1px solid #ffffff1a;
+    background: var(--popup-sekcja-bg);
+    border: 1px solid var(--kafelek-border);
     border-radius: 10px;
-    padding: 6px 14px;
+    padding: clamp(4px, 0.8vh, 8px) clamp(10px, 2vw, 16px);
+    flex-shrink: 0;
 }
 
 .popup-naglowek {
-    font-size: 0.85rem;
+    font-size: clamp(0.7rem, min(1.8vw, 2.2vh), 0.9rem);
     letter-spacing: 1px;
     text-transform: uppercase;
-    color: #a0aec0;
-    padding: 8px 0 4px;
+    color: var(--info);
+    font-weight: 600;
+    padding: clamp(6px, 1vh, 10px) 0 clamp(2px, 0.5vh, 4px);
 }
 
 .popup-wiersz {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 12px;
-    min-height: 48px;               /* wygodne pod palec na iPadzie */
-    border-bottom: 1px solid #ffffff14;
-    font-size: 1rem;
+    flex-wrap: wrap;
+    gap: clamp(6px, 1.2vh, 12px) 12px;
+    min-height: clamp(44px, 6.5vh, 52px);
+    padding: 4px 0;
+    border-bottom: 1px solid var(--popup-linia);
+    font-size: clamp(0.85rem, min(2.4vw, 2.6vh), 1.05rem);
+    color: var(--etykieta);
 }
-.popup-wiersz:last-child { border-bottom: none; }
+
+.popup-wiersz:last-child {
+    border-bottom: none;
+}
+
+.popup-wiersz > label:not(.przelacznik),
+.popup-wiersz > span {
+    min-width: 0;
+}
 
 .popup-input {
     -webkit-appearance: none;
     appearance: none;
-    background: #1a202c;
-    color: white;
-    border: 1px solid #4a5568;
+    background: var(--input-bg);
+    color: var(--biały);
+    border: 1px solid var(--input-border);
     border-radius: 6px;
-    padding: 8px 10px;
-    font-size: 0.95rem;
-    min-width: 140px;
+    padding: clamp(6px, 1vh, 9px) clamp(8px, 1.4vw, 12px);
+    font-size: clamp(0.85rem, min(2.4vw, 2.4vh), 1rem);
+    font-family: inherit;
+    min-width: clamp(110px, 28vw, 170px);
+    max-width: 100%;
     outline: none;
+    transition: border-color 0.2s ease;
 }
-.popup-input:focus { border-color: #487ebb; }
+
+.popup-input:focus {
+    border-color: var(--input-focus);
+}
+
+select.popup-input {
+    padding-right: 30px;
+    cursor: pointer;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'><path d='M1 1l5 5 5-5' fill='none' stroke='%23cbd5e0' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/></svg>");
+    background-repeat: no-repeat;
+    background-position: right 10px center;
+}
 
 .popup-przycisk {
     -webkit-appearance: none;
     appearance: none;
-    background: #487ebb;
-    color: white;
-    border: 1px solid #3182ce;
-    border-radius: 6px;
-    padding: 8px 14px;
+    background: var(--przycisk-active-bg);
+    color: var(--biały);
+    border: 1px solid var(--przycisk-active-border);
+    border-radius: 20px;
+    padding: clamp(6px, 1vh, 9px) clamp(12px, 2vw, 18px);
+    font-size: clamp(0.8rem, min(2.2vw, 2.3vh), 0.95rem);
+    font-family: inherit;
     font-weight: 600;
+    line-height: 1;
     cursor: pointer;
+    touch-action: manipulation;
+    transition: all 0.2s ease;
 }
-.popup-przycisk:active { transform: scale(0.96); }
+
+.popup-przycisk:hover {
+    box-shadow: 0 2px 6px var(--przycisk-active-shadow);
+    filter: brightness(1.1);
+}
+
+.popup-przycisk:active {
+    transform: scale(0.95);
+    box-shadow: none;
+}
 
 .popup-przycisk--groza {
-    background: #f56565;
-    border-color: #e53e3e;
+    background: var(--reset-bg);
+    border-color: var(--reset-border);
 }
 
-/* przełącznik bez JS */
-.przelacznik { position: relative; display: inline-block; width: 46px; height: 26px; }
-.przelacznik input { opacity: 0; width: 0; height: 0; }
-.przelacznik-suwak {
-    position: absolute; inset: 0;
-    background: #4a5568;
-    border-radius: 26px;
-    transition: background 0.2s;
-    cursor: pointer;
+.popup-przycisk--groza:hover {
+    background: var(--reset-border);
+    box-shadow: 0 4px 12px var(--reset-hover-shadow);
 }
+
+.przelacznik {
+    position: relative;
+    display: inline-block;
+    flex-shrink: 0;
+    width: 46px;
+    height: 26px;
+}
+
+.przelacznik input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+
+.przelacznik-suwak {
+    position: absolute;
+    inset: 0;
+    background: var(--input-border);
+    border: 1px solid var(--przycisk-border);
+    border-radius: 26px;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
 .przelacznik-suwak::before {
     content: "";
     position: absolute;
-    width: 20px; height: 20px;
-    left: 3px; top: 3px;
-    background: white;
+    width: 20px;
+    height: 20px;
+    left: 2px;
+    top: 2px;
+    background: var(--biały);
     border-radius: 50%;
-    transition: transform 0.2s;
+    transition: transform 0.2s ease;
 }
-.przelacznik input:checked + .przelacznik-suwak { background: #48bb78; }
-.przelacznik input:checked + .przelacznik-suwak::before { transform: translateX(20px); }
 
-/* DODAJ RESPONSYWNOSC */
+.przelacznik input:checked + .przelacznik-suwak {
+    background: var(--checked);
+    border-color: var(--checked-border);
+}
+
+.przelacznik input:checked + .przelacznik-suwak::before {
+    transform: translateX(20px);
+}
+
+.przelacznik input:focus-visible + .przelacznik-suwak {
+    outline: 2px solid var(--przycisk-active-border);
+    outline-offset: 2px;
+}
+
+@media (max-width: 700px) {
+    #uzytkownik-popup {
+        width: 94vw;
+        height: 92vh;
+        height: 92dvh;
+    }
+}
+
+@media (max-width: 480px) {
+    .popup-wiersz {
+        flex-direction: column;
+        align-items: stretch;
+        justify-content: center;
+        padding: 8px 0;
+    }
+
+    .popup-wiersz .popup-input,
+    .popup-wiersz .popup-przycisk {
+        width: 100%;
+        min-width: 0;
+    }
+
+    .popup-wiersz:has(.przelacznik) {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+    }
+}
+
+@media (max-height: 500px) {
+    #uzytkownik-popup {
+        width: 96vw;
+        height: 96vh;
+        height: 96dvh;
+    }
+
+    .popup-wiersz {
+        min-height: 38px;
+    }
+
+    .popup-naglowek {
+        padding-top: 4px;
+    }
+}
+
+@media (min-width: 700px) and (max-height: 500px) {
+    #uzytkownik-popup {
+        width: min(96vw, 900px);
+    }
+
+    .popup-tresc {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        align-content: start;
+    }
+}

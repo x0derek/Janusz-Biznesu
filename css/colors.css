@@ -87,4 +87,15 @@
 
     /* STRONA */
     --bg: #151515;
+
+    /* POPUPY */
+    --popup-bg: #223a5cf7;
+    --popup-sekcja-bg: #ffffff0f;
+    --popup-linia: #ffffff14;
+
+    --checked : #48bb78;
+    --checked-border: #48bb784d;
+
+    --reset-bg: #f56565;
+    --reset-border: #e53e3e;
 }

@@ -63,7 +63,8 @@
                         <button class="zadanie-opis wykonane">Zarób 1 000 000 PLN</button>
                         <button class="zadanie-opis wykonane">Urodź się</button>
                         <button class="zadanie-opis wykonane">Przeżyj 2 wojnę światową czy coś</button>
-                        <button class="zadanie-opis niewykonane">Wygraj walkę z Tomkiem mówiąc mu, że windows jest lepszy</button>
+                        <button class="zadanie-opis niewykonane">Wygraj walkę z Tomkiem mówiąc mu, że windows jest
+                            lepszy</button>
                         <button class="zadanie-opis niewykonane">Umyj się</button>
                         <button class="zadanie-opis niewykonane">Zjedz śniadanie</button>
                     </div>
@@ -140,7 +141,6 @@
         </div>
         <!-- TO ZROBIL CLAUDE BO NIE WIEDZIALEM CO I JAK ZROBIC *TRZEBA PRZEEDYTOWAC* -->
         <div class="popup-tresc">
-
             <section class="popup-sekcja">
                 <h3 class="popup-naglowek">Profil</h3>
                 <div class="popup-wiersz">
@@ -163,53 +163,53 @@
                         <option>EUR</option>
                         <option>USD</option>
                     </select>
+                    <div class="popup-wiersz">
+                        <label for="ustaw-tempo">Tempo giełdy</label>
+                        <select id="ustaw-tempo" class="popup-input">
+                            <option>Wolne</option>
+                            <option selected>Normalne</option>
+                            <option>Szybkie</option>
+                        </select>
+                    </div>
+                    <div class="popup-wiersz">
+                        <span>Potwierdzaj transakcje</span>
+                        <label class="przelacznik">
+                            <input type="checkbox" checked>
+                            <span class="przelacznik-suwak"></span>
+                        </label>
+                    </div>
+            </section>
+
+            <section class="popup-sekcja">
+                <h3 class="popup-naglowek">Wygląd</h3>
+                <div class="popup-wiersz">
+                    <label for="ustaw-motyw">Motyw</label>
+                    <select id="ustaw-motyw" class="popup-input">
+                        <option>Granatowy</option>
+                        <option>Ciemny</option>
+                        <option>Jasny</option>
+                    </select>
+                </div>
+                <div class="popup-wiersz">
+                    <span>Animacje</span>
+                    <label class="przelacznik">
+                        <input type="checkbox" checked>
+                        <span class="przelacznik-suwak"></span>
+                    </label>
+                </div>
+            </section>
+
+            <section class="popup-sekcja">
+                <h3 class="popup-naglowek">Dane</h3>
+                <div class="popup-wiersz">
+                    <span>Reset gry</span>
+                    <button class="popup-przycisk popup-przycisk--groza">Resetuj</button>
+                </div>
+            </section>
+
+        </div>
+        </div>
     </dialog>
-    <div class="popup-wiersz">
-        <label for="ustaw-tempo">Tempo giełdy</label>
-        <select id="ustaw-tempo" class="popup-input">
-            <option>Wolne</option>
-            <option selected>Normalne</option>
-            <option>Szybkie</option>
-        </select>
-    </div>
-    <div class="popup-wiersz">
-        <span>Potwierdzaj transakcje</span>
-        <label class="przelacznik">
-            <input type="checkbox" checked>
-            <span class="przelacznik-suwak"></span>
-        </label>
-    </div>
-    </section>
-
-    <section class="popup-sekcja">
-        <h3 class="popup-naglowek">Wygląd</h3>
-        <div class="popup-wiersz">
-            <label for="ustaw-motyw">Motyw</label>
-            <select id="ustaw-motyw" class="popup-input">
-                <option>Granatowy</option>
-                <option>Ciemny</option>
-                <option>Jasny</option>
-            </select>
-        </div>
-        <div class="popup-wiersz">
-            <span>Animacje</span>
-            <label class="przelacznik">
-                <input type="checkbox" checked>
-                <span class="przelacznik-suwak"></span>
-            </label>
-        </div>
-    </section>
-
-    <section class="popup-sekcja">
-        <h3 class="popup-naglowek">Dane</h3>
-        <div class="popup-wiersz">
-            <span>Reset gry</span>
-            <button class="popup-przycisk popup-przycisk--groza">Resetuj</button>
-        </div>
-    </section>
-
-    </div>
-    </div>
 </body>
 
 </html>
