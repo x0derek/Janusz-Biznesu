@@ -1,0 +1,15 @@
+:root{
+    --przycisk-active-bg: #487ebb;
+    --przycisk-active-border: #3182ce;
+    --przycisk-active-shadow: #3182ce66;
+    --input-focus: #48bb78;
+    --mieszkanie-bg-parzysty: #314b70a8;
+    --pracownik-bg-parzysty: #314b70a8;
+    --wypelnienie-poziomu-bg: #2458c9c7;
+    --kafelek-bg: #2a4365a8;
+    --kafelek-shadow: #00000033;
+    --bg: #151515;
+    --popup-bg: #223a5cf7;
+    --popup-border: #ffffff1a;
+    --popup-shadow: #00000033;
+}

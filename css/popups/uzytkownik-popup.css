@@ -15,9 +15,9 @@
 
     background: var(--popup-bg);
     color: var(--biały);
-    border: 1px solid var(--kafelek-border);
+    border: 1px solid var(--popup-border);
     border-radius: 10px;
-    box-shadow: 0 10px 30px var(--kafelek-shadow), 0 4px 6px var(--kafelek-shadow);
+    box-shadow: 0 10px 30px var(--popup-shadow), 0 4px 6px var(--popup-shadow);
     -webkit-backdrop-filter: blur(5px);
     backdrop-filter: blur(5px);
 }
@@ -92,7 +92,7 @@
 
 .popup-sekcja {
     background: var(--popup-sekcja-bg);
-    border: 1px solid var(--kafelek-border);
+    border: 1px solid var(--popup-border);
     border-radius: 10px;
     padding: clamp(4px, 0.8vh, 8px) clamp(10px, 2vw, 16px);
     flex-shrink: 0;

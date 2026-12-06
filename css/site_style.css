@@ -1,4 +1,4 @@
-@import url('../colors.css');
+@import url('colors/all-colors.css');
 * {
     margin: 0;
     padding: 0;
