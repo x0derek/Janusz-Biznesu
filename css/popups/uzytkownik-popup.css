@@ -26,12 +26,6 @@
     display: flex;
 }
 
-#uzytkownik-popup::backdrop {
-    background: #000000b3;
-    -webkit-backdrop-filter: blur(3px);
-    backdrop-filter: blur(3px);
-}
-
 #uzytkownik-popup .popup-info,
 #uzytkownik-popup .popup-pracownik-info {
     flex-shrink: 0;
@@ -132,7 +126,7 @@
 .popup-input {
     -webkit-appearance: none;
     appearance: none;
-    background: var(--input-bg);
+    background: var(--popup-input-background);
     color: var(--biały);
     border: 1px solid var(--input-border);
     border-radius: 6px;

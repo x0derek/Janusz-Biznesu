@@ -17,6 +17,9 @@ document.addEventListener('DOMContentLoaded', () => {
     const statusSplaty = document.getElementById('bank-repay-status');
     const saldo = document.getElementById('bank-popup-balance');
     const limit = document.getElementById('bank-popup-limit');
+    const pasekLimitu = document.getElementById('bank-limit-wypelnienie');
+    const dostepne = document.getElementById('bank-popup-dostepne');
+    const pasekTekst = document.getElementById('bank-limit-tekst');
     const dlug = document.getElementById('bank-popup-debt');
     const liczbaPozyczek = document.getElementById('bank-popup-loan-count');
 
@@ -30,9 +33,16 @@ document.addEventListener('DOMContentLoaded', () => {
     function odswiez() {
         const calyDlug = bank.pobierzSumePozyczek();
         const dostepnyLimit = bank.pobierzDostepnyLimitPozyczek();
+        const limitCalkowity = bank.pobierzLimitPozyczek();
+        const procentWykorzystania = limitCalkowity > 0
+            ? Math.min(100, (calyDlug / limitCalkowity) * 100)
+            : 0;
 
         saldo.textContent = formatujKwote(bank.gotowka);
-        limit.textContent = `Limit: ${formatujKwote(bank.pobierzLimitPozyczek())}; dostępne: ${formatujKwote(dostepnyLimit)}.`;
+        limit.innerHTML = `<span class="limit-etykieta">Twój limit</span><span class="hajs">${formatujKwote(limitCalkowity)}</span><small>tyle bank maksymalnie Ci pożyczy</small>`;
+        dostepne.innerHTML = `<span class="limit-etykieta">Możesz pożyczyć</span><span class="hajs">${formatujKwote(dostepnyLimit)}</span><small>limit minus to, co już jesteś winien</small>`;
+        pasekLimitu.style.width = `${procentWykorzystania}%`;
+        pasekTekst.textContent = `Wykorzystano ${procentWykorzystania.toFixed(0)}% limitu`;
         dlug.textContent = formatujKwote(calyDlug);
         liczbaPozyczek.textContent = String(bank.pozyczki.length);
         inputPozyczki.max = String(dostepnyLimit);
@@ -44,6 +54,7 @@ document.addEventListener('DOMContentLoaded', () => {
         popup.style.display = 'flex';
         popup.setAttribute('aria-hidden', 'false');
         stronaGlowna.inert = true;
+        stronaGlowna.style.filter = 'blur(0.2rem)';
         inputPozyczki.focus();
     }
 
@@ -51,6 +62,7 @@ document.addEventListener('DOMContentLoaded', () => {
         popup.style.display = 'none';
         popup.setAttribute('aria-hidden', 'true');
         stronaGlowna.inert = false;
+        stronaGlowna.style.filter = 'none';
         przyciskBanku.focus();
     }
 

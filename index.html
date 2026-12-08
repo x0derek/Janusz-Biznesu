@@ -203,35 +203,62 @@
 
         </div>
     </div>
-    <div id="bank-popup" aria-hidden="true">
-        <div role="dialog" aria-modal="true" aria-labelledby="bank-popup-title">
-            <div>
-                <h2 id="bank-popup-title">Bank — pożyczki</h2>
-                <button id="bank-popup-close" type="button" aria-label="Zamknij">❌</button>
-            </div>
-            <div>
-                <p>Saldo: <strong id="bank-popup-balance">0,00 PLN</strong></p>
-                <p id="bank-popup-limit"></p>
-                <form id="bank-borrow-form">
-                    <h3>Weź pożyczkę</h3>
-                    <label for="bank-borrow-amount">Kwota (PLN)</label>
-                    <input id="bank-borrow-amount" type="number" min="0.01" step="0.01" required>
-                    <button type="submit">Wypożycz</button>
-                    <p id="bank-borrow-status" aria-live="polite"></p>
-                </form>
+    <div id="bank-popup" role="dialog" aria-modal="true" aria-labelledby="bank-popup-title" aria-hidden="true">
+        <div class="popup-info">
+            <span class="popup-etykieta" id="bank-popup-title">Bank — pożyczki</span>
+            <button class="wyjdz" id="bank-popup-close" type="button" aria-label="Zamknij">❌</button>
+        </div>
+        <div class="popup-tresc">
+            <section class="popup-sekcja">
+                <div class="popup-wiersz">
+                    <span>Saldo:</span>
+                    <strong id="bank-popup-balance">0,00 PLN</strong>
+                </div>
+                <div class="popup-wiersz" id="limit-dostepne">
+                    <p id="bank-popup-limit"></p>
+                    <p id="bank-popup-dostepne"></p>
+                    <div class="limit-pasek-wrapper">
+                        <div class="limit-pasek">
+                            <div id="bank-limit-wypelnienie"></div>
+                        </div>
+                        <span id="bank-limit-tekst"></span>
+                    </div>
+                </div>
+            </section>
 
-                <section>
-                    <h3>Spłać pożyczki</h3>
-                    <p>Łączny dług: <strong id="bank-popup-debt">0,00 PLN</strong></p>
-                    <p>Aktywne pożyczki: <span id="bank-popup-loan-count">0</span></p>
-                    <form id="bank-repay-form">
+            <form class="popup-sekcja" id="bank-borrow-form">
+                <h3 class="popup-naglowek">Weź pożyczkę</h3>
+                <div class="popup-wiersz">
+                    <label for="bank-borrow-amount">Kwota (PLN)</label>
+                    <input id="bank-borrow-amount" class="popup-input" type="number" min="0.01" step="0.01" required>
+                </div>
+                <div class="popup-wiersz">
+                    <p id="bank-borrow-status" aria-live="polite"></p>
+                    <button class="popup-przycisk" type="submit">Wypożycz</button>
+                </div>
+            </form>
+
+            <section class="popup-sekcja">
+                <h3 class="popup-naglowek">Spłać pożyczki</h3>
+                <div class="popup-wiersz">
+                    <span>Łączny dług:</span>
+                    <strong id="bank-popup-debt">0,00 PLN</strong>
+                </div>
+                <div class="popup-wiersz">
+                    <span>Aktywne pożyczki:</span>
+                    <span id="bank-popup-loan-count">0</span>
+                </div>
+                <form id="bank-repay-form">
+                    <div class="popup-wiersz">
                         <label for="bank-repay-amount">Kwota spłaty (PLN)</label>
-                        <input id="bank-repay-amount" type="number" min="0.01" step="0.01" required>
-                        <button type="submit">Spłać</button>
-                    </form>
-                    <p id="bank-repay-status" aria-live="polite"></p>
-                </section>
-            </div>
+                        <input id="bank-repay-amount" class="popup-input" type="number" min="0.01" step="0.01" required>
+                    </div>
+                    <div class="popup-wiersz">
+                        <p id="bank-repay-status" aria-live="polite"></p>
+                        <button class="popup-przycisk" type="submit">Spłać</button>
+                    </div>
+                </form>
+            </section>
         </div>
     </div>
 </body>
