@@ -1,4 +1,8 @@
 const KLUCZ_ZAPISU = "Portfel"
+const OKRES_ODSETEK = 10 * 60 * 1000;
+const MNOZNIK_ODSETEK = 1.025;
+const MAKSYMALNY_DLUG = Number.MAX_SAFE_INTEGER;
+const ZAOKRAGLIJ = kwota => Math.round(kwota * 100) / 100;
 
 export const progiPoziomow = [
     { poziom: 1, wymaganaKwota: 0 },
@@ -17,6 +21,8 @@ export const bank = {
     gotowka: 100.00,
     najwyzszaGotowka: 100.00,
     poziom: 1,
+    pozyczki: [],
+    limitPozyczek: null,
 
     osiagnietePoziomy: {
         1: true,
@@ -79,6 +85,90 @@ export const bank = {
         return false;
     },
 
+    aktualizujOdsetkiPozyczek() {
+        const teraz = Date.now();
+        let zmieniono = false;
+
+        this.pozyczki.forEach(pozyczka => {
+            const okresy = Math.floor((teraz - pozyczka.ostatnieOdsetki) / OKRES_ODSETEK);
+            if (okresy < 1) return;
+
+            pozyczka.pozostalo = ZAOKRAGLIJ(Math.min(
+                MAKSYMALNY_DLUG,
+                pozyczka.pozostalo * Math.pow(MNOZNIK_ODSETEK, okresy)
+            ));
+            pozyczka.ostatnieOdsetki += okresy * OKRES_ODSETEK;
+            zmieniono = true;
+        });
+
+        if (zmieniono) this.zapisz();
+    },
+
+    pobierzSumePozyczek() {
+        this.aktualizujOdsetkiPozyczek();
+        return ZAOKRAGLIJ(Math.min(
+            MAKSYMALNY_DLUG,
+            this.pozyczki.reduce((suma, pozyczka) => suma + pozyczka.pozostalo, 0)
+        ));
+    },
+
+    pobierzLimitPozyczek() {
+        if (this.pozyczki.length > 0) return this.limitPozyczek ?? 0;
+        return ZAOKRAGLIJ(Math.max(0, this.gotowka * 5));
+    },
+
+    pobierzDostepnyLimitPozyczek() {
+        const wykorzystanyLimit = this.pozyczki.reduce((suma, pozyczka) => suma + pozyczka.kwota, 0);
+        return ZAOKRAGLIJ(Math.max(0, this.pobierzLimitPozyczek() - wykorzystanyLimit));
+    },
+
+    wezPozyczke(kwota) {
+        const nowaPozyczka = ZAOKRAGLIJ(kwota);
+        const dostepnyLimit = this.pobierzDostepnyLimitPozyczek();
+        if (!Number.isFinite(nowaPozyczka) || nowaPozyczka <= 0 || nowaPozyczka > dostepnyLimit) {
+            return false;
+        }
+
+        if (this.pozyczki.length === 0) {
+            this.limitPozyczek = this.pobierzLimitPozyczek();
+        }
+
+        this.pozyczki.push({
+            kwota: nowaPozyczka,
+            pozostalo: ZAOKRAGLIJ(nowaPozyczka * 1.01),
+            ostatnieOdsetki: Date.now()
+        });
+
+        this.gotowka = ZAOKRAGLIJ(this.gotowka + nowaPozyczka);
+        this.zapisz();
+        this.odswiezUI();
+        return true;
+    },
+
+    splacPozyczki(kwota) {
+        const doSplaty = ZAOKRAGLIJ(kwota);
+        if (!Number.isFinite(doSplaty) || doSplaty <= 0) return false;
+
+        const calyDlug = this.pobierzSumePozyczek();
+        if (doSplaty > calyDlug || this.gotowka < doSplaty) return false;
+        if (!this.odejmij(doSplaty)) return false;
+
+        let pozostalaSplata = doSplaty;
+        while (pozostalaSplata > 0 && this.pozyczki.length > 0) {
+            const pozyczka = this.pozyczki[0];
+            const splata = Math.min(pozostalaSplata, pozyczka.pozostalo);
+            pozyczka.pozostalo = ZAOKRAGLIJ(pozyczka.pozostalo - splata);
+            pozostalaSplata = ZAOKRAGLIJ(pozostalaSplata - splata);
+
+            if (pozyczka.pozostalo <= 0) this.pozyczki.shift();
+        }
+
+        if (this.pozyczki.length === 0) this.limitPozyczek = null;
+        this.zapisz();
+        this.odswiezUI();
+        return true;
+    },
+
     ustawMnoznik(typ, nowaWartosc) {
         if (this.mnozniki.hasOwnProperty(typ)) {
             this.mnozniki[typ] = nowaWartosc;
@@ -109,7 +199,9 @@ export const bank = {
             najwyzszaGotowka: this.najwyzszaGotowka,
             poziom: this.poziom,
             osiagnietePoziomy: this.osiagnietePoziomy,
-            mnozniki: this.mnozniki
+            mnozniki: this.mnozniki,
+            pozyczki: this.pozyczki,
+            limitPozyczek: this.limitPozyczek
         }));
     },
 
@@ -122,7 +214,22 @@ export const bank = {
             this.poziom = dane.poziom ?? 1;
             this.osiagnietePoziomy = { ...this.osiagnietePoziomy, ...dane.osiagnietePoziomy };
             this.mnozniki = { ...this.mnozniki, ...dane.mnozniki };
+            this.pozyczki = Array.isArray(dane.pozyczki)
+                ? dane.pozyczki.filter(pozyczka =>
+                    pozyczka
+                    && Number.isFinite(pozyczka.kwota)
+                    && pozyczka.kwota > 0
+                    && Number.isFinite(pozyczka.pozostalo)
+                    && pozyczka.pozostalo > 0
+                    && Number.isFinite(pozyczka.ostatnieOdsetki))
+                : [];
+            this.limitPozyczek = this.pozyczki.length > 0
+                ? (Number.isFinite(dane.limitPozyczek)
+                    ? dane.limitPozyczek
+                    : this.pozyczki.reduce((suma, pozyczka) => suma + pozyczka.kwota, 0))
+                : null;
         }
+        this.aktualizujOdsetkiPozyczek();
         this.sprawdzPoziom();
         this.odswiezUI();
     }

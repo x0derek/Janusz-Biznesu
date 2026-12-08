@@ -21,6 +21,7 @@
     <script type="module" src="js/mieszkania.js"></script>
     <script type="module" src="js/wydarzenia.js"></script>
     <script type="module" src="js/popupy/uzytkownik-popup.js"></script>
+    <script type="module" src="js/popupy/bank-popup.js"></script>
     <script type="module" src="js/gielda.js"></script>
     <title>Janusz_Biznesu</title>
 </head>
@@ -119,10 +120,11 @@
                 <div id="wydarzenia-lista" aria-live="polite"></div>
             </div>
             <!-- bank -->
-            <div class="grid-item bank">
+            <button type="button" class="grid-item bank" id="bank-open" aria-label="Otwórz bank">
                 <span class="bank-etykieta">BANK</span>
                 <img src="obrazy/bank/bank.svg" alt="bank">
-            </div>
+                <span class="bank-prompt">Pożyczki</span>
+            </button>
         </div>
     </section>
     <div id="uzytkownik-popup" aria-hidden="true">
@@ -199,6 +201,37 @@
             </section>
             </section>
 
+        </div>
+    </div>
+    <div id="bank-popup" aria-hidden="true">
+        <div role="dialog" aria-modal="true" aria-labelledby="bank-popup-title">
+            <div>
+                <h2 id="bank-popup-title">Bank — pożyczki</h2>
+                <button id="bank-popup-close" type="button" aria-label="Zamknij">❌</button>
+            </div>
+            <div>
+                <p>Saldo: <strong id="bank-popup-balance">0,00 PLN</strong></p>
+                <p id="bank-popup-limit"></p>
+                <form id="bank-borrow-form">
+                    <h3>Weź pożyczkę</h3>
+                    <label for="bank-borrow-amount">Kwota (PLN)</label>
+                    <input id="bank-borrow-amount" type="number" min="0.01" step="0.01" required>
+                    <button type="submit">Wypożycz</button>
+                    <p id="bank-borrow-status" aria-live="polite"></p>
+                </form>
+
+                <section>
+                    <h3>Spłać pożyczki</h3>
+                    <p>Łączny dług: <strong id="bank-popup-debt">0,00 PLN</strong></p>
+                    <p>Aktywne pożyczki: <span id="bank-popup-loan-count">0</span></p>
+                    <form id="bank-repay-form">
+                        <label for="bank-repay-amount">Kwota spłaty (PLN)</label>
+                        <input id="bank-repay-amount" type="number" min="0.01" step="0.01" required>
+                        <button type="submit">Spłać</button>
+                    </form>
+                    <p id="bank-repay-status" aria-live="polite"></p>
+                </section>
+            </div>
         </div>
     </div>
 </body>
