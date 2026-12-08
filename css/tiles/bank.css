@@ -1,31 +1,316 @@
 @import url('../colors.css');
 
 .bank {
-    padding: clamp(3px, 0.6vh, 5px);
+    -webkit-appearance: none;
+    appearance: none;
+    container: bank / inline-size;
     display: flex;
     flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    overflow: hidden;
+    align-items: stretch;
+    justify-content: space-between;
+    gap: clamp(4px, 1vh, 8px);
+    padding: clamp(8px, 1.5vh, 12px) clamp(10px, 2vw, 16px);
     min-width: 0;
     min-height: 0;
+    overflow: hidden;
+    box-sizing: border-box;
+    text-align: left;
+    font-family: inherit;
+    color: var(--biały);
+    cursor: pointer;
+    touch-action: manipulation;
+    transition: filter 0.2s ease, transform 0.1s ease;
 }
 
-.bank img {
+.bank:active {
+    transform: scale(0.98);
+}
+
+.bank:focus-visible {
+    outline: 2px solid var(--przycisk-active-border);
+    outline-offset: -2px;
+}
+
+@media (hover: hover) {
+    .bank:hover {
+        filter: brightness(1.08);
+    }
+}
+
+/* ---------- Nagłówek: ikona + nazwa + status ---------- */
+
+.bank-naglowek {
+    display: flex;
+    align-items: center;
+    gap: clamp(5px, 1vw, 8px);
     width: 100%;
-    height: 100%;
-    max-width: 100%;
-    max-height: 100%;
+    min-width: 0;
+    flex-shrink: 0;
+    padding-bottom: clamp(3px, 0.6vh, 5px);
+    border-bottom: 1px solid var(--rozdzielacz);
+}
+
+.bank-naglowek img {
+    width: clamp(20px, min(3.6vw, 4.4vh), 34px);
+    height: clamp(20px, min(3.6vw, 4.4vh), 34px);
+    aspect-ratio: 1 / 1;
+    flex-shrink: 0;
     object-fit: contain;
     display: block;
-    min-height: 0;
+    -webkit-user-drag: none;
 }
 
 .bank-etykieta {
-    margin-top: 3%;
     font-size: clamp(1rem, min(2.8vw, 4vh), 1.5rem);
     letter-spacing: 0.8px;
     color: var(--etykieta);
     font-weight: 600;
     line-height: 1;
+    min-width: 0;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.bank-status {
+    margin-left: auto;
+    flex-shrink: 0;
+    font-size: clamp(0.6rem, min(1.7vw, 2.4vh), 0.9rem);
+    padding: clamp(3px, 0.7vh, 6px) clamp(6px, 1.4vw, 12px);
+    border-radius: 20px;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    line-height: 1;
+    white-space: nowrap;
+    background: var(--pozytywny-bg);
+    color: var(--pozytywny);
+    border: 1px solid var(--pozytywny-border);
+}
+
+.bank--dlug .bank-status {
+    background: var(--negatywny-bg);
+    color: var(--negatywny);
+    border-color: var(--negatywny-border);
+}
+
+/* ---------- Kwota do spłaty ---------- */
+
+.bank-dlug {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: clamp(2px, 0.5vh, 4px);
+    flex: 1 1 auto;
+    min-width: 0;
+    min-height: 0;
+}
+
+.bank-dlug-etykieta {
+    font-size: clamp(0.75rem, min(1.8vw, 2.2vh), 1.2rem);
+    color: var(--etykieta);
+    font-weight: normal;
+    line-height: 1.2;
+    white-space: nowrap;
+}
+
+.bank-dlug-kwota {
+    font-size: clamp(1.2rem, min(3.4vw, 4.8vh), 1.8rem);
+    font-weight: 800;
+    letter-spacing: -0.5px;
+    line-height: 1.1;
+    color: var(--biały);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.bank--dlug .bank-dlug-kwota {
+    color: var(--negatywny);
+}
+
+/* ---------- Pasek postępu spłaty (jak #pasek-poziomu) ---------- */
+
+.bank-postep {
+    display: flex;
+    flex-direction: column;
+    gap: clamp(3px, 0.6vh, 5px);
+    width: 100%;
+    min-width: 0;
+    flex-shrink: 0;
+}
+
+.bank-pasek {
+    width: 100%;
+    height: clamp(8px, 1.4vh, 12px);
+    box-sizing: border-box;
+    background-color: var(--pasek-poziomu-bg);
+    border: 1px solid var(--pasek-poziomu-border);
+    border-radius: 5px;
+    overflow: hidden;
+}
+
+#bank-kafelek-pasek {
+    height: 100%;
+    width: 0;
+    background-color: var(--wypelnienie-poziomu-bg);
+    transition: width 0.3s ease;
+}
+
+/* ---------- Opis pod paskiem: procent + do pożyczenia ---------- */
+
+.bank-postep-opis {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 2px clamp(6px, 1vw, 12px);
+    font-size: clamp(0.75rem, min(1.8vw, 2.2vh), 1.2rem);
+    line-height: 1.2;
+    color: var(--etykieta);
+}
+
+#bank-kafelek-procent {
+    flex-shrink: 0;
+    font-weight: 600;
+    color: var(--biały);
+    white-space: nowrap;
+}
+
+.bank-dostepne {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    min-width: 0;
+    text-align: right;
+}
+
+.bank-dostepne-etykieta {
+    font-size: 0.85em;
+    color: var(--info);
+    white-space: nowrap;
+}
+
+#bank-kafelek-dostepne {
+    font-weight: 600;
+    color: var(--biały);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* =========================================================
+   RESPONSYWNOŚĆ
+   Szerokość: container query na samym kafelku.
+   Wysokość: media queries (te same progi co w uzytkownik.css).
+   Nic ważnego nie znika przed bardzo małym ekranem.
+   ========================================================= */
+
+/* wąski kafelek: wszystko w jednej kolumnie, "Do pożyczenia" w jednej linii */
+@container bank (max-width: 280px) {
+    .bank-postep-opis {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 1px;
+    }
+
+    .bank-dostepne {
+        flex-direction: row;
+        flex-wrap: wrap;
+        align-items: baseline;
+        justify-content: space-between;
+        column-gap: 6px;
+        text-align: left;
+    }
+}
+
+/* bardzo wąski kafelek: znika plakietka, kwoty mogą się zawijać */
+@container bank (max-width: 190px) {
+    .bank-status {
+        display: none;
+    }
+
+    .bank-dostepne {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}
+
+/* niski ekran: etykieta i kwota długu w jednej linii, "Do pożyczenia" też */
+@media (max-height: 850px) {
+    .bank-dlug {
+        flex-direction: row;
+        flex-wrap: wrap;
+        align-items: baseline;
+        justify-content: space-between;
+        column-gap: 8px;
+    }
+
+    .bank-dostepne {
+        flex-direction: row;
+        flex-wrap: wrap;
+        align-items: baseline;
+        justify-content: flex-end;
+        column-gap: 6px;
+    }
+}
+
+@media (max-height: 600px) {
+    .bank-naglowek {
+        border-bottom: none;
+        padding-bottom: 0;
+    }
+
+    .bank-status {
+        display: none;
+    }
+}
+
+/* bardzo niski ekran (telefon poziomo): procent pokazuje pasek, zostaje "Do pożyczenia" */
+@media (max-height: 400px) {
+    .bank {
+        gap: 2px;
+    }
+
+    .bank-pasek {
+        height: 6px;
+    }
+
+    #bank-kafelek-procent {
+        display: none;
+    }
+
+    .bank-postep-opis {
+        justify-content: flex-start;
+    }
+
+    .bank-dlug-etykieta {
+        display: none;
+    }
+}
+
+@media (max-height: 320px) {
+    .bank-postep-opis {
+        display: none;
+    }
+}
+
+@container bank (max-width: 280px) {
+    @media (max-height: 850px) {
+        .bank-dlug {
+            flex-direction: column;
+            align-items: flex-start;
+        }
+    }
+}
+
+@media (pointer: coarse) {
+    .bank {
+        min-height: 44px;
+    }
 }

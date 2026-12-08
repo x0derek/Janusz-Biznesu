@@ -23,6 +23,7 @@
     <script type="module" src="js/popupy/uzytkownik-popup.js"></script>
     <script type="module" src="js/popupy/bank-popup.js"></script>
     <script type="module" src="js/gielda.js"></script>
+    <script type="module" src="js/bank.js"></script>
     <title>Janusz_Biznesu</title>
 </head>
 
@@ -121,9 +122,27 @@
             </div>
             <!-- bank -->
             <button type="button" class="grid-item bank" id="bank-open" aria-label="Otwórz bank">
-                <span class="bank-etykieta">BANK</span>
-                <img src="obrazy/bank/bank.svg" alt="bank">
-                <span class="bank-prompt">Pożyczki</span>
+                <div class="bank-naglowek">
+                    <img src="obrazy/bank/bank.svg" alt="">
+                    <span class="bank-etykieta">BANK</span>
+                    <span class="bank-status" id="bank-kafelek-status">Bez długu</span>
+                </div>
+                <div class="bank-dlug">
+                    <span class="bank-dlug-etykieta">Do spłaty:</span>
+                    <span class="bank-dlug-kwota" id="bank-kafelek-dlug">0,00 PLN</span>
+                </div>
+                <div class="bank-postep">
+                    <div class="bank-pasek">
+                        <div id="bank-kafelek-pasek"></div>
+                    </div>
+                    <div class="bank-postep-opis">
+                        <span id="bank-kafelek-procent">Brak pożyczek</span>
+                        <span class="bank-dostepne">
+                            <span class="bank-dostepne-etykieta">Do pożyczenia</span>
+                            <span id="bank-kafelek-dostepne">0,00 PLN</span>
+                        </span>
+                    </div>
+                </div>
             </button>
         </div>
     </section>
