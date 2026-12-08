@@ -1,0 +1,146 @@
+import { bank } from './porfel.js';
+
+const MIN_ODSTEPU_WYDARZEN = 1_000;
+const MAX_ODSTEPU_WYDARZEN = 2 * 1_000;
+const CZAS_TRWANIA_BOOSTU = 30_000;
+const MAKS_WYDARZEN = 5;
+
+export const mnoznikiWydarzen = {
+    zakup: 1,
+    sprzedaz: 1
+};
+
+const timeryBoostow = {};
+
+function ustawBoost(nazwa, mnoznik) {
+    window.clearTimeout(timeryBoostow[nazwa]);
+    mnoznikiWydarzen[nazwa] = mnoznik;
+    timeryBoostow[nazwa] = window.setTimeout(() => {
+        mnoznikiWydarzen[nazwa] = 1;
+        delete timeryBoostow[nazwa];
+    }, CZAS_TRWANIA_BOOSTU);
+}
+
+const mozliweWydarzenia = [
+    {
+        klasa: 'wydarzenie-gielda',
+        uruchom() {
+            ustawBoost('sprzedaz', 2);
+            return 'STONKS! Sprzedaż x2 📈';
+        }
+    },
+    {
+        klasa: 'wydarzenie-gielda',
+        uruchom() {
+            ustawBoost('zakup', 0.5);
+            return 'Sigma Deal: Zakupy -50% 🏷️';
+        }
+    },
+    {
+        klasa: 'wydarzenie-bank',
+        uruchom() {
+            bank.dodaj(1000);
+            return '+1000 PLN! Czysty zysk 🗿';
+        }
+    },
+    {
+        klasa: 'wydarzenie-bank',
+        uruchom() {
+            const strata = Math.min(1000, bank.gotowka);
+            if (strata > 0) bank.odejmij(strata);
+            return strata
+                ? `NOT STONKS! -${strata.toLocaleString('pl-PL')} PLN 📉`
+                : 'BIDOK Z CIEBIE ZARÓB MENELIKU';
+        }
+    }
+];
+
+function dodajDoDziennika(klasa, opis) {
+    const lista = document.getElementById('wydarzenia-lista');
+    const licznik = document.getElementById('ilosc-wydarzen');
+    if (!lista || !licznik) return;
+
+    const wpis = document.createElement('span');
+    wpis.className = `opis ${klasa}`;
+    wpis.textContent = opis;
+    lista.prepend(wpis);
+
+    while (lista.children.length > MAKS_WYDARZEN) {
+        lista.lastElementChild.remove();
+    }
+    licznik.textContent = String(lista.children.length);
+}
+
+function renderujBlokadeWydarzen() {
+    const wydarzenia = document.getElementById('wydarzenia-kontener');
+    if (!wydarzenia) return;
+
+    if (!bank.osiagnietePoziomy[2]) {
+        if (!wydarzenia.querySelector('.wydarzenia-blokada')) {
+            wydarzenia.innerHTML = `
+                <div class="wydarzenia-blokada" aria-label="Wydarzenia odblokują się na poziomie 2">
+                    <span aria-hidden="true">🔒</span>
+                </div>
+            `;
+        }
+        return;
+    }
+
+    if (!wydarzenia.querySelector('#wydarzenia-naglowek')
+        || !wydarzenia.querySelector('#wydarzenia-lista')
+        || !wydarzenia.querySelector('#ilosc-wydarzen')) {
+        wydarzenia.innerHTML = `
+                <div id="wydarzenia-naglowek">
+                    <span class="wydarzenia-etykieta">Wydarzenia</span>
+                    <span id="ilosc-wydarzen">0</span>
+                </div>
+                <div id="wydarzenia-lista" aria-live="polite"></div>
+            `;
+    }
+}
+
+function wylosujWydarzenie() {
+    if (!bank.osiagnietePoziomy[2]) return;
+
+    const wydarzenie = mozliweWydarzenia[
+        Math.floor(Math.random() * mozliweWydarzenia.length)
+    ];
+    dodajDoDziennika(wydarzenie.klasa, wydarzenie.uruchom());
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+    let timerUruchomiony = false;
+
+    function aktualizujWydarzenia() {
+        renderujBlokadeWydarzen();
+
+        if (bank.osiagnietePoziomy[2] && !timerUruchomiony) {
+            timerUruchomiony = true;
+            zaplanujWydarzenie();
+        }
+    }
+
+    function zaplanujWydarzenie() {
+        if (!bank.osiagnietePoziomy[2]) return;
+
+        const odstep = MIN_ODSTEPU_WYDARZEN
+            + Math.floor(Math.random() * (MAX_ODSTEPU_WYDARZEN - MIN_ODSTEPU_WYDARZEN + 1));
+        const termin = Date.now() + odstep;
+
+        function odliczaj() {
+            const pozostalo = termin - Date.now();
+            if (pozostalo > 0) {
+                window.setTimeout(odliczaj, Math.min(1000, pozostalo));
+                return;
+            }
+
+            wylosujWydarzenie();
+            zaplanujWydarzenie();
+        }
+
+        odliczaj();
+    }
+
+    aktualizujWydarzenia();
+    bank.onAktualizacja(aktualizujWydarzenia);
+});

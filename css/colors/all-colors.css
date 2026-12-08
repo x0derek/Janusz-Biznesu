@@ -1,4 +1,4 @@
-:root{
+:root {
     /* WSZYSTKO */
     --etykieta: #cbd5e0;
     --biały: #ffffff;
@@ -20,7 +20,7 @@
     /* BALANS */
     --pozytywny-bg: #48bb7833;
     --pozytywny: #48bb78;
-    --pozytywny-border:#48bb784d;
+    --pozytywny-border: #48bb784d;
 
     --negatywny-bg: #e4575733;
     --negatywny: #f56565;
@@ -54,7 +54,7 @@
     /* WYDARZENIA */
     --ilosc-wydarzen-bg: #c06c1e48;
     --ilosc-wydarzen: #d38928;
-    --ilosc-wydarzen-border:#d38928;
+    --ilosc-wydarzen-border: #d38928;
 
     --wydarzenie-mieszkanie-bg: #e4575733;
     --wydarzenie-mieszkanie: #f56565;
@@ -68,15 +68,15 @@
     --wydarzenie-bank-bg: #e4e25733;
     --wydarzenie-bank: #f5f365;
 
-    --wydarzenie-ksiegowy-bg: #e4b35733;
-    --wydarzenie-ksiegowy: #f0b22d;
+    --wydarzenie-zadania-bg: #e4b35733;
+    --wydarzenie-zadania: #f0b22d;
 
     --rozdzielacz: #ffffff33;
 
     /* ZADANIA */
     --ilosc-zadan-bg: #e4e25733;
     --ilosc-zadan: #f5f365;
-    --ilosc-zadan-border:#f5f365;
+    --ilosc-zadan-border: #f5f365;
 
     --wykonane: #f5f365;
 

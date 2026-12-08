@@ -17,6 +17,7 @@
     width: 100%;
     min-width: 0;
     flex-shrink: 0;
+    /* Zabezpiecza nagłówek przed ściskaniem */
 }
 
 #wydarzenia-lista {
@@ -126,11 +127,12 @@
     font-weight: bold;
 }
 
-.wydarzenie-ksiegowy::before {
-    content: "K";
-    background-color: var(--wydarzenie-ksiegowy-bg);
-    color: var(--wydarzenie-ksiegowy);
-    border: 1px solid var(--wydarzenie-ksiegowy);
+
+.wydarzenie-zadania::before {
+    content: "Z";
+    background-color: var(--wydarzenie-zadania-bg);
+    color: var(--wydarzenie-zadania);
+    border: 1px solid var(--wydarzenie-zadania);
     margin-right: 2%;
     font-weight: bold;
 }

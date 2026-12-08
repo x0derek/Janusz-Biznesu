@@ -100,7 +100,6 @@ export const bank = {
             levelEl.innerText = this.poziom;
         }
 
-        // Powiadomienie o zmianie stanu
         nasluchiwacze.forEach(fn => fn());
     },
 

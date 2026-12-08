@@ -50,9 +50,9 @@ function renderujPracownikow() {
     const kontener = document.getElementById('pracownicy-kontener');
     if (!kontener) return;
 
-    if (!bank.osiagnietePoziomy[2]) {
+    if (!bank.osiagnietePoziomy[3]) {
         kontener.innerHTML = `
-            <div class="pracownicy-blokada" aria-label="Pracownicy odblokują się na poziomie 2">
+            <div class="pracownicy-blokada" aria-label="Pracownicy odblokują się na poziomie 3">
                 <span aria-hidden="true">🔒</span>
             </div>
         `;
