@@ -37,8 +37,6 @@
     }
 }
 
-/* ---------- Nagłówek: ikona + nazwa + status ---------- */
-
 .bank-naglowek {
     display: flex;
     align-items: center;
@@ -48,16 +46,6 @@
     flex-shrink: 0;
     padding-bottom: clamp(3px, 0.6vh, 5px);
     border-bottom: 1px solid var(--rozdzielacz);
-}
-
-.bank-naglowek img {
-    width: clamp(20px, min(3.6vw, 4.4vh), 34px);
-    height: clamp(20px, min(3.6vw, 4.4vh), 34px);
-    aspect-ratio: 1 / 1;
-    flex-shrink: 0;
-    object-fit: contain;
-    display: block;
-    -webkit-user-drag: none;
 }
 
 .bank-etykieta {
@@ -95,7 +83,6 @@
     border-color: var(--negatywny-border);
 }
 
-/* ---------- Kwota do spłaty ---------- */
 
 .bank-dlug {
     display: flex;
@@ -132,8 +119,6 @@
     color: var(--negatywny);
 }
 
-/* ---------- Pasek postępu spłaty (jak #pasek-poziomu) ---------- */
-
 .bank-postep {
     display: flex;
     flex-direction: column;
@@ -159,8 +144,6 @@
     background-color: var(--wypelnienie-poziomu-bg);
     transition: width 0.3s ease;
 }
-
-/* ---------- Opis pod paskiem: procent + do pożyczenia ---------- */
 
 .bank-postep-opis {
     display: flex;
@@ -204,14 +187,6 @@
     text-overflow: ellipsis;
 }
 
-/* =========================================================
-   RESPONSYWNOŚĆ
-   Szerokość: container query na samym kafelku.
-   Wysokość: media queries (te same progi co w uzytkownik.css).
-   Nic ważnego nie znika przed bardzo małym ekranem.
-   ========================================================= */
-
-/* wąski kafelek: wszystko w jednej kolumnie, "Do pożyczenia" w jednej linii */
 @container bank (max-width: 280px) {
     .bank-postep-opis {
         flex-direction: column;
@@ -229,7 +204,6 @@
     }
 }
 
-/* bardzo wąski kafelek: znika plakietka, kwoty mogą się zawijać */
 @container bank (max-width: 190px) {
     .bank-status {
         display: none;
@@ -241,7 +215,6 @@
     }
 }
 
-/* niski ekran: etykieta i kwota długu w jednej linii, "Do pożyczenia" też */
 @media (max-height: 850px) {
     .bank-dlug {
         flex-direction: row;
@@ -271,7 +244,6 @@
     }
 }
 
-/* bardzo niski ekran (telefon poziomo): procent pokazuje pasek, zostaje "Do pożyczenia" */
 @media (max-height: 400px) {
     .bank {
         gap: 2px;
