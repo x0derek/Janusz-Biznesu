@@ -1,4 +1,4 @@
-import { bank } from '../porfel.js';
+import { bank } from '../pieniadze.js';
 
 document.addEventListener('DOMContentLoaded', () => {
     const popup = document.getElementById('bank-popup');
