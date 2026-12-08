@@ -1,4 +1,4 @@
-import { bank } from './pieniadze.js';
+import { bank } from './porfel.js';
 
 const KLUCZ_PRACOWNICY = "Pracownicy"
 

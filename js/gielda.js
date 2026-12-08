@@ -1,4 +1,4 @@
-import { bank } from './pieniadze.js';
+import { bank } from './porfel.js';
 import { mnoznikiWydarzen } from './wydarzenia.js';
 
 document.addEventListener('DOMContentLoaded', () => {
