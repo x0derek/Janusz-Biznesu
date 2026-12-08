@@ -1,4 +1,4 @@
-import { bank } from './porfel.js';
+import { bank } from './pieniadze.js';
 
 const MIN_ODSTEPU_WYDARZEN = 1_000;
 const MAX_ODSTEPU_WYDARZEN = 2 * 1_000;
