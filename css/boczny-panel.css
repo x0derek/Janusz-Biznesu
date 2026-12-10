@@ -2,13 +2,32 @@
     position: fixed;
     top: 0;
     right: 0;
-    width: auto;
-    height: auto;
     background-color: var(--panel-bg);
-    font-size: clamp(0.9rem, min(2vw, 3vh), 1.3rem);
-    letter-spacing: 0.8px;
-    padding: 1.5% 2%;
+    color: var(--biały);
+    font-size: 1rem;
+    
+    /* Używamy dokładnie takiego samego paddingu */
+    padding: 1.5% 2%; 
+    box-sizing: border-box;
+    
+    /* Kluczowe: pobiera wysokość górnego panelu lub dopasowuje się linią */
+    height: var(--gorny-panel-height, auto); /* Alternatywnie możesz wstawić sztywną wartość lub użyć poniższego tricku */
+    
     font-weight: bolder;
     border: none;
-    z-index: 9999;
+    cursor: pointer;
+    z-index: 9998;
+    
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s ease, visibility 0.3s ease;
+}
+
+#boczny-panel.widoczny {
+    opacity: 1;
+    visibility: visible;
 }

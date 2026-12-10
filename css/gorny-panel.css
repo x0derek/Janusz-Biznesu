@@ -3,15 +3,20 @@
     top: 0;
     left: 0;
     width: 100%;
-    height: auto;
     background-color: var(--panel-bg);
     z-index: 9999;
-
     display: flex;
     justify-content: space-between;
     align-items: center;
     padding: 1.5% 2%;
     box-sizing: border-box;
+    
+    transform: translateX(0);
+    transition: transform 0.3s ease-in-out;
+}
+
+#gorny-panel.schowany {
+    transform: translateX(100%);
 }
 
 #gorny-panel-info {
