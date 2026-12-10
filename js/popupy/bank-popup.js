@@ -1,8 +1,8 @@
 import { bank } from '../pieniadze.js';
+import { utworzPopup } from './popup.js';
 
-document.addEventListener('DOMContentLoaded', () => {
+(() => {
     const popup = document.getElementById('bank-popup');
-    const stronaGlowna = document.getElementById('strona-glowna');
     const przyciskBanku = document.getElementById('bank-open');
     const przyciskZamknij = document.getElementById('bank-popup-close');
     const formularzPozyczki = document.getElementById('bank-borrow-form');
@@ -10,7 +10,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const inputPozyczki = document.getElementById('bank-borrow-amount');
     const inputSplaty = document.getElementById('bank-repay-amount');
 
-    if (!popup || !stronaGlowna || !przyciskBanku || !formularzPozyczki || !formularzSplaty
+    if (!popup || !przyciskBanku || !formularzPozyczki || !formularzSplaty
         || !inputPozyczki || !inputSplaty) return;
 
     const statusPozyczki = document.getElementById('bank-borrow-status');
@@ -49,27 +49,12 @@ document.addEventListener('DOMContentLoaded', () => {
         inputSplaty.max = String(Math.min(calyDlug, bank.gotowka));
     }
 
-    function otworzPopup() {
-        odswiez();
-        popup.style.display = 'flex';
-        popup.setAttribute('aria-hidden', 'false');
-        stronaGlowna.inert = true;
-        stronaGlowna.style.filter = 'blur(0.2rem)';
-        inputPozyczki.focus();
-    }
-
-    function zamknijPopup() {
-        popup.style.display = 'none';
-        popup.setAttribute('aria-hidden', 'true');
-        stronaGlowna.inert = false;
-        stronaGlowna.style.filter = 'none';
-        przyciskBanku.focus();
-    }
-
-    przyciskBanku.addEventListener('click', otworzPopup);
-    przyciskZamknij?.addEventListener('click', zamknijPopup);
-    popup.addEventListener('click', event => {
-        if (event.target === popup) zamknijPopup();
+    utworzPopup({
+        popup,
+        otworz: [przyciskBanku],
+        zamknij: [przyciskZamknij],
+        otwarte: odswiez,
+        otwarteFocus: inputPozyczki,
     });
 
     formularzPozyczki.addEventListener('submit', event => {
@@ -124,8 +109,4 @@ document.addEventListener('DOMContentLoaded', () => {
 
     bank.onAktualizacja(odswiez);
     window.setInterval(odswiez, 30_000);
-
-    document.addEventListener('keydown', event => {
-        if (event.key === 'Escape' && popup.getAttribute('aria-hidden') === 'false') zamknijPopup();
-    });
-});
+})();

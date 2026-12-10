@@ -1,0 +1,74 @@
+<div id="uzytkownik-popup" aria-hidden="true">
+        <div class="popup-info">
+            <span class="popup-etykieta">Ustawienia użytkownika</span>
+            <button class="wyjdz" id="uzytkownik-wyjdz" type="button" aria-label="Zamknij">❌</button>
+        </div>
+        <div class="popup-tresc">
+            <section class="popup-sekcja">
+                <h3 class="popup-naglowek">Profil</h3>
+                <div class="popup-wiersz">
+                    <span>Zdjęcie profilowe</span>
+                    <button class="popup-przycisk">Zmień</button>
+                </div>
+                <div class="popup-wiersz">
+                    <label for="ustaw-pracownik-nazwa">Nazwa użytkownika</label>
+                    <input type="text" id="ustaw-pracownik-nazwa" class="popup-input" value="Janusz Karaś"
+                        maxlength="20">
+                </div>
+            </section>
+
+            <section class="popup-sekcja">
+                <h3 class="popup-naglowek">Gra</h3>
+                <div class="popup-wiersz">
+                    <label for="ustaw-waluta">Waluta</label>
+                    <select id="ustaw-waluta" class="popup-input">
+                        <option>PLN</option>
+                        <option>EUR</option>
+                        <option>USD</option>
+                    </select>
+                </div>
+                <div class="popup-wiersz">
+                    <label for="ustaw-tempo">Tempo giełdy</label>
+                    <select id="ustaw-tempo" class="popup-input">
+                        <option>Wolne</option>
+                        <option selected>Normalne</option>
+                        <option>Szybkie</option>
+                    </select>
+                </div>
+                <div class="popup-wiersz">
+                    <span>Potwierdzaj transakcje</span>
+                    <label class="przelacznik">
+                        <input type="checkbox" checked>
+                        <span class="przelacznik-suwak"></span>
+                    </label>
+                </div>
+            </section>
+
+            <section class="popup-sekcja">
+                <h3 class="popup-naglowek">Wygląd</h3>
+                <div class="popup-wiersz">
+                    <label for="ustaw-motyw">Motyw</label>
+                    <select id="ustaw-motyw" class="popup-input">
+                        <option>Granatowy</option>
+                        <option>Ciemny</option>
+                        <option>Jasny</option>
+                    </select>
+                </div>
+                <div class="popup-wiersz">
+                    <span>Animacje</span>
+                    <label class="przelacznik">
+                        <input type="checkbox" checked>
+                        <span class="przelacznik-suwak"></span>
+                    </label>
+                </div>
+            </section>
+
+            <section class="popup-sekcja">
+                <h3 class="popup-naglowek">Dane</h3>
+                <div class="popup-wiersz">
+                    <span>Reset gry</span>
+                    <button class="popup-przycisk popup-przycisk--groza" id="resetuj-gre" type="button">Resetuj</button>
+                </div>
+            </section>
+        </div>
+    </div>

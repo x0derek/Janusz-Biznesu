@@ -26,10 +26,9 @@
     <script type="module" src="js/pracownicy.js"></script>
     <script type="module" src="js/mieszkania.js"></script>
     <script type="module" src="js/wydarzenia.js"></script>
-    <script type="module" src="js/popupy/uzytkownik-popup.js"></script>
-    <script type="module" src="js/popupy/bank-popup.js"></script>
     <script type="module" src="js/gielda.js"></script>
     <script type="module" src="js/bank.js"></script>
+    <script type="module" src="js/main.js"></script>
     <title>Janusz_Biznesu</title>
 </head>
 
@@ -38,8 +37,8 @@
     <div id="gorny-panel" class="pokazany">
         <span id="gorny-panel-info">Czy wiedziałeś, że nie jesteś zalogowany/a?</span>
         <div id="gorny-panel-przyciski">
-            <button class="gorny-panel-przycisk">Zaloguj się</button>
-            <button class="gorny-panel-przycisk">Utwórz konto</button>
+            <button class="gorny-panel-przycisk" id="zaloguj">Zaloguj się</button>
+            <button class="gorny-panel-przycisk" id="utworz-konto">Utwórz konto</button>
             <button class="gorny-panel-przycisk" id="gorny-panel-zwin" title="Ukryj panel" aria-label="Ukryj panel">
                 <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5"
                     stroke-linecap="round" stroke-linejoin="round">
@@ -172,138 +171,6 @@
             </button>
         </div>
     </section>
-    <div id="uzytkownik-popup" aria-hidden="true">
-        <div class="popup-info">
-            <span class="popup-etykieta">Ustawienia użytkownika</span>
-            <button class="wyjdz" id="uzytkownik-wyjdz" type="button" aria-label="Zamknij">❌</button>
-        </div>
-        <div class="popup-tresc">
-            <section class="popup-sekcja">
-                <h3 class="popup-naglowek">Profil</h3>
-                <div class="popup-wiersz">
-                    <span>Zdjęcie profilowe</span>
-                    <button class="popup-przycisk">Zmień</button>
-                </div>
-                <div class="popup-wiersz">
-                    <label for="ustaw-pracownik-nazwa">Nazwa użytkownika</label>
-                    <input type="text" id="ustaw-pracownik-nazwa" class="popup-input" value="Janusz Karaś"
-                        maxlength="20">
-                </div>
-            </section>
-
-            <section class="popup-sekcja">
-                <h3 class="popup-naglowek">Gra</h3>
-                <div class="popup-wiersz">
-                    <label for="ustaw-waluta">Waluta</label>
-                    <select id="ustaw-waluta" class="popup-input">
-                        <option>PLN</option>
-                        <option>EUR</option>
-                        <option>USD</option>
-                    </select>
-                </div>
-                <div class="popup-wiersz">
-                    <label for="ustaw-tempo">Tempo giełdy</label>
-                    <select id="ustaw-tempo" class="popup-input">
-                        <option>Wolne</option>
-                        <option selected>Normalne</option>
-                        <option>Szybkie</option>
-                    </select>
-                </div>
-                <div class="popup-wiersz">
-                    <span>Potwierdzaj transakcje</span>
-                    <label class="przelacznik">
-                        <input type="checkbox" checked>
-                        <span class="przelacznik-suwak"></span>
-                    </label>
-                </div>
-            </section>
-
-            <section class="popup-sekcja">
-                <h3 class="popup-naglowek">Wygląd</h3>
-                <div class="popup-wiersz">
-                    <label for="ustaw-motyw">Motyw</label>
-                    <select id="ustaw-motyw" class="popup-input">
-                        <option>Granatowy</option>
-                        <option>Ciemny</option>
-                        <option>Jasny</option>
-                    </select>
-                </div>
-                <div class="popup-wiersz">
-                    <span>Animacje</span>
-                    <label class="przelacznik">
-                        <input type="checkbox" checked>
-                        <span class="przelacznik-suwak"></span>
-                    </label>
-                </div>
-            </section>
-
-            <section class="popup-sekcja">
-                <h3 class="popup-naglowek">Dane</h3>
-                <div class="popup-wiersz">
-                    <span>Reset gry</span>
-                    <button class="popup-przycisk popup-przycisk--groza" id="resetuj-gre" type="button">Resetuj</button>
-                </div>
-            </section>
-        </div>
-    </div>
-    <div id="bank-popup" role="dialog" aria-modal="true" aria-labelledby="bank-popup-title" aria-hidden="true">
-        <div class="popup-info">
-            <span class="popup-etykieta" id="bank-popup-title">Bank — pożyczki</span>
-            <button class="wyjdz" id="bank-popup-close" type="button" aria-label="Zamknij">❌</button>
-        </div>
-        <div class="popup-tresc">
-            <section class="popup-sekcja">
-                <div class="popup-wiersz">
-                    <span>Saldo:</span>
-                    <strong id="bank-popup-balance">0,00 PLN</strong>
-                </div>
-                <div class="popup-wiersz" id="limit-dostepne">
-                    <p id="bank-popup-limit"></p>
-                    <p id="bank-popup-dostepne"></p>
-                    <div class="limit-pasek-wrapper">
-                        <div class="limit-pasek">
-                            <div id="bank-limit-wypelnienie"></div>
-                        </div>
-                        <span id="bank-limit-tekst"></span>
-                    </div>
-                </div>
-            </section>
-
-            <form class="popup-sekcja" id="bank-borrow-form">
-                <h3 class="popup-naglowek">Weź pożyczkę</h3>
-                <div class="popup-wiersz">
-                    <label for="bank-borrow-amount">Kwota (PLN)</label>
-                    <input id="bank-borrow-amount" class="popup-input" type="number" min="0.01" step="0.01" required>
-                </div>
-                <div class="popup-wiersz">
-                    <p id="bank-borrow-status" aria-live="polite"></p>
-                    <button class="popup-przycisk" type="submit">Wypożycz</button>
-                </div>
-            </form>
-
-            <section class="popup-sekcja">
-                <h3 class="popup-naglowek">Spłać pożyczki</h3>
-                <div class="popup-wiersz">
-                    <span>Łączny dług:</span>
-                    <strong id="bank-popup-debt">0,00 PLN</strong>
-                </div>
-                <div class="popup-wiersz">
-                    <span>Aktywne pożyczki:</span>
-                    <span id="bank-popup-loan-count">0</span>
-                </div>
-                <form id="bank-repay-form">
-                    <div class="popup-wiersz">
-                        <label for="bank-repay-amount">Kwota spłaty (PLN)</label>
-                        <input id="bank-repay-amount" class="popup-input" type="number" min="0.01" step="0.01" required>
-                    </div>
-                    <div class="popup-wiersz">
-                        <p id="bank-repay-status" aria-live="polite"></p>
-                        <button class="popup-przycisk" type="submit">Spłać</button>
-                    </div>
-                </form>
-            </section>
-        </div>
-    </div>
 </body>
 
 </html>
