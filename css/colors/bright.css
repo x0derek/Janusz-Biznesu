@@ -13,7 +13,7 @@
     /* WYPELNIENIE POZIOMU */
     --wypelnienie-poziomu-bg: #454546c7;
     /* KAFELKI */
-    --kafelek-bg: #c7c7c7;
+    --kafelek-bg: #a5a5a5a1;
     --kafelek-shadow: #42424233;
     /* GIELDA */
     --info: #3f3f3f;
@@ -57,4 +57,8 @@
 
     --rozdzielacz: #646465;
     --popup-linia: #646465;
+
+    /* GÓRNY PANEL */
+    --gorny-panel-przycisk-bg: #c7c7c7;
+    --gorny-panel-przycisk-border: #000000;
 }

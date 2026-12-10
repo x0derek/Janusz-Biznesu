@@ -103,4 +103,9 @@
     --reset-border: #e53e3e;
 
     --popup-input-background: #192336;
+
+    /* GÓRNY PANEL */
+    --gorny-panel-bg: #e53e3e;
+    --gorny-panel-przycisk-bg: #13171b;
+    --gorny-panel-przycisk-border: #ffffff;
 }

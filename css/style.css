@@ -1,6 +1,9 @@
 @import url(grid_style.css);
 @import url(site_style.css);
 
+/* GÓRNY PANEL I LOGOWANIE/REJESTRACJA */
+@import url(gorny-panel.css);
+
 /* KAFELKI */
 @import url(tiles/balans.css);
 @import url(tiles/bank.css);

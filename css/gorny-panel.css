@@ -1,0 +1,65 @@
+#gorny-panel {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: auto;
+    background-color: var(--gorny-panel-bg);
+    z-index: 9999;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.5% 2%;
+    box-sizing: border-box;
+}
+
+#gorny-panel-info {
+    font-size: clamp(0.9rem, min(2vw, 3vh), 1.3rem);
+    letter-spacing: 0.8px;
+    color: var(--biały);
+    font-weight: 600;
+    line-height: 1.2;
+    flex-grow: 1;
+    margin-right: 15px;
+    min-width: 0;
+    word-break: break-word;
+}
+
+#gorny-panel-przyciski {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 10px;
+    flex-shrink: 0;
+}
+
+.gorny-panel-przycisk{
+    -webkit-appearance: none;
+    appearance: none;
+    border-radius: 6px;
+    padding: clamp(6px, 0.8vh, 10px) clamp(10px, 1.2vw, 14px);
+    cursor: pointer;
+    font-size: clamp(0.75rem, min(2.5vw, 1.5vh), 1.1rem);
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    transition: all 0.2s ease;
+    background: var(--gorny-panel-przycisk-bg);
+    color: var(--biały);
+    border: 1px solid var(--gorny-panel-przycisk-border);
+    white-space: nowrap;
+}
+
+.gorny-panel-przycisk:hover {
+    background: var(--biały);
+    color: var(--gorny-panel-przycisk-bg);
+}
+
+.gorny-panel-przycisk:active {
+    border: 1px solid var(--gorny-panel-przycisk-bg);
+    transform: scale(0.95);
+}
+
+.ukryj{
+    visibility: hidden;
+}
