@@ -3,31 +3,40 @@
     top: 0;
     left: 0;
     width: 100%;
-    background-color: var(--panel-bg);
-    z-index: 9999;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 1.5% 2%;
     box-sizing: border-box;
-    
+    z-index: 9999;
+    background-color: var(--panel-bg);
+
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px 15px;
+
+    padding:
+        calc(clamp(8px, 1.2vh, 14px) + env(safe-area-inset-top))
+        calc(clamp(12px, 2vw, 28px) + env(safe-area-inset-right))
+        clamp(8px, 1.2vh, 14px)
+        calc(clamp(12px, 2vw, 28px) + env(safe-area-inset-left));
+
     transform: translateX(0);
     transition: transform 0.3s ease-in-out;
 }
 
+#gorny-panel.schowany,
 #gorny-panel.ukryty {
     transform: translateX(100%);
 }
 
 #gorny-panel-info {
-    font-size: clamp(0.9rem, min(2vw, 3vh), 1.3rem);
+    flex: 1 1 220px;
+    min-width: 0;
+    margin: 0;
+    font-size: clamp(0.85rem, 0.7rem + 0.8vw, 1.2rem);
     letter-spacing: 0.8px;
     color: var(--biały);
     font-weight: 600;
     line-height: 1.2;
-    flex-grow: 1;
-    margin-right: 15px;
-    min-width: 0;
     word-break: break-word;
 }
 
@@ -35,17 +44,21 @@
     display: flex;
     justify-content: flex-end;
     align-items: center;
-    gap: 10px;
-    flex-shrink: 0;
+    gap: clamp(6px, 1vw, 10px);
+    flex: 0 0 auto;
 }
 
-.gorny-panel-przycisk{
+.gorny-panel-przycisk {
     -webkit-appearance: none;
     appearance: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 36px;
+    padding: 6px clamp(10px, 1.2vw, 16px);
     border-radius: 6px;
-    padding: clamp(6px, 0.8vh, 10px) clamp(10px, 1.2vw, 14px);
     cursor: pointer;
-    font-size: clamp(0.75rem, min(2.5vw, 1.5vh), 1.1rem);
+    font-size: clamp(0.78rem, 0.7rem + 0.4vw, 1rem);
     font-weight: 700;
     letter-spacing: 0.5px;
     transition: all 0.2s ease;
@@ -65,6 +78,35 @@
     transform: scale(0.95);
 }
 
-.ukryj{
+.gorny-panel-przycisk svg {
+    display: block;
+    flex-shrink: 0;
+}
+
+@media (max-width: 560px) {
+    #gorny-panel-info {
+        flex-basis: 100%;
+    }
+
+    #gorny-panel-przyciski {
+        flex-basis: 100%;
+    }
+
+    #gorny-panel-przyciski .gorny-panel-przycisk:not(#gorny-panel-zwin) {
+        flex: 1;
+    }
+}
+
+@media (pointer: coarse) {
+    .gorny-panel-przycisk {
+        min-height: 44px;
+    }
+
+    #gorny-panel-zwin {
+        min-width: 44px;
+    }
+}
+
+.ukryj {
     visibility: hidden;
 }
