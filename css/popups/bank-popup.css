@@ -287,8 +287,8 @@
 
 #bank-popup .limit-pasek {
     height: 8px;
-    background: var(--popup-input-background);
-    border: 1px solid var(--popup-linia);
+    background: var(--pasek-poziomu-bg);
+    border: 1px solid var(--pasek-poziomu-border);
     border-radius: 20px;
     overflow: hidden;
 }
@@ -296,7 +296,7 @@
 #bank-popup #bank-limit-wypelnienie {
     height: 100%;
     width: 0;
-    background: var(--przycisk-active-bg);
+    background: var(--wypelnienie-poziomu-bg);
     border-radius: 20px;
     transition: width 0.3s ease;
 }

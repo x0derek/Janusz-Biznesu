@@ -17,6 +17,27 @@
     --kafelek-shadow: #42424233;
     /* GIELDA */
     --info: #3f3f3f;
+    /* WYDARZENIA */
+    --ilosc-wydarzen-bg: #e3a26648;
+    --ilosc-wydarzen: #ff9d1d;
+    --ilosc-wydarzen-border: #ff9d1d;
+    --wydarzenie-pracownik-bg: #9bc1e733;
+    --wydarzenie-pracownik: #6582f5;
+    --wydarzenie-gielda-bg: #57e45e33;
+    --wydarzenie-gielda: #339533;
+    --wydarzenie-bank-bg: #e4e25733;
+    --wydarzenie-bank: #fffb00;
+    --wydarzenie-zadania-bg: #e3a26648;
+    --wydarzenie-zadania: #ff9d1d;
+    /* ZADANIA */
+    --ilosc-zadan-bg: #e4e25733;
+    --ilosc-zadan: #fffb00;
+    --ilosc-zadan-border: #fffb00;
+    --wykonane: #fffb00;
+    /* BALANS */
+    --pozytywny-bg: #57e45e33;
+    --pozytywny: #339533;
+    --pozytywny-border: #3395334d;
     /* POPUPY */
     --popup-bg: #a9a9a9;
     --popup-border: #ffffff1a;
