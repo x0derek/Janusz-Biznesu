@@ -4,12 +4,12 @@ document.addEventListener("DOMContentLoaded", () => {
     const bocznyPanel = document.getElementById("boczny-panel");
 
     przyciskZwin.addEventListener("click", () => {
-        gornyPanel.classList.add("schowany");
+        gornyPanel.classList.add("ukryty");
         bocznyPanel.classList.add("widoczny");
     });
 
     bocznyPanel.addEventListener("click", () => {
-        gornyPanel.classList.remove("schowany");
+        gornyPanel.classList.remove("ukryty");
         bocznyPanel.classList.remove("widoczny");
     });
 });

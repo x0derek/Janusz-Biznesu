@@ -1,33 +1,72 @@
 #boczny-panel {
     position: fixed;
-    top: 0;
+    top: 25px;
     right: 0;
-    background-color: var(--panel-bg);
-    color: var(--biały);
-    font-size: 1rem;
-    
-    /* Używamy dokładnie takiego samego paddingu */
-    padding: 1.5% 2%; 
+    width: 35px;
+    height: 40px;
+    padding: 0;
     box-sizing: border-box;
-    
-    /* Kluczowe: pobiera wysokość górnego panelu lub dopasowuje się linią */
-    height: var(--gorny-panel-height, auto); /* Alternatywnie możesz wstawić sztywną wartość lub użyć poniższego tricku */
-    
-    font-weight: bolder;
-    border: none;
-    cursor: pointer;
-    z-index: 9998;
-    
+
     display: flex;
     align-items: center;
     justify-content: center;
 
+    background: var(--panel-bg);
+    color: var(--biały);
+    border: 1px solid var(--panel-przycisk-border);
+    border-right: none;
+    border-radius: 12px 0 0 12px;
+    box-shadow: -4px 4px 16px rgba(0, 0, 0, 0.35);
+    cursor: pointer;
+    z-index: 9998;
+
+    transform: translateX(100%);
     opacity: 0;
     visibility: hidden;
-    transition: opacity 0.3s ease, visibility 0.3s ease;
+    transition:
+        transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1),
+        opacity 0.3s ease,
+        visibility 0.3s ease,
+        width 0.2s ease,
+        background 0.2s ease;
 }
 
 #boczny-panel.widoczny {
+    transform: translateX(0);
     opacity: 1;
     visibility: visible;
+}
+
+#boczny-panel:hover {
+    width: 40px;
+    background: var(--panel-przycisk-bg);
+}
+
+#boczny-panel:active {
+    transform: translateX(0) scale(0.95);
+}
+
+#boczny-panel:focus-visible {
+    outline: 2px solid var(--biały);
+    outline-offset: -4px;
+}
+
+#boczny-panel svg {
+    width: 20px;
+    height: 20px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    transition: transform 0.2s ease;
+}
+
+#boczny-panel:hover svg {
+    transform: translateX(-2px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    #boczny-panel,
+    .boczny-panel-kropka { transition: none; animation: none; }
 }
