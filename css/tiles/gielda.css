@@ -161,7 +161,7 @@
 
 .przycisk-sprzedaj {
     background: var(--sprzedaj-bg);
-    color: var(--white);
+    color: var(--biały);
     border: 1px solid var(--sprzedaj-border);
 }
 

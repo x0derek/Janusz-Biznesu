@@ -1,0 +1,39 @@
+:root{
+    /* PRZYCISKI */
+    --przycisk-active-bg: #949494;
+    --przycisk-active-border: #848484;
+    --przycisk-active-shadow: #8d8d8d;
+    /* INPUT */
+    --input-bg: #9d9c9c;
+    --input-border: #8e8e8e;
+    --input-focus: #333333;
+    /* PRACOWNIK/MIESZKANIE (PARZYSTE) */
+    --mieszkanie-bg-parzysty: #9d9c9c;
+    --pracownik-bg-parzysty: #9d9c9c;
+    /* WYPELNIENIE POZIOMU */
+    --wypelnienie-poziomu-bg: #454546c7;
+    /* KAFELKI */
+    --kafelek-bg: #c7c7c7;
+    --kafelek-shadow: #42424233;
+    /* GIELDA */
+    --info: #3f3f3f;
+    /* POPUPY */
+    --popup-bg: #a9a9a9;
+    --popup-border: #ffffff1a;
+    --popup-shadow: #42424233;
+    --popup-input-background: #9d9c9c;
+    --checked : #37bd76;
+    --checked-border: #38a169;
+    /* OGÓLNE */
+    --bg: #ffffff;
+    --scrollbar: #646465;
+    --etykieta: #3b3c3c;
+    --biały: #000000;
+
+    --przycisk: #cbd5e0;
+    --przycisk-bg: #00000065;
+    --przycisk-hover-bg: #00000089;
+
+    --rozdzielacz: #646465;
+    --popup-linia: #646465;
+}

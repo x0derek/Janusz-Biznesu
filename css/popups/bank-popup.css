@@ -274,7 +274,7 @@
 #bank-popup #limit-dostepne small {
     font-size: clamp(0.68rem, min(1.7vw, 2vh), 0.8rem);
     line-height: 1.3;
-    color: var(--etykieta);
+    color: var(--biały);
     opacity: 0.75;
 }
 

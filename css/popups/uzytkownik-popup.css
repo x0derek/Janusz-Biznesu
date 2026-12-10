@@ -118,19 +118,20 @@
     border-bottom: none;
 }
 
-.popup-wiersz > label:not(.przelacznik),
-.popup-wiersz > span {
+.popup-wiersz>label:not(.przelacznik),
+.popup-wiersz>span {
     min-width: 0;
 }
 
 .popup-input {
     -webkit-appearance: none;
+    -moz-appearance: none;
     appearance: none;
-    background: var(--popup-input-background);
-    color: var(--biały);
-    border: 1px solid var(--input-border);
+    background: var(--popup-input-background, #2a2a2a);
+    color: var(--biały, #ffffff);
+    border: 1px solid var(--input-border, #444);
     border-radius: 6px;
-    padding: clamp(6px, 1vh, 9px) clamp(8px, 1.4vw, 12px);
+    padding: clamp(6px, 1vh, 9px) clamp(32px, 3vw, 40px) clamp(6px, 1vh, 9px) clamp(8px, 1.4vw, 12px);
     font-size: clamp(0.85rem, min(2.4vw, 2.4vh), 1rem);
     font-family: inherit;
     min-width: clamp(110px, 28vw, 170px);
@@ -140,15 +141,15 @@
 }
 
 .popup-input:focus {
-    border-color: var(--input-focus);
+    border-color: var(--input-focus, #007bff);
 }
 
 select.popup-input {
-    padding-right: 30px;
     cursor: pointer;
-    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'><path d='M1 1l5 5 5-5' fill='none' stroke='%23cbd5e0' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/></svg>");
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'><path d='M1 1l5 5 5-5' fill='none' stroke='%23ffffff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/></svg>");
     background-repeat: no-repeat;
-    background-position: right 10px center;
+    background-position: right 12px center;
+    background-size: 12px 8px;
 }
 
 .popup-przycisk {
@@ -224,16 +225,16 @@ select.popup-input {
     transition: transform 0.2s ease;
 }
 
-.przelacznik input:checked + .przelacznik-suwak {
+.przelacznik input:checked+.przelacznik-suwak {
     background: var(--checked);
     border-color: var(--checked-border);
 }
 
-.przelacznik input:checked + .przelacznik-suwak::before {
+.przelacznik input:checked+.przelacznik-suwak::before {
     transform: translateX(20px);
 }
 
-.przelacznik input:focus-visible + .przelacznik-suwak {
+.przelacznik input:focus-visible+.przelacznik-suwak {
     outline: 2px solid var(--przycisk-active-border);
     outline-offset: 2px;
 }

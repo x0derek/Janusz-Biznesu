@@ -1,15 +1,22 @@
 :root{
+    /* PRZYCISKI */
     --przycisk-active-bg: #6e6e6e;
     --przycisk-active-border: #6e6e6e;
     --przycisk-active-shadow: #26292c;
+    /* INPUT */
     --input-focus: #bbbbbb;
+    /* PRACOWNIK/MIESZKANIE (PARZYSTE) */
     --mieszkanie-bg-parzysty: #393e46a8;
     --pracownik-bg-parzysty: #393e46a8;
+    /* WYPELNIENIE POZIOMU */
     --wypelnienie-poziomu-bg: #454546c7;
+    /* KAFELKI */
     --kafelek-bg: #13171ba8;
     --kafelek-shadow: #42424233;
-    --bg: #000000;
+    /* POPUPY */
     --popup-bg: #13171b;
     --popup-border: #ffffff1a;
     --popup-shadow: #42424233;
+    /* OGÓLNE */
+    --bg: #000000;
 }

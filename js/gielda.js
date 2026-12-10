@@ -1,5 +1,11 @@
 import { bank } from './pieniadze.js';
 
+const colors = getComputedStyle(document.documentElement);
+
+function getColor(color) {
+    return colors.getPropertyValue(color).trim();
+}
+
 document.addEventListener('DOMContentLoaded', () => {
     let aktualnyRynek = 'KRYPTO';
     const aktywa = {
@@ -61,9 +67,9 @@ document.addEventListener('DOMContentLoaded', () => {
                 label: rynki[aktualnyRynek].etykieta,
                 data: daneRynkow[aktualnyRynek],
                 color: {
-                    up: '#48bb78',
-                    down: '#f56565',
-                    unchanged: '#cbd5e0'
+                    up: getColor('--pozytywny'),
+                    down: getColor('--negatywny'),
+                    unchanged: getColor('--biały')
                 }
             }]
         },
@@ -76,10 +82,10 @@ document.addEventListener('DOMContentLoaded', () => {
                 x: {
                     type: 'time',
                     time: { unit: 'second', displayFormats: { second: 'HH:mm:ss' } },
-                    ticks: { color: 'rgba(255,255,255,.6)', font: { size: 10 } }
+                    ticks: { color: getColor('--biały'), font: { size: 10 } }
                 },
                 y: {
-                    ticks: { color: 'rgba(255,255,255,.6)', font: { size: 10 } }
+                    ticks: { color: getColor('--biały'), font: { size: 10 } }
                 }
             }
         }

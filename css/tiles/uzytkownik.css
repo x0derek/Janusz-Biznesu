@@ -46,6 +46,7 @@
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
+    color: var(--biały);
 }
 
 .uzytkownik-poziom {

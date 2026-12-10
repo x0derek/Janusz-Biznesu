@@ -20,6 +20,7 @@
     width: 100%;
     min-width: 0;
     box-sizing: border-box;
+    color: var(--biały);
 }
 
 .mieszkanie img {

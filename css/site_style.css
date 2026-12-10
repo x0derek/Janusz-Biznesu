@@ -21,6 +21,6 @@ html, body {
 }
 
 ::-webkit-scrollbar-thumb {
-  background: var(--bg);
+  background: var(--scrollbar);
   border-radius: 6px;
 }
