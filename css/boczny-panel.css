@@ -1,0 +1,14 @@
+#boczny-panel {
+    position: fixed;
+    top: 0;
+    right: 0;
+    width: auto;
+    height: auto;
+    background-color: var(--panel-bg);
+    font-size: clamp(0.9rem, min(2vw, 3vh), 1.3rem);
+    letter-spacing: 0.8px;
+    padding: 1.5% 2%;
+    font-weight: bolder;
+    border: none;
+    z-index: 9999;
+}

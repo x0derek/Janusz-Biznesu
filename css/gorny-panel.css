@@ -4,7 +4,7 @@
     left: 0;
     width: 100%;
     height: auto;
-    background-color: var(--gorny-panel-bg);
+    background-color: var(--panel-bg);
     z-index: 9999;
 
     display: flex;
@@ -44,19 +44,19 @@
     font-weight: 700;
     letter-spacing: 0.5px;
     transition: all 0.2s ease;
-    background: var(--gorny-panel-przycisk-bg);
+    background: var(--panel-przycisk-bg);
     color: var(--biały);
-    border: 1px solid var(--gorny-panel-przycisk-border);
+    border: 1px solid var(--panel-przycisk-border);
     white-space: nowrap;
 }
 
 .gorny-panel-przycisk:hover {
     background: var(--biały);
-    color: var(--gorny-panel-przycisk-bg);
+    color: var(--panel-przycisk-bg);
 }
 
 .gorny-panel-przycisk:active {
-    border: 1px solid var(--gorny-panel-przycisk-bg);
+    border: 1px solid var(--panel-przycisk-bg);
     transform: scale(0.95);
 }
 

@@ -59,6 +59,6 @@
     --popup-linia: #646465;
 
     /* GÓRNY PANEL */
-    --gorny-panel-przycisk-bg: #c7c7c7;
-    --gorny-panel-przycisk-border: #000000;
+    --panel-przycisk-bg: #c7c7c7;
+    --panel-przycisk-border: #000000;
 }

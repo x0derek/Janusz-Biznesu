@@ -3,6 +3,7 @@
 
 /* GÓRNY PANEL I LOGOWANIE/REJESTRACJA */
 @import url(gorny-panel.css);
+@import url(boczny-panel.css);
 
 /* KAFELKI */
 @import url(tiles/balans.css);
