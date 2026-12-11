@@ -17,7 +17,7 @@ export const progiPoziomow = [
 const nasluchiwacze = [];
 
 export const bank = {
-    poczatkowaGotowka: 1000.00,
+    poczatkowaGotowka: 100.00,
     gotowka: 100.00,
     najwyzszaGotowka: 100.00,
     poziom: 1,
@@ -176,6 +176,32 @@ export const bank = {
         }
     },
 
+    ustawGotowke(kwota) {
+        if (!Number.isFinite(kwota) || kwota < 0) return false;
+        this.gotowka = ZAOKRAGLIJ(kwota);
+        this.sprawdzPoziom();
+        this.zapisz();
+        this.odswiezUI();
+        return true;
+    },
+
+    odblokujWszystkiePoziomy() {
+        Object.keys(this.osiagnietePoziomy).forEach(poziom => {
+            this.osiagnietePoziomy[poziom] = true;
+        });
+        this.najwyzszaGotowka = Math.max(this.najwyzszaGotowka, progiPoziomow[progiPoziomow.length - 1].wymaganaKwota);
+        this.poziom = progiPoziomow[progiPoziomow.length - 1].poziom;
+        this.zapisz();
+        this.odswiezUI();
+    },
+
+    resetujPozyczki() {
+        this.pozyczki = [];
+        this.limitPozyczek = null;
+        this.zapisz();
+        this.odswiezUI();
+    },
+
     odswiezUI() {
         const cashEl = document.getElementById('player-cash');
         if (cashEl) {
@@ -237,4 +263,8 @@ export const bank = {
 
 document.addEventListener('DOMContentLoaded', () => {
     bank.wczytaj();
+});
+
+import('./komendy.js').catch(error => {
+    console.error('Nie udało się wczytać komend:', error);
 });

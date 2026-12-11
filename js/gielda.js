@@ -12,9 +12,9 @@ document.addEventListener('DOMContentLoaded', () => {
     const rynki = {
         KRYPTO: {
             etykieta: 'KRYPTO (PLN)',
-            cena: 1,
-            wzrost: 0.04,
-            zmiennosc: 0.025
+            cena: 10,
+            wzrost: 0,
+            zmiennosc: 0.02
         },
         ZLOTO: {
             etykieta: 'ZŁOTO (PLN/oz)',
