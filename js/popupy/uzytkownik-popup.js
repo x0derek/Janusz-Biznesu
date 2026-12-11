@@ -41,7 +41,7 @@ document.addEventListener('DOMContentLoaded', () => {
     przyciskResetuj?.addEventListener('click', () => {
         if (!window.confirm('Czy na pewno zresetować całą grę?')) return;
 
-        ['Portfel', 'Pracownicy', 'Mieszkania', 'JanuszBiznesu-Nazwa']
+        ['Portfel', 'Pracownicy', 'Mieszkania', 'JanuszBiznesu-Nazwa', 'Zadania']
             .forEach(klucz => localStorage.removeItem(klucz));
         window.location.reload();
     });

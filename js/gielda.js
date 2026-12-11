@@ -1,5 +1,6 @@
 import { bank } from './pieniadze.js';
 import { mnoznikiWydarzen } from './wydarzenia.js';
+import { zarejestrujZakup } from './popupy/zadania-popup.js';
 
 document.addEventListener('DOMContentLoaded', () => {
     let aktualnyRynek = 'KRYPTO';
@@ -149,6 +150,7 @@ document.addEventListener('DOMContentLoaded', () => {
         aktywo.sredniaCena =
             (aktywo.ilosc * aktywo.sredniaCena + koszt) / nowaIlosc;
         aktywo.ilosc = nowaIlosc;
+        zarejestrujZakup();
         aktualizujInterfejs();
     });
 

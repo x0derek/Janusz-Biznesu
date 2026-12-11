@@ -4,6 +4,8 @@ const MNOZNIK_ODSETEK = 1.025;
 const MAKSYMALNY_DLUG = Number.MAX_SAFE_INTEGER;
 const ZAOKRAGLIJ = kwota => Math.round(kwota * 100) / 100;
 
+const nasluchiwaczeZarobku = [];
+
 export const progiPoziomow = [
     { poziom: 1, wymaganaKwota: 0 },
     { poziom: 2, wymaganaKwota: 1000 },
@@ -44,6 +46,10 @@ export const bank = {
         nasluchiwacze.push(funkcja);
     },
 
+    onZarobek(funkcja) {
+        nasluchiwaczeZarobku.push(funkcja);
+    },
+
     pobierzMnoznik(typ = 'globalny') {
         if (typ === 'globalny') return this.mnozniki.globalny;
         return this.mnozniki.globalny * (this.mnozniki[typ] || 1.0);
@@ -64,11 +70,15 @@ export const bank = {
         });
     },
 
-    dodaj(kwota, typMnoznika = 'globalny') {
+    dodaj(kwota, typMnoznika = 'globalny', liczJakoZarobek = true) {
         if (kwota <= 0) return;
         const mnoznik = typMnoznika ? this.pobierzMnoznik(typMnoznika) : 1;
-        this.gotowka += kwota * mnoznik;
+        const zarobionaKwota = kwota * mnoznik;
+        this.gotowka += zarobionaKwota;
 
+        if (liczJakoZarobek) {
+            nasluchiwaczeZarobku.forEach(fn => fn(zarobionaKwota));
+        }
         this.sprawdzPoziom();
         this.zapisz();
         this.odswiezUI();

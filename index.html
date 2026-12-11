@@ -22,6 +22,7 @@
     <script type="module" src="js/wydarzenia.js"></script>
     <script type="module" src="js/popupy/uzytkownik-popup.js"></script>
     <script type="module" src="js/popupy/bank-popup.js"></script>
+    <script type="module" src="js/popupy/zadania-popup.js"></script>
     <script type="module" src="js/gielda.js"></script>
     <title>Janusz_Biznesu</title>
 </head>
@@ -56,24 +57,11 @@
                 </div>
             </div>
             <!-- zadania -->
-            <div class="grid-item zadania">
-                <div id="zadania-naglowek">
-                    <span class="zadania-etykieta">Zadania</span>
-                    <span id="ilosc-zadan">3</span>
-                </div>
-                <div id="zadania-lista">
-                    <div id="zadania-lista">
-                        <button class="zadanie-opis wykonane">Zarób 1 000 000 PLN</button>
-                        <button class="zadanie-opis wykonane">Urodź się</button>
-                        <button class="zadanie-opis wykonane">Przeżyj 2 wojnę światową czy coś</button>
-                        <button class="zadanie-opis niewykonane">Wygraj walkę z Tomkiem mówiąc mu, że windows jest
-                            lepszy</button>
-                        <button class="zadanie-opis niewykonane">Umyj się</button>
-                        <button class="zadanie-opis niewykonane">Zjedz śniadanie</button>
-                    </div>
-
-                </div>
-            </div>
+            <button type="button" class="grid-item zadania" id="zadania-open" aria-label="Otwórz osiągnięcia i zadania">
+                <span class="zadania-etykieta">ZADANIA</span>
+                <img src="obrazy/pieniadze/gold-izomeric.svg" alt="">
+                <span class="zadania-prompt">Osiągnięcia i zadania</span>
+            </button>
 
             <!-- lista pracownikow -->
             <div class="grid-item pracownicy" id="pracownicy-kontener">
@@ -233,6 +221,55 @@
                     <p id="bank-repay-status" aria-live="polite"></p>
                 </section>
             </div>
+        </div>
+    </div>
+    <div id="zadania-popup" aria-hidden="true">
+        <div class="zadania-dialog" role="dialog" aria-modal="true" aria-labelledby="zadania-popup-title">
+            <div class="zadania-popup-naglowek">
+                <h2 id="zadania-popup-title">Osiągnięcia i zadania</h2>
+                <button id="zadania-popup-close" type="button" aria-label="Zamknij">❌</button>
+            </div>
+            <div class="zadania-zakladki" role="tablist" aria-label="Osiągnięcia i zadania">
+                <button id="zakladka-osiagniecia" class="zadania-zakladka active" type="button" role="tab"
+                    aria-selected="true" aria-controls="panel-osiagniecia">Osiągnięcia</button>
+                <button id="zakladka-zadania" class="zadania-zakladka" type="button" role="tab" aria-selected="false"
+                    aria-controls="panel-zadania">Zadania</button>
+            </div>
+            <div class="zadania-popup-tresc">
+                <section id="panel-osiagniecia" class="zadania-panel" role="tabpanel"
+                    aria-labelledby="zakladka-osiagniecia">
+                    <article class="zadania-karta">
+                        <div>
+                            <h3>Mój pierwszy pieniądz</h3>
+                            <p>Zarób łącznie 100 PLN, aby odblokować to osiągnięcie.</p>
+                        </div>
+                        <span id="osiagniecie-status" class="zadania-status">W trakcie</span>
+                        <div class="zadania-postep" role="progressbar" aria-label="Postęp osiągnięcia" aria-valuemin="0"
+                            aria-valuemax="100" aria-valuenow="0">
+                            <div id="osiagniecie-pasek"></div>
+                        </div>
+                        <span id="osiagniecie-postep-tekst">0,00 / 100,00 PLN</span>
+                    </article>
+                </section>
+                <section id="panel-zadania" class="zadania-panel" role="tabpanel" aria-labelledby="zakladka-zadania"
+                    hidden>
+                    <article class="zadania-karta">
+                        <div>
+                            <h3>Giełdowy gracz</h3>
+                            <p>Kup aktywa na giełdzie 10 razy i odbierz nagrodę.</p>
+                        </div>
+                        <span id="zadanie-postep-tekst">0 / 10 zakupów</span>
+                        <div class="zadania-postep" role="progressbar" aria-label="Postęp zadania" aria-valuemin="0"
+                            aria-valuemax="10" aria-valuenow="0">
+                            <div id="zadanie-pasek"></div>
+                        </div>
+                        <button id="zadanie-odbierz" type="button" disabled>
+                            Odbierz 50 PLN
+                        </button>
+                    </article>
+                </section>
+            </div>
+            <p id="zadania-komunikat" class="zadania-komunikat" aria-live="polite"></p>
         </div>
     </div>
 </body>
