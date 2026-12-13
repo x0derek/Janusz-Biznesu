@@ -1,49 +1,61 @@
-<div id="zadania-popup" aria-hidden="true">
-        <div class="zadania-dialog" role="dialog" aria-modal="true" aria-labelledby="zadania-popup-title">
-            <div class="zadania-popup-naglowek">
-                <h2 id="zadania-popup-title">Osiągnięcia i zadania</h2>
-                <button id="zadania-popup-close" type="button" aria-label="Zamknij">❌</button>
-            </div>
-            <div class="zadania-zakladki" role="tablist" aria-label="Osiągnięcia i zadania">
-                <button id="zakladka-osiagniecia" class="zadania-zakladka active" type="button" role="tab"
-                    aria-selected="true" aria-controls="panel-osiagniecia">Osiągnięcia</button>
-                <button id="zakladka-zadania" class="zadania-zakladka" type="button" role="tab" aria-selected="false"
-                    aria-controls="panel-zadania">Zadania</button>
-            </div>
-            <div class="zadania-popup-tresc">
-                <section id="panel-osiagniecia" class="zadania-panel" role="tabpanel"
-                    aria-labelledby="zakladka-osiagniecia">
-                    <article class="zadania-karta">
-                        <div>
-                            <h3>Mój pierwszy pieniądz</h3>
-                            <p>Zarób łącznie 100 PLN, aby odblokować to osiągnięcie.</p>
-                        </div>
+<div id="zadania-popup" role="dialog" aria-modal="true" aria-labelledby="zadania-popup-title" aria-hidden="true">
+    <div class="popup-info">
+        <span class="popup-etykieta" id="zadania-popup-title">Osiągnięcia i zadania</span>
+        <button class="wyjdz" id="zadania-popup-close" type="button" aria-label="Zamknij">❌</button>
+    </div>
+    <div class="popup-tresc">
+        <div class="zadania-zakladki" role="tablist" aria-label="Osiągnięcia i zadania">
+            <button id="zakladka-osiagniecia" class="zadania-zakladka active" type="button" role="tab"
+                aria-selected="true" aria-controls="panel-osiagniecia">Osiągnięcia</button>
+            <button id="zakladka-zadania" class="zadania-zakladka" type="button" role="tab" aria-selected="false"
+                aria-controls="panel-zadania">Zadania</button>
+        </div>
+
+        <section id="panel-osiagniecia" class="zadania-panel" role="tabpanel" aria-labelledby="zakladka-osiagniecia">
+            <div class="zadanie przypiety">
+                <article class="popup-sekcja zadania-karta">
+                    <h3 class="popup-naglowek">Mój pierwszy pieniądz</h3>
+                    <div class="popup-wiersz">
+                        <span>Zarób łącznie 100 PLN, aby odblokować to osiągnięcie.</span>
                         <span id="osiagniecie-status" class="zadania-status">W trakcie</span>
-                        <div class="zadania-postep" role="progressbar" aria-label="Postęp osiągnięcia" aria-valuemin="0"
-                            aria-valuemax="100" aria-valuenow="0">
-                            <div id="osiagniecie-pasek"></div>
+                    </div>
+                    <div class="popup-wiersz zadania-wiersz-postep">
+                        <div class="limit-pasek-wrapper">
+                            <div class="limit-pasek zadania-postep" role="progressbar" aria-label="Postęp osiągnięcia"
+                                aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+                                <div id="osiagniecie-pasek"></div>
+                            </div>
+                            <span id="osiagniecie-postep-tekst" class="zadania-postep-tekst">0,00 / 100,00 PLN</span>
                         </div>
-                        <span id="osiagniecie-postep-tekst">0,00 / 100,00 PLN</span>
-                    </article>
-                </section>
-                <section id="panel-zadania" class="zadania-panel" role="tabpanel" aria-labelledby="zakladka-zadania"
-                    hidden>
-                    <article class="zadania-karta">
-                        <div>
-                            <h3>Giełdowy gracz</h3>
-                            <p>Kup aktywa na giełdzie 10 razy i odbierz nagrodę.</p>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <section id="panel-zadania" class="zadania-panel" role="tabpanel" aria-labelledby="zakladka-zadania" hidden>
+            <div class="zadanie przypiety">
+                <article class="popup-sekcja zadania-karta">
+                    <h3 class="popup-naglowek">Giełdowy gracz</h3>
+                    <div class="popup-wiersz">
+                        <span>Kup aktywa na giełdzie 10 razy i odbierz nagrodę.</span>
+                        <strong id="zadanie-postep-tekst">0 / 10 zakupów</strong>
+                    </div>
+                    <div class="zadania-wiersz-postep">
+                        <div class="limit-pasek-wrapper">
+                            <div class="limit-pasek zadania-postep" role="progressbar" aria-label="Postęp zadania"
+                                aria-valuemin="0" aria-valuemax="10" aria-valuenow="0">
+                                <div id="zadanie-pasek"></div>
+                            </div>
                         </div>
-                        <span id="zadanie-postep-tekst">0 / 10 zakupów</span>
-                        <div class="zadania-postep" role="progressbar" aria-label="Postęp zadania" aria-valuemin="0"
-                            aria-valuemax="10" aria-valuenow="0">
-                            <div id="zadanie-pasek"></div>
-                        </div>
-                        <button id="zadanie-odbierz" type="button" disabled>
+                    </div>
+                    <div class="popup-wiersz">
+                        <p id="zadania-komunikat" class="zadania-komunikat" aria-live="polite"></p>
+                        <button id="zadanie-odbierz" class="popup-przycisk" type="button" disabled>
                             Odbierz 50 PLN
                         </button>
-                    </article>
-                </section>
+                    </div>
+                </article>
             </div>
-            <p id="zadania-komunikat" class="zadania-komunikat" aria-live="polite"></p>
-        </div>
+        </section>
     </div>
+</div>
