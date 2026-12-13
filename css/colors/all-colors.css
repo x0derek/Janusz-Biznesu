@@ -108,4 +108,9 @@
     --panel-bg: #e53e3e;
     --panel-przycisk-bg: #13171b;
     --panel-przycisk-border: #ffffff;
+
+    /* KONSOLA */
+    --konsola-border: #0d111a;
+    --konsola-text: #cbd5e0;
+
 }

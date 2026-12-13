@@ -57,15 +57,15 @@ document.addEventListener('DOMContentLoaded', () => {
         'transform:translateX(-50%)',
         'padding:8px',
         'border-radius:8px',
-        'background:#111827',
-        'box-shadow:0 12px 40px rgba(0,0,0,.45)'
+        'background:var(--konsola-border)',
+        'box-shadow:0 12px 40px var(--kafelek-shadow)'
     ].join(';');
 
     const pole = document.createElement('input');
     pole.type = 'text';
     pole.style.cssText =
         'box-sizing:border-box;width:100%;padding:12px;border:0;border-radius:6px;' +
-        'background:#1f2937;color:white;font:16px monospace;outline:none';
+        'background:var(--input-bg);color:var(--konsola-text);font:16px monospace;outline:none';
 
     panel.appendChild(pole);
     document.body.appendChild(panel);
