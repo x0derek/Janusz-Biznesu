@@ -1,5 +1,3 @@
-@import url('../colors.css');
-
 .gielda {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
@@ -161,7 +159,7 @@
 
 .przycisk-sprzedaj {
     background: var(--sprzedaj-bg);
-    color: var(--white);
+    color: var(--biały);
     border: 1px solid var(--sprzedaj-border);
 }
 

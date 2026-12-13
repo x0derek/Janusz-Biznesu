@@ -1,0 +1,50 @@
+<div id="rejestracja-popup" class="popup-logowanie-rejestracja" aria-hidden="true">
+    <div class="popup-info">
+        <span class="popup-etykieta">Rejestracja</span>
+        <button class="wyjdz" id="rejestracja-wyjdz" type="button" aria-label="Zamknij">❌</button>
+    </div>
+
+    <form class="popup-tresc" action="php/rejestracja.php" method="POST">
+        <section class="popup-sekcja">
+            <h3 class="popup-naglowek">Dane użytkownika</h3>
+            <div class="popup-wiersz">
+                <label for="rejestracja-nazwa">Nazwa użytkownika</label>
+                <input type="text" name="nazwa" id="rejestracja-nazwa" class="popup-input" required>
+            </div>
+            <div class="popup-wiersz">
+                <label for="rejestracja-email">Adres e-mail</label>
+                <input type="email" name="email" id="rejestracja-email" class="popup-input" required>
+            </div>
+            <div class="popup-wiersz">
+                <label for="rejestracja-haslo">Hasło</label>
+                <div class="haslo-pole">
+                    <input type="password" name="haslo" id="rejestracja-haslo" class="popup-input" required>
+                    <button class="haslo-oko" type="button" aria-label="Pokaż hasło" aria-pressed="false">
+                        <span class="material-symbols-outlined haslo-ukryj" aria-hidden="true">visibility</span>
+                        <span class="material-symbols-outlined haslo-pokaz" aria-hidden="true">visibility_off</span>
+                    </button>
+                </div>
+            </div>
+            <div class="popup-wiersz">
+                <label for="rejestracja-powtorz-haslo">Powtórz hasło</label>
+                <div class="haslo-pole">
+                    <input type="password" name="powtorz-haslo" id="rejestracja-powtorz-haslo" class="popup-input" required>
+                    <button class="haslo-oko" type="button" aria-label="Pokaż hasło" aria-pressed="false">
+                        <span class="material-symbols-outlined haslo-ukryj" aria-hidden="true">visibility</span>
+                        <span class="material-symbols-outlined haslo-pokaz" aria-hidden="true">visibility_off</span>
+                    </button>
+                </div>
+            </div>
+            <div class="popup-wiersz">
+                <button class="popup-przycisk" type="submit">Utwórz konto</button>
+            </div>
+        </section>
+
+        <section class="popup-sekcja">
+            <div class="popup-wiersz">
+                <span>Masz już konto? Zaloguj się tutaj.</span>
+                <button class="popup-przycisk" id="logowanie-z-rejestracji" type="button">Zaloguj się</button>
+            </div>
+        </section>
+    </form>
+</div>

@@ -1,4 +1,5 @@
 import { bank } from '../pieniadze.js';
+import { utworzPopup } from './popup.js';
 
 const KLUCZ_ZAPISU = 'Zadania';
 const CEL_ZAKUPOW = 10;
@@ -83,37 +84,25 @@ bank.onZarobek(kwota => {
     odswiezWidok();
 });
 
-document.addEventListener('DOMContentLoaded', () => {
+export function inicjalizujPopupZadan() {
     const popup = document.getElementById('zadania-popup');
-    const stronaGlowna = document.getElementById('strona-glowna');
     const przyciskOtwarcia = document.getElementById('zadania-open');
     const przyciskZamkniecia = document.getElementById('zadania-popup-close');
     const przyciskOdbioru = document.getElementById('zadanie-odbierz');
     const komunikat = document.getElementById('zadania-komunikat');
 
-    if (!popup || !stronaGlowna || !przyciskOtwarcia || !przyciskZamkniecia
-        || !przyciskOdbioru || !komunikat) return;
-
-    function otworzPopup() {
-        odswiezWidok();
-        popup.style.display = 'flex';
-        popup.setAttribute('aria-hidden', 'false');
-        stronaGlowna.inert = true;
-        przyciskZamkniecia.focus();
+    if (!popup || !przyciskOtwarcia || !przyciskZamkniecia
+        || !przyciskOdbioru || !komunikat) {
+        console.error('Nie można zainicjalizować popupu zadań: brakuje wymaganych elementów.');
+        return;
     }
 
-    function zamknijPopup() {
-        popup.style.display = 'none';
-        popup.setAttribute('aria-hidden', 'true');
-        stronaGlowna.inert = false;
-        stronaGlowna.style.filter = 'none';
-        przyciskOtwarcia.focus();
-    }
-
-    przyciskOtwarcia.addEventListener('click', otworzPopup);
-    przyciskZamkniecia.addEventListener('click', zamknijPopup);
-    popup.addEventListener('click', event => {
-        if (event.target === popup) zamknijPopup();
+    utworzPopup({
+        popup,
+        otworz: [przyciskOtwarcia],
+        zamknij: [przyciskZamkniecia],
+        otwarte: odswiezWidok,
+        otwarteFocus: przyciskZamkniecia,
     });
 
     document.getElementById('zakladka-osiagniecia')
@@ -131,11 +120,5 @@ document.addEventListener('DOMContentLoaded', () => {
         odswiezWidok();
     });
 
-    document.addEventListener('keydown', event => {
-        if (event.key === 'Escape' && popup.getAttribute('aria-hidden') === 'false') {
-            zamknijPopup();
-        }
-    });
-
     odswiezWidok();
-});
+}

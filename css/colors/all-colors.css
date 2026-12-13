@@ -68,8 +68,8 @@
     --wydarzenie-bank-bg: #e4e25733;
     --wydarzenie-bank: #f5f365;
 
-    --wydarzenie-zadania-bg: #e4b35733;
-    --wydarzenie-zadania: #f0b22d;
+    --wydarzenie-zadania-bg: #c06c1e48;
+    --wydarzenie-zadania: #d38928;
 
     --rozdzielacz: #ffffff33;
 
@@ -87,4 +87,25 @@
 
     /* STRONA */
     --bg: #151515;
+    --scrollbar: #151515;
+
+    /* POPUPY */
+    --popup-bg: #223a5cf7;
+    --popup-border: #ffffff1a;
+    --popup-shadow: #00000033;
+    --popup-sekcja-bg: #ffffff0f;
+    --popup-linia: #ffffff14;
+
+    --checked : #48bb78;
+    --checked-border: #48bb784d;
+
+    --reset-bg: #f56565;
+    --reset-border: #e53e3e;
+
+    --popup-input-background: #192336;
+
+    /* GÓRNY PANEL */
+    --panel-bg: #e53e3e;
+    --panel-przycisk-bg: #13171b;
+    --panel-przycisk-border: #ffffff;
 }

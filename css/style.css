@@ -1,6 +1,10 @@
 @import url(grid_style.css);
 @import url(site_style.css);
 
+/* GÓRNY PANEL I LOGOWANIE/REJESTRACJA */
+@import url(gorny-panel.css);
+@import url(boczny-panel.css);
+
 /* KAFELKI */
 @import url(kafelki/balans.css);
 @import url(kafelki/bank.css);
@@ -14,3 +18,5 @@
 /* POPUPY */
 @import url(popup.css);
 @import url(popups/uzytkownik-popup.css);
+@import url(popups/bank-popup.css);
+@import url(popups/logowanie-rejestracja-popup.css);

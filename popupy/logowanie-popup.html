@@ -1,0 +1,40 @@
+<div id="logowanie-popup" class="popup-logowanie-rejestracja" aria-hidden="true">
+    <div class="popup-info">
+        <span class="popup-etykieta">Logowanie</span>
+        <button class="wyjdz" id="logowanie-wyjdz" type="button" aria-label="Zamknij">❌</button>
+    </div>
+
+    <form class="popup-tresc" action="php/logowanie.php" method="POST">
+        <section class="popup-sekcja">
+            <h3 class="popup-naglowek">Dane użytkownika</h3>
+            <div class="popup-wiersz">
+                <label for="logowanie-nazwa">Nazwa użytkownika</label>
+                <input type="text" name="nazwa" id="logowanie-nazwa" class="popup-input" required>
+            </div>
+            <div class="popup-wiersz">
+                <label for="logowanie-email">Adres e-mail</label>
+                <input type="email" name="email" id="logowanie-email" class="popup-input" required>
+            </div>
+            <div class="popup-wiersz">
+                <label for="logowanie-haslo">Hasło</label>
+                <div class="haslo-pole">
+                    <input type="password" name="haslo" id="logowanie-haslo" class="popup-input" required>
+                    <button class="haslo-oko" type="button" aria-label="Pokaż hasło" aria-pressed="false">
+                        <span class="material-symbols-outlined haslo-ukryj" aria-hidden="true">visibility</span>
+                        <span class="material-symbols-outlined haslo-pokaz" aria-hidden="true">visibility_off</span>
+                    </button>
+                </div>
+            </div>
+            <div class="popup-wiersz">
+                <button class="popup-przycisk" type="submit">Zaloguj się</button>
+            </div>
+        </section>
+
+        <section class="popup-sekcja">
+            <div class="popup-wiersz">
+                <span>Nie masz konta? Utwórz je tutaj.</span>
+                <button class="popup-przycisk popup-przycisk--groza" id="wyloguj" type="button">Wyloguj</button>
+            </div>
+        </section>
+    </form>
+</div>

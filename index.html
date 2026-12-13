@@ -6,7 +6,14 @@
     <meta name="viewport"
         content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
     <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/colors/dark.css">
 
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Comic+Neue:ital,wght@0,300;0,400;0,700;1,300;1,400;1,700&family=Google+Sans:ital,opsz,wght@0,17..18,400..700;1,17..18,400..700&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Lato:ital,wght@0,100;0,300;0,400;0,700;0,900;1,100;1,300;1,400;1,700;1,900&family=Manrope:wght@200..800&family=Noto+Sans+Duployan:wght@400;700&family=Quicksand:wght@300..700&family=Roboto:ital,wght@0,100..900;1,100..900&family=TikTok+Sans:opsz,wght@12..36,300..900&display=swap"
+        rel="stylesheet">
     <!-- Biblioteki Chart.js -->
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/luxon@3.4.4/build/global/luxon.min.js"></script>
@@ -15,19 +22,39 @@
     <script
         src="https://cdn.jsdelivr.net/npm/chartjs-chart-financial@0.2.0/dist/chartjs-chart-financial.min.js"></script>
 
+    <script type="module" src="js/gorny-panel.js"></script>
     <script type="module" src="js/pieniadze.js"></script>
-    <script type="module" src="js/komendy.js"></script>
     <script type="module" src="js/pracownicy.js"></script>
     <script type="module" src="js/mieszkania.js"></script>
     <script type="module" src="js/wydarzenia.js"></script>
-    <script type="module" src="js/popupy/uzytkownik-popup.js"></script>
-    <script type="module" src="js/popupy/bank-popup.js"></script>
-    <script type="module" src="js/popupy/zadania-popup.js"></script>
     <script type="module" src="js/gielda.js"></script>
+    <script type="module" src="js/main.js"></script>
     <title>Janusz_Biznesu</title>
 </head>
 
 <body>
+    <!-- Górny panel -->
+    <div id="gorny-panel" class="pokazany">
+        <span id="gorny-panel-info">Czy wiedziałeś, że nie jesteś zalogowany/a?</span>
+        <div id="gorny-panel-przyciski">
+            <button class="gorny-panel-przycisk" id="logowanie">Zaloguj się</button>
+            <button class="gorny-panel-przycisk" id="rejestracja">Utwórz konto</button>
+            <button class="gorny-panel-przycisk" id="gorny-panel-zwin" title="Ukryj panel" aria-label="Ukryj panel">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M9 6l6 6-6 6" />
+                </svg>
+            </button>
+        </div>
+    </div>
+
+    <button id="boczny-panel" title="Pokaż panel" aria-label="Pokaż panel">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M15 6l-6 6 6 6" />
+        </svg>
+        <span class="boczny-panel-kropka"></span>
+    </button>
+
     <section id="strona-glowna">
         <div class="grid-container">
             <!-- uzytkownik -->
@@ -59,7 +86,6 @@
             <!-- zadania -->
             <button type="button" class="grid-item zadania" id="zadania-open" aria-label="Otwórz osiągnięcia i zadania">
                 <span class="zadania-etykieta">ZADANIA</span>
-                <img src="obrazy/pieniadze/gold-izomeric.svg" alt="">
                 <span class="zadania-prompt">Osiągnięcia i zadania</span>
             </button>
 
@@ -70,7 +96,6 @@
 
             <!-- gielda -->
             <div class="grid-item gielda">
-                <!-- <button name="stock" class="tile-button"></button> -->
                 <div class="gielda-naglowek">
                     <span class="gielda-etykieta">Giełda:</span>
                     <div class="gielda-zakladki-wrapper">
@@ -94,7 +119,6 @@
                             id="action-sell">SPRZEDAJ</button>
                     </div>
                 </div>
-
                 <div class="gielda-wyglad">
                     <canvas id="gieldaCanvas"></canvas>
                 </div>
@@ -109,169 +133,29 @@
             </div>
             <!-- bank -->
             <button type="button" class="grid-item bank" id="bank-open" aria-label="Otwórz bank">
-                <span class="bank-etykieta">BANK</span>
-                <img src="obrazy/bank/bank.svg" alt="bank">
-                <span class="bank-prompt">Pożyczki</span>
+                <div class="bank-naglowek">
+                    <span class="bank-etykieta">Bank:</span>
+                    <span class="bank-status" id="bank-kafelek-status">Bez długu</span>
+                </div>
+                <div class="bank-dlug">
+                    <span class="bank-dlug-etykieta">Do spłaty:</span>
+                    <span class="bank-dlug-kwota" id="bank-kafelek-dlug">0,00 PLN</span>
+                </div>
+                <div class="bank-postep">
+                    <div class="bank-pasek">
+                        <div id="bank-kafelek-pasek"></div>
+                    </div>
+                    <div class="bank-postep-opis">
+                        <span id="bank-kafelek-procent">Brak pożyczek</span>
+                        <span class="bank-dostepne">
+                            <span class="bank-dostepne-etykieta">Do pożyczenia</span>
+                            <span id="bank-kafelek-dostepne">0,00 PLN</span>
+                        </span>
+                    </div>
+                </div>
             </button>
         </div>
     </section>
-    <div id="uzytkownik-popup" aria-hidden="true">
-        <div class="popup-info">
-            <span class="popup-etykieta">Ustawienia użytkownika</span>
-            <button class="wyjdz" id="uzytkownik-wyjdz" type="button" aria-label="Zamknij">❌</button>
-        </div>
-        <div class="popup-tresc">
-
-            <section class="popup-sekcja">
-                <h3 class="popup-naglowek">Profil</h3>
-                <div class="popup-wiersz">
-                    <span>Zdjęcie profilowe</span>
-                    <button class="popup-przycisk">Zmień</button>
-                </div>
-                <div class="popup-wiersz">
-                    <label for="ustaw-pracownik-nazwa">Nazwa użytkownika</label>
-                    <input type="text" id="ustaw-pracownik-nazwa" class="popup-input" value="Janusz Karaś"
-                        maxlength="20">
-                </div>
-            </section>
-
-            <section class="popup-sekcja">
-                <h3 class="popup-naglowek">Gra</h3>
-                <div class="popup-wiersz">
-                    <label for="ustaw-waluta">Waluta</label>
-                    <select id="ustaw-waluta" class="popup-input">
-                        <option>PLN</option>
-                        <option>EUR</option>
-                        <option>USD</option>
-                    </select>
-                </div>
-                <div class="popup-wiersz">
-                    <label for="ustaw-tempo">Tempo giełdy</label>
-                    <select id="ustaw-tempo" class="popup-input">
-                        <option>Wolne</option>
-                        <option selected>Normalne</option>
-                        <option>Szybkie</option>
-                    </select>
-                </div>
-                <div class="popup-wiersz">
-                    <span>Potwierdzaj transakcje</span>
-                    <label class="przelacznik">
-                        <input type="checkbox" checked>
-                        <span class="przelacznik-suwak"></span>
-                    </label>
-                </div>
-            </section>
-
-            <section class="popup-sekcja">
-                <h3 class="popup-naglowek">Wygląd</h3>
-                <div class="popup-wiersz">
-                    <label for="ustaw-motyw">Motyw</label>
-                    <select id="ustaw-motyw" class="popup-input">
-                        <option>Granatowy</option>
-                        <option>Ciemny</option>
-                        <option>Jasny</option>
-                    </select>
-                </div>
-                <div class="popup-wiersz">
-                    <span>Animacje</span>
-                    <label class="przelacznik">
-                        <input type="checkbox" checked>
-                        <span class="przelacznik-suwak"></span>
-                    </label>
-                </div>
-            </section>
-
-            <section class="popup-sekcja">
-                <h3 class="popup-naglowek">Dane</h3>
-                <div class="popup-wiersz">
-                    <span>Reset gry</span>
-                    <button class="popup-przycisk popup-przycisk--groza" id="resetuj-gre" type="button">Resetuj</button>
-                </div>
-            </section>
-            </section>
-
-        </div>
-    </div>
-    <div id="bank-popup" aria-hidden="true">
-        <div role="dialog" aria-modal="true" aria-labelledby="bank-popup-title">
-            <div>
-                <h2 id="bank-popup-title">Bank — pożyczki</h2>
-                <button id="bank-popup-close" type="button" aria-label="Zamknij">❌</button>
-            </div>
-            <div>
-                <p>Saldo: <strong id="bank-popup-balance">0,00 PLN</strong></p>
-                <p id="bank-popup-limit"></p>
-                <form id="bank-borrow-form">
-                    <h3>Weź pożyczkę</h3>
-                    <label for="bank-borrow-amount">Kwota (PLN)</label>
-                    <input id="bank-borrow-amount" type="number" min="0.01" step="0.01" required>
-                    <button type="submit">Wypożycz</button>
-                    <p id="bank-borrow-status" aria-live="polite"></p>
-                </form>
-
-                <section>
-                    <h3>Spłać pożyczki</h3>
-                    <p>Łączny dług: <strong id="bank-popup-debt">0,00 PLN</strong></p>
-                    <p>Aktywne pożyczki: <span id="bank-popup-loan-count">0</span></p>
-                    <form id="bank-repay-form">
-                        <label for="bank-repay-amount">Kwota spłaty (PLN)</label>
-                        <input id="bank-repay-amount" type="number" min="0.01" step="0.01" required>
-                        <button type="submit">Spłać</button>
-                    </form>
-                    <p id="bank-repay-status" aria-live="polite"></p>
-                </section>
-            </div>
-        </div>
-    </div>
-    <div id="zadania-popup" aria-hidden="true">
-        <div class="zadania-dialog" role="dialog" aria-modal="true" aria-labelledby="zadania-popup-title">
-            <div class="zadania-popup-naglowek">
-                <h2 id="zadania-popup-title">Osiągnięcia i zadania</h2>
-                <button id="zadania-popup-close" type="button" aria-label="Zamknij">❌</button>
-            </div>
-            <div class="zadania-zakladki" role="tablist" aria-label="Osiągnięcia i zadania">
-                <button id="zakladka-osiagniecia" class="zadania-zakladka active" type="button" role="tab"
-                    aria-selected="true" aria-controls="panel-osiagniecia">Osiągnięcia</button>
-                <button id="zakladka-zadania" class="zadania-zakladka" type="button" role="tab" aria-selected="false"
-                    aria-controls="panel-zadania">Zadania</button>
-            </div>
-            <div class="zadania-popup-tresc">
-                <section id="panel-osiagniecia" class="zadania-panel" role="tabpanel"
-                    aria-labelledby="zakladka-osiagniecia">
-                    <article class="zadania-karta">
-                        <div>
-                            <h3>Mój pierwszy pieniądz</h3>
-                            <p>Zarób łącznie 100 PLN, aby odblokować to osiągnięcie.</p>
-                        </div>
-                        <span id="osiagniecie-status" class="zadania-status">W trakcie</span>
-                        <div class="zadania-postep" role="progressbar" aria-label="Postęp osiągnięcia" aria-valuemin="0"
-                            aria-valuemax="100" aria-valuenow="0">
-                            <div id="osiagniecie-pasek"></div>
-                        </div>
-                        <span id="osiagniecie-postep-tekst">0,00 / 100,00 PLN</span>
-                    </article>
-                </section>
-                <section id="panel-zadania" class="zadania-panel" role="tabpanel" aria-labelledby="zakladka-zadania"
-                    hidden>
-                    <article class="zadania-karta">
-                        <div>
-                            <h3>Giełdowy gracz</h3>
-                            <p>Kup aktywa na giełdzie 10 razy i odbierz nagrodę.</p>
-                        </div>
-                        <span id="zadanie-postep-tekst">0 / 10 zakupów</span>
-                        <div class="zadania-postep" role="progressbar" aria-label="Postęp zadania" aria-valuemin="0"
-                            aria-valuemax="10" aria-valuenow="0">
-                            <div id="zadanie-pasek"></div>
-                        </div>
-                        <button id="zadanie-odbierz" type="button" disabled>
-                            Odbierz 50 PLN
-                        </button>
-                    </article>
-                </section>
-            </div>
-            <p id="zadania-komunikat" class="zadania-komunikat" aria-live="polite"></p>
-        </div>
-    </div>
 </body>
 
 </html>

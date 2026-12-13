@@ -1,0 +1,12 @@
+import { wczytajPopupy } from "./popupy/ladowanie-popupow.js";
+
+await wczytajPopupy();
+
+const [, , popupZadan] = await Promise.all([
+    import("./popupy/uzytkownik-popup.js"),
+    import("./popupy/bank-popup.js"),
+    import("./popupy/zadania-popup.js"),
+    import("./popupy/logowanie-rejestracja-popup.js")
+]);
+
+popupZadan.inicjalizujPopupZadan();

@@ -1,5 +1,3 @@
-@import url('../colors.css');
-
 .wydarzenia {
     padding: clamp(8px, 1.5vh, 12px) clamp(10px, 2vw, 16px);
     display: flex;

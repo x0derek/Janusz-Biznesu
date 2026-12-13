@@ -1,4 +1,3 @@
-@import url('../colors.css');
 .popup-info{
     display: flex;
     align-items: center;
@@ -20,5 +19,3 @@
     font-size: 2rem;
     transition: background 0.2s ease, transform 0.1s ease;
 }
-
-/* DODAJ RESPONSYWNOSC */

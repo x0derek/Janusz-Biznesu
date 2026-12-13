@@ -1,5 +1,3 @@
-@import url('../colors.css');
-
 .mieszkania {
     overflow-y: auto;
     display: flex;
@@ -20,6 +18,7 @@
     width: 100%;
     min-width: 0;
     box-sizing: border-box;
+    color: var(--biały);
 }
 
 .mieszkanie img {
