@@ -23,10 +23,14 @@ try {
         $polaczenie,
         'INSERT INTO uzytkownicy (nazwa, email, haslo) VALUES (?, ?, ?)'
     );
+    if (!$pytanie) {
+        throw new mysqli_sql_exception('Nie udało się przygotować zapytania.', 500);
+    }
     mysqli_stmt_bind_param($pytanie, 'sss', $nazwa, $email, $hash);
     mysqli_stmt_execute($pytanie);
+    mysqli_stmt_close($pytanie);
     session_regenerate_id(true);
-    $_SESSION['id'] = mysqli_insert_id($polaczenie);
+    $_SESSION['id'] = $nazwa;
     $_SESSION['nazwa'] = $nazwa;
     echo 'OK';
 } catch (mysqli_sql_exception $e) {

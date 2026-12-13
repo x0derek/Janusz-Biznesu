@@ -6,16 +6,24 @@ $nazwa = trim($_POST['nazwa'] ?? '');
 $haslo = $_POST['haslo'] ?? '';
 
 $pytanie = mysqli_prepare($polaczenie,
-    'SELECT id, haslo FROM uzytkownicy WHERE nazwa = ?');
+    'SELECT nazwa, haslo FROM uzytkownicy WHERE nazwa = ?');
+if (!$pytanie) {
+    http_response_code(500);
+    die('Błąd serwera.');
+}
 mysqli_stmt_bind_param($pytanie, 's', $nazwa);
-mysqli_stmt_execute($pytanie);
+if (!mysqli_stmt_execute($pytanie)) {
+    http_response_code(500);
+    die('Błąd serwera.');
+}
 $wynik = mysqli_stmt_get_result($pytanie);
 $u = mysqli_fetch_assoc($wynik);
+mysqli_stmt_close($pytanie);
 
 if ($u && password_verify($haslo, $u['haslo'])) {
     session_regenerate_id(true);
-    $_SESSION['id'] = $u['id'];
-    $_SESSION['nazwa'] = $nazwa;
+    $_SESSION['id'] = $u['nazwa'];
+    $_SESSION['nazwa'] = $u['nazwa'];
     echo 'OK';
 } else {
     http_response_code(400);

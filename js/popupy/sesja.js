@@ -1,6 +1,6 @@
 export async function sprawdzSesje() {
     try {
-        const odp = await fetch('php/status.php');
+        const odp = await fetch('php/status.php', { cache: 'no-store' });
         const dane = await odp.json();
         const zalogowany = dane.zalogowany;
 
@@ -19,4 +19,8 @@ export async function sprawdzSesje() {
     }
 }
 
-document.addEventListener('DOMContentLoaded', sprawdzSesje);
+if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', sprawdzSesje, { once: true });
+} else {
+    sprawdzSesje();
+}

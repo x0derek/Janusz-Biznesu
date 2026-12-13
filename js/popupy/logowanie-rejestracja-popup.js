@@ -75,6 +75,7 @@ POPUPY.forEach(({ id, przyciskOtwarciaId, przyciskZamknieciaId, przyciskZmianyId
                 formularz.reset();
                 ukryjHasla();
                 sterowanie?.zamknijPopup();
+                window.location.reload();
             } else {
                 alert(tekst);
             }
