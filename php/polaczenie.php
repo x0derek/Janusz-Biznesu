@@ -1,8 +1,8 @@
 <?php
     $adres = 'localhost';
-    $uzytkownik = 'root';
-    $haslo = '';
-    $nazwa = 'januszebiznesu';
+    $uzytkownik = 'karpowicz';
+    $haslo = 'test';
+    $nazwa = 'karpowicz';
 
     $polaczenie = mysqli_connect($adres, $uzytkownik, $haslo, $nazwa);
 
