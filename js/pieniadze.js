@@ -217,18 +217,15 @@ export const bank = {
         if (cashEl) {
             if (this.gotowka >= 1000 && this.gotowka < 1000000) {
                 cashEl.textContent = (this.gotowka / 1000).toLocaleString('pl-PL', {
-                    minimumFractionDigits: 2,
-                    maximumFractionDigits: 2
+                    maximumFractionDigits: 0
                 }) + ' tys.';
             } else if (this.gotowka > 1000000 && this.gotowka < 1000000000) {
                 cashEl.textContent = (this.gotowka / 1000000).toLocaleString('pl-PL', {
-                    minimumFractionDigits: 2,
-                    maximumFractionDigits: 2
+                    maximumFractionDigits: 0
                 }) + ' mln';
             } else if (this.gotowka >= 1000000000) {
                 cashEl.textContent = (this.gotowka / 1000000000).toLocaleString('pl-PL', {
-                    minimumFractionDigits: 2,
-                    maximumFractionDigits: 2
+                    maximumFractionDigits: 0
                 }) + ' mld';
             }
             else {

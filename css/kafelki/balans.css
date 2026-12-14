@@ -63,7 +63,6 @@
 }
 
 .stan-status.negatywny::before {
-    content: "- ";
     color: var(--red);
     font-weight: bold;
 }
