@@ -113,4 +113,9 @@
     --konsola-border: #0d111a;
     --konsola-text: #cbd5e0;
 
+    /* POTWIERDZENIE RESETU */
+    --potwierdz-tekst: #ffffff;
+    --potwierdz-przycisk: #000000;
+    --reset-tak: #e30000;
+    --reset-nie: #16ad55;
 }

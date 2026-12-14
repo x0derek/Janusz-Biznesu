@@ -4,10 +4,11 @@
 }
 
 #potwierdzenie-resetu-popup .popup-etykieta{
-    color: var(--biały);
+    color: var(--tekst);
 }
 
 #potwierdzenie-resetu-popup .popup-naglowek{
+    color: var(--potwierdz-tekst);
     text-align: center;
 }
 
@@ -26,23 +27,22 @@
     padding: 6px clamp(10px, 1.2vw, 16px);
     border-radius: 6px;
     font-weight: 700;
-    color: var(--biały);
-    border: 1px solid var(--panel-przycisk-border);
+    color: var(--potwierdz-tekst);
+    border: 1px solid var(--potwierdz-przycisk);
     white-space: nowrap;
 }
 
 #potwierdzenie-resetu-popup .popup-przycisk:active {
-    background: var(--panel-przycisk-border);
-    color: var(--panel-przycisk-bg);
+    background: var(--potwierdz-przycisk);
     transform: scale(0.95);
 }
 
 #reset-tak{
-    background: var(--sprzedaj-bg);
+    background: var(--reset-tak);
 }
 
 #reset-nie{
-    background: var(--kup-bg);
+    background: var(--reset-nie);
 }
 
 #potwierdzenie-resetu-popup .popup-tresc {
