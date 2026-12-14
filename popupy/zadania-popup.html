@@ -1,4 +1,5 @@
-<div id="zadania-popup" class="popup" role="dialog" aria-modal="true" aria-labelledby="zadania-popup-title" aria-hidden="true">
+<div id="zadania-popup" class="popup" role="dialog" aria-modal="true" aria-labelledby="zadania-popup-title"
+    aria-hidden="true">
     <div class="popup-info">
         <span class="popup-etykieta" id="zadania-popup-title">Osiągnięcia i zadania</span>
         <button class="wyjdz" id="zadania-popup-close" type="button" aria-label="Zamknij">❌</button>
@@ -12,7 +13,7 @@
         </div>
 
         <section id="panel-osiagniecia" class="zadania-panel" role="tabpanel" aria-labelledby="zakladka-osiagniecia">
-            <div class="zadanie przypiety">
+            <div class="zadanie">
                 <article class="popup-sekcja zadania-karta">
                     <h3 class="popup-naglowek">Mój pierwszy pieniądz</h3>
                     <div class="popup-wiersz">
@@ -33,29 +34,29 @@
         </section>
 
         <section id="panel-zadania" class="zadania-panel" role="tabpanel" aria-labelledby="zakladka-zadania" hidden>
-            <div class="zadanie przypiety">
-                <article class="popup-sekcja zadania-karta">
-                    <h3 class="popup-naglowek">Giełdowy gracz</h3>
-                    <div class="popup-wiersz">
-                        <span>Kup aktywa na giełdzie 10 razy i odbierz nagrodę.</span>
-                        <strong id="zadanie-postep-tekst">0 / 10 zakupów</strong>
-                    </div>
-                    <div class="zadania-wiersz-postep">
-                        <div class="limit-pasek-wrapper">
-                            <div class="limit-pasek zadania-postep" role="progressbar" aria-label="Postęp zadania"
-                                aria-valuemin="0" aria-valuemax="10" aria-valuenow="0">
-                                <div id="zadanie-pasek"></div>
-                            </div>
+            <article class="popup-sekcja zadania-karta">
+                <button id="zadania-przypnij" type="button" aria-label="Przypnij zadanie" aria-pressed="false"
+                    title="Przypnij zadanie">📌</button>
+                <h3 class="popup-naglowek">Giełdowy gracz</h3>
+                <div class="popup-wiersz">
+                    <span>Kup aktywa na giełdzie 10 razy i odbierz nagrodę.</span>
+                    <strong id="zadanie-postep-tekst">0 / 10 zakupów</strong>
+                </div>
+                <div class="zadania-wiersz-postep">
+                    <div class="limit-pasek-wrapper">
+                        <div class="limit-pasek zadania-postep" role="progressbar" aria-label="Postęp zadania"
+                            aria-valuemin="0" aria-valuemax="10" aria-valuenow="0">
+                            <div id="zadanie-pasek"></div>
                         </div>
                     </div>
-                    <div class="popup-wiersz">
-                        <p id="zadania-komunikat" class="zadania-komunikat" aria-live="polite"></p>
-                        <button id="zadanie-odbierz" class="popup-przycisk" type="button" disabled>
-                            Odbierz 50 PLN
-                        </button>
-                    </div>
-                </article>
-            </div>
+                </div>
+                <div class="popup-wiersz">
+                    <p id="zadania-komunikat" class="zadania-komunikat" aria-live="polite"></p>
+                    <button id="zadanie-odbierz" class="popup-przycisk" type="button" disabled>
+                        Odbierz 50 PLN
+                    </button>
+                </div>
+            </article>
         </section>
     </div>
 </div>

@@ -2,9 +2,9 @@ import { bank } from './pieniadze.js';
 
 const KLUCZ_MIESZKAN = 'Mieszkania';
 const mieszkania = [
-    { id: 'kawalerka', nazwa: 'Kawalerka', koszt: 1000, czynsz: 20, standard: 0 },
-    { id: 'mieszkanie', nazwa: 'Mieszkanie', koszt: 5000, czynsz: 100, standard: 0 },
-    { id: 'dom', nazwa: 'Dom', koszt: 20000, czynsz: 500, standard: 0 }
+    { id: 'kawalerka', nazwa: 'Kawalerka', koszt: 1000, czynsz: 100, standard: 0 },
+    { id: 'mieszkanie', nazwa: 'Mieszkanie', koszt: 5000, czynsz: 500, standard: 0 },
+    { id: 'dom', nazwa: 'Dom', koszt: 20000, czynsz: 2000, standard: 0 }
 ];
 
 function kosztUlepszenia(mieszkanie) {
