@@ -1,8 +1,8 @@
-const POPUPY = ['popupy/uzytkownik-popup.html', 'popupy/bank-popup.html', 'popupy/zadania-popup.html', 'popupy/rejestracja-popup.html', 'popupy/logowanie-popup.html', 'popupy/poziom-popup.html'];
+const POPUPY = ['popupy/uzytkownik-popup.html', 'popupy/bank-popup.html', 'popupy/zadania-popup.html', 'popupy/rejestracja-popup.html', 'popupy/logowanie-popup.html', 'popupy/poziom-popup.html', 'popupy/potwierdzenie-resetu.html'];
 
 export async function wczytajPopupy() {
     const fragmenty = await Promise.all(
-        POPUPY.map(async (url) =>{
+        POPUPY.map(async (url) => {
             const res = await fetch(url);
             if (!res.ok) throw new Error(`Nie wczytano ${url} (${res.status})`);
             return res.text();
