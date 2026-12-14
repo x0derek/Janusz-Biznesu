@@ -32,8 +32,11 @@
     white-space: nowrap;
 }
 
-#potwierdzenie-resetu-popup .popup-przycisk:active {
+#potwierdzenie-resetu-popup .popup-przycisk:hover {
     background: var(--potwierdz-przycisk);
+}
+
+#potwierdzenie-resetu-popup .popup-przycisk:active{
     transform: scale(0.95);
 }
 
