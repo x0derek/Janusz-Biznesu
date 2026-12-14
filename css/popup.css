@@ -5,7 +5,8 @@
     inset: 0;
     margin: auto;
     width: min(92vw, 640px);
-    height: min(90vh, 760px);
+    height: fit-content;
+    max-height: min(90vh, 760px);
     padding: 0;
     box-sizing: border-box;
     overflow: hidden;
