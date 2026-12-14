@@ -1,5 +1,7 @@
 import { wczytajPopupy } from "./popupy/ladowanie-popupow.js";
+import { zastosujZapisanyMotyw } from "./motyw.js";
 
+zastosujZapisanyMotyw();
 await wczytajPopupy();
 
 const [, , popupZadan] = await Promise.all([

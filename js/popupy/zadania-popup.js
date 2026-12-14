@@ -10,7 +10,8 @@ const stan = {
     zakupy: 0,
     zarobiono: 0,
     zadanieOdebrane: false,
-    osiagniecieOdblokowane: false
+    osiagniecieOdblokowane: false,
+    zadaniePrzypiete: false
 };
 
 const zapisanyStan = localStorage.getItem(KLUCZ_ZAPISU);
@@ -20,6 +21,7 @@ if (zapisanyStan) {
     stan.zarobiono = Number.isFinite(dane.zarobiono) ? Math.max(0, dane.zarobiono) : 0;
     stan.zadanieOdebrane = dane.zadanieOdebrane === true;
     stan.osiagniecieOdblokowane = dane.osiagniecieOdblokowane === true || stan.zarobiono >= CEL_ZAROBKU;
+    stan.zadaniePrzypiete = dane.zadaniePrzypiete === true;
 }
 
 function zapiszStan() {
@@ -58,6 +60,25 @@ function odswiezWidok() {
     przyciskOdbioru.textContent = stan.zadanieOdebrane
         ? 'Nagroda odebrana'
         : `Odbierz ${NAGRODA_ZADANIA} PLN`;
+
+    odswiezPrzypieteZadanie();
+}
+
+function odswiezPrzypieteZadanie() {
+    const etykietaKafelka = document.getElementById('zadania-przypiete');
+    const przyciskPrzypiecia = document.getElementById('zadania-przypnij');
+
+    if (!etykietaKafelka || !przyciskPrzypiecia) return;
+
+    przyciskPrzypiecia.setAttribute('aria-pressed', String(stan.zadaniePrzypiete));
+    przyciskPrzypiecia.setAttribute(
+        'aria-label',
+        stan.zadaniePrzypiete ? 'Odepnij zadanie' : 'Przypnij zadanie'
+    );
+    przyciskPrzypiecia.title = stan.zadaniePrzypiete ? 'Odepnij zadanie' : 'Przypnij zadanie';
+    etykietaKafelka.textContent = stan.zadaniePrzypiete
+        ? `Giełdowy gracz — ${stan.zakupy}/${CEL_ZAKUPOW} zakupów`
+        : 'Osiągnięcia i zadania';
 }
 
 function ustawZakladke(nazwa) {
@@ -90,9 +111,11 @@ export function inicjalizujPopupZadan() {
     const przyciskZamkniecia = document.getElementById('zadania-popup-close');
     const przyciskOdbioru = document.getElementById('zadanie-odbierz');
     const komunikat = document.getElementById('zadania-komunikat');
+    const przyciskPrzypiecia = document.getElementById('zadania-przypnij');
+    const etykietaKafelka = document.getElementById('zadania-przypiete');
 
     if (!popup || !przyciskOtwarcia || !przyciskZamkniecia
-        || !przyciskOdbioru || !komunikat) {
+        || !przyciskOdbioru || !komunikat || !przyciskPrzypiecia || !etykietaKafelka) {
         console.error('Nie można zainicjalizować popupu zadań: brakuje wymaganych elementów.');
         return;
     }
@@ -120,5 +143,12 @@ export function inicjalizujPopupZadan() {
         odswiezWidok();
     });
 
+    przyciskPrzypiecia.addEventListener('click', () => {
+        stan.zadaniePrzypiete = !stan.zadaniePrzypiete;
+        zapiszStan();
+        odswiezPrzypieteZadanie();
+    });
+
     odswiezWidok();
+
 }

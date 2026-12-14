@@ -1,4 +1,5 @@
 import { utworzPopup } from './popup.js';
+import { podepnijWyborMotywu } from '../motyw.js';
 import './porwierdzenie-resetu.js';
 
 (() => {
@@ -8,6 +9,7 @@ import './porwierdzenie-resetu.js';
     const nazwaGracza = document.querySelector('.uzytkownik-nazwa');
 
     if (!popup) return;
+    podepnijWyborMotywu(document.getElementById('ustaw-motyw'));
 
     utworzPopup({
         popup,

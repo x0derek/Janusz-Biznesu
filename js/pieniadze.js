@@ -215,10 +215,29 @@ export const bank = {
     odswiezUI() {
         const cashEl = document.getElementById('player-cash');
         if (cashEl) {
-            cashEl.innerText = this.gotowka.toLocaleString('pl-PL', {
-                minimumFractionDigits: 2,
-                maximumFractionDigits: 2
-            });
+            if (this.gotowka >= 1000 && this.gotowka < 1000000) {
+                cashEl.textContent = (this.gotowka / 1000).toLocaleString('pl-PL', {
+                    minimumFractionDigits: 2,
+                    maximumFractionDigits: 2
+                }) + ' tys.';
+            } else if (this.gotowka > 1000000 && this.gotowka < 1000000000) {
+                cashEl.textContent = (this.gotowka / 1000000).toLocaleString('pl-PL', {
+                    minimumFractionDigits: 2,
+                    maximumFractionDigits: 2
+                }) + ' mln';
+            } else if (this.gotowka >= 1000000000) {
+                cashEl.textContent = (this.gotowka / 1000000000).toLocaleString('pl-PL', {
+                    minimumFractionDigits: 2,
+                    maximumFractionDigits: 2
+                }) + ' mld';
+            }
+            else {
+                cashEl.textContent = this.gotowka.toLocaleString('pl-PL', {
+                    minimumFractionDigits: 2,
+                    maximumFractionDigits: 2
+                });
+            }
+
         }
 
         const levelEl = document.getElementById('player-level');

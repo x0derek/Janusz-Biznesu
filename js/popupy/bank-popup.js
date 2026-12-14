@@ -22,6 +22,16 @@ import { utworzPopup } from './popup.js';
     const pasekTekst = document.getElementById('bank-limit-tekst');
     const dlug = document.getElementById('bank-popup-debt');
     const liczbaPozyczek = document.getElementById('bank-popup-loan-count');
+    const statusKafelka = document.getElementById('bank-kafelek-status');
+    const dlugKafelka = document.getElementById('bank-kafelek-dlug');
+    const pasekKafelka = document.getElementById('bank-kafelek-pasek');
+    const procentKafelka = document.getElementById('bank-kafelek-procent');
+    const dostepneKafelka = document.getElementById('bank-kafelek-dostepne');
+
+    if (!statusKafelka || !dlugKafelka || !pasekKafelka || !procentKafelka || !dostepneKafelka) {
+        console.error('Nie można zaktualizować kafelka banku: brakuje wymaganych elementów.');
+        return;
+    }
 
     function formatujKwote(kwota) {
         return `${kwota.toLocaleString('pl-PL', {
@@ -47,6 +57,15 @@ import { utworzPopup } from './popup.js';
         liczbaPozyczek.textContent = String(bank.pozyczki.length);
         inputPozyczki.max = String(dostepnyLimit);
         inputSplaty.max = String(Math.min(calyDlug, bank.gotowka));
+
+        statusKafelka.textContent = calyDlug > 0 ? 'Zadłużenie' : 'Bez długu';
+        przyciskBanku.classList.toggle('bank--dlug', calyDlug > 0);
+        dlugKafelka.textContent = formatujKwote(calyDlug);
+        pasekKafelka.style.width = `${procentWykorzystania}%`;
+        procentKafelka.textContent = calyDlug > 0
+            ? `Wykorzystano ${procentWykorzystania.toFixed(0)}% limitu`
+            : 'Brak pożyczek';
+        dostepneKafelka.textContent = formatujKwote(dostepnyLimit);
     }
 
     utworzPopup({

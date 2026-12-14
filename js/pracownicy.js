@@ -43,7 +43,7 @@ function zapiszPracownikow() {
 
 function obliczKoszt(pracownik) {
     if (pracownik.poziom === 0) return pracownik.kosztBazowy;
-    return Math.round(pracownik.kosztBazowy * Math.pow(1.5, pracownik.poziom));
+    return Math.round(pracownik.kosztBazowy * Math.pow(5, pracownik.poziom));
 }
 
 function renderujPracownikow() {
@@ -63,7 +63,7 @@ function renderujPracownikow() {
         const koszt = obliczKoszt(p);
         const stacGracza = bank.gotowka >= koszt;
         const tekstPrzycisku = p.poziom === 0 ? `Zatrudnij (${koszt}$)` : `Ulepsz (${koszt}$)`;
-        const obecnyZarobek = p.poziom * p.zarobekBazowy;
+        const obecnyZarobek = p.zarobekBazowy ** p.poziom;
 
         return `
     <div class="pracownik">
@@ -110,7 +110,7 @@ document.addEventListener('DOMContentLoaded', () => {
         let sumaZarobku = 0;
         listaPracownikow.forEach(p => {
             if (p.poziom > 0) {
-                sumaZarobku += p.poziom * p.zarobekBazowy;
+                sumaZarobku += p.zarobekBazowy ** p.poziom;
             }
         });
 
