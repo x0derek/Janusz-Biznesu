@@ -53,7 +53,7 @@ function renderujPracownikow() {
     if (!bank.osiagnietePoziomy[3]) {
         kontener.innerHTML = `
             <div class="pracownicy-blokada" aria-label="Pracownicy odblokują się na poziomie 3">
-                <span aria-hidden="true">🔒</span>
+                <span class="pracownicy-etykieta">Pracownicy odblokują się na poziomie 3</span>
             </div>
         `;
         return;

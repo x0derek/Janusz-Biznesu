@@ -9,6 +9,22 @@
     box-sizing: border-box;
 }
 
+.pracownicy-blokada{
+    height: 100%;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.pracownicy-etykieta {
+    font-size: clamp(1.2rem, min(2.8vw, 4vh), 1.5rem);
+    letter-spacing: 0.8px;
+    color: var(--etykieta);
+    font-weight: 600;
+    line-height: 1;
+}
+
 .pracownik {
     display: flex;
     align-items: center;

@@ -26,7 +26,7 @@ function renderujMieszkania() {
     if (!bank.osiagnietePoziomy[4]) {
         kontener.innerHTML = `
             <div class="mieszkania-blokada" aria-label="Mieszkania odblokują się na poziomie 4">
-                <span aria-hidden="true">🔒</span>
+                <span class="mieszkania-etykieta">Mieszkania odblokują się na poziomie 4</span>
             </div>
         `;
         return;
