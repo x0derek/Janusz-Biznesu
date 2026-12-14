@@ -1,0 +1,52 @@
+#potwierdzenie-resetu-popup{
+    height: fit-content;
+    background-color: var(--panel-bg);
+}
+
+#potwierdzenie-resetu-popup .popup-etykieta{
+    color: var(--biały);
+}
+
+#potwierdzenie-resetu-popup .popup-naglowek{
+    text-align: center;
+}
+
+#potwierdzenie-resetu-popup .popup-sekcja{
+    border: none;
+    background-color: transparent;
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: clamp(6px, 1vw, 10px);
+    flex: 0 0 auto;
+}
+
+#potwierdzenie-resetu-popup .popup-przycisk{
+    min-height: 36px;
+    padding: 6px clamp(10px, 1.2vw, 16px);
+    border-radius: 6px;
+    font-weight: 700;
+    color: var(--biały);
+    border: 1px solid var(--panel-przycisk-border);
+    white-space: nowrap;
+}
+
+#potwierdzenie-resetu-popup .popup-przycisk:active {
+    background: var(--panel-przycisk-border);
+    color: var(--panel-przycisk-bg);
+    transform: scale(0.95);
+}
+
+#reset-tak{
+    background: var(--sprzedaj-bg);
+}
+
+#reset-nie{
+    background: var(--kup-bg);
+}
+
+#potwierdzenie-resetu-popup .popup-tresc {
+    height: auto;
+    flex: 0 1 auto;
+    min-height: 0;
+}
