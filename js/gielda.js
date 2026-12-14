@@ -1,6 +1,7 @@
 import { bank } from './pieniadze.js';
 import { mnoznikiWydarzen } from './wydarzenia.js';
 import { zarejestrujZakup } from './popupy/zadania-popup.js';
+import { pokazSnackbar } from './popupy/snackbar-popup.js';
 
 document.addEventListener('DOMContentLoaded', () => {
     let aktualnyRynek = 'KRYPTO';
@@ -157,7 +158,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
         const koszt = ilosc * aktualnaCena() * mnoznikiWydarzen.zakup;
         if (!bank.odejmij(koszt)) {
-            alert('Brak środków!');
+            pokazSnackbar('Nie masz pieniędzy');
             return;
         }
 
@@ -177,7 +178,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
         const aktywo = aktywa[aktualnyRynek];
         if (aktywo.ilosc < ilosc) {
-            alert('Nie masz tylu aktywów na sprzedaż!');
+            pokazSnackbar('Nie masz wystarczająco aktywów');
             return;
         }
 

@@ -1,0 +1,36 @@
+#snackbar-popup {
+    position: fixed;
+    left: 50%;
+    bottom: 25px;
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: max-content;
+    max-width: calc(100vw - 32px);
+    padding: clamp(12px, 1.8vh, 16px) clamp(16px, 3vw, 24px);
+    background-color: var(--panel-bg);
+    color: var(--biały);
+    border: 1px solid var(--popup-border);
+    border-radius: 10px;
+    box-shadow: 0 10px 30px var(--popup-shadow), 0 4px 6px var(--popup-shadow);
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transform: translate(-50%, 16px);
+    transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s ease;
+}
+
+#snackbar-popup.pokazany {
+    opacity: 1;
+    visibility: visible;
+    transform: translate(-50%, 0);
+}
+
+#snackbar-tytul {
+    font-size: clamp(0.9rem, min(2.8vw, 2.6vh), 1.1rem);
+    font-weight: 600;
+    line-height: 1.3;
+    text-align: center;
+    overflow-wrap: anywhere;
+}
