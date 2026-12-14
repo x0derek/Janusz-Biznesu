@@ -1,4 +1,8 @@
-#poziom-popup .poziom-popup-postep-opis {
+#poziom-popup{
+    height: fit-content;
+}
+
+.poziom-popup-postep-opis {
     display: flex;
     justify-content: space-between;
     flex-wrap: wrap;
@@ -7,8 +11,8 @@
     font-variant-numeric: tabular-nums;
 }
 
-#poziom-popup .poziom-popup-pasek {
-    height: clamp(18px, 3vh, 26px);
+.poziom-popup-pasek {
+    height: 12px;
     margin: 12px 0 6px;
     overflow: hidden;
     background: var(--pasek-poziomu-bg);
@@ -16,7 +20,7 @@
     border-radius: 20px;
 }
 
-#poziom-popup #poziom-popup-wypelnienie {
+#poziom-popup-wypelnienie {
     width: 0;
     height: 100%;
     background: var(--wypelnienie-poziomu-bg);
@@ -24,12 +28,12 @@
     transition: width 0.3s ease;
 }
 
-#poziom-popup .poziom-popup-brakuje {
+.poziom-popup-brakuje {
     margin: 6px 0;
     color: var(--etykieta);
     text-align: right;
 }
 
-#poziom-popup #poziom-popup-nagroda {
+#poziom-popup-nagroda {
     color: var(--biały);
 }

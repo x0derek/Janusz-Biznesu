@@ -43,7 +43,7 @@
 .wyjdz {
     grid-column: 3;
     justify-self: end;
-    background: var(--przycisk-active-bg);
+    background: var(--przycisk-bg);
     color: var(--biały);
     border: 1px solid var(--przycisk-border);
     border-radius: 50%;
