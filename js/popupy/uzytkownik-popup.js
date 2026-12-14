@@ -12,7 +12,7 @@ import { utworzPopup } from './popup.js';
     utworzPopup({
         popup,
         otworz: [przyciskUstawien],
-        zamknij: [document.getElementById('uzytkownik-wyjdz')],
+        zamknij: [document.getElementById('uzytkownik-wyjdz'), przyciskResetuj],
         otwarteFocus: inputNazwy,
     })
 
