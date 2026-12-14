@@ -1,0 +1,27 @@
+<div id="poziom-popup" role="dialog" aria-modal="true" aria-labelledby="poziom-popup-title" aria-hidden="true">
+    <div class="popup-info">
+        <span class="popup-etykieta" id="poziom-popup-title">Poziom</span>
+        <button class="wyjdz" id="poziom-popup-close" type="button" aria-label="Zamknij">❌</button>
+    </div>
+    <div class="popup-tresc">
+        <section class="popup-sekcja">
+            <h2 class="popup-naglowek" id="poziom-popup-naglowek">Postęp do kolejnego poziomu</h2>
+            <div class="poziom-popup-postep-opis">
+                <span id="poziom-popup-biezacy">Poziom 1</span>
+                <span id="poziom-popup-wartosc"></span>
+            </div>
+            <div id="poziom-popup-pasek" class="poziom-popup-pasek" role="progressbar"
+                aria-label="Postęp do kolejnego poziomu" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+                <div id="poziom-popup-wypelnienie"></div>
+            </div>
+            <p id="poziom-popup-brakuje" class="poziom-popup-brakuje"></p>
+        </section>
+        <section class="popup-sekcja">
+            <h2 class="popup-naglowek">Nagroda za kolejny poziom</h2>
+            <div class="popup-wiersz">
+                <span id="poziom-popup-cel"></span>
+                <strong id="poziom-popup-nagroda"></strong>
+            </div>
+        </section>
+    </div>
+</div>

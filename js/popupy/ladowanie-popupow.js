@@ -1,4 +1,4 @@
-const POPUPY = ['popupy/uzytkownik-popup.html', 'popupy/bank-popup.html', 'popupy/zadania-popup.html', 'popupy/rejestracja-popup.html', 'popupy/logowanie-popup.html'];
+const POPUPY = ['popupy/uzytkownik-popup.html', 'popupy/bank-popup.html', 'popupy/zadania-popup.html', 'popupy/rejestracja-popup.html', 'popupy/logowanie-popup.html', 'popupy/poziom-popup.html'];
 
 export async function wczytajPopupy() {
     const fragmenty = await Promise.all(

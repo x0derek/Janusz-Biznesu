@@ -63,11 +63,14 @@
                 <div class="uzytkownik-info">
                     <div class="uzytkownik-info-text">
                         <div class="uzytkownik-nazwa">Janusz Karaś</div>
-                        <div class="uzytkownik-poziom"><span id="poziom-tekst">Poziom: </span><span
-                                id="player-level">1</span>
-                        </div>
+                        <button type="button" id="poziom-open" aria-label="Otwórz karnet"> <!--Zwał jak zwał-->
+                            <div class="uzytkownik-poziom"><span id="poziom-tekst">Poziom: </span><span
+                                    id="player-level">1</span>
+                            </div>
+                        </button>
                     </div>
-                    <div id="pasek-poziomu">
+                    <div id="pasek-poziomu" role="progressbar" aria-label="Postęp do kolejnego poziomu"
+                        aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
                         <div id="wypelnienie-poziomu"></div>
                     </div>
                 </div>
@@ -86,12 +89,12 @@
             <!-- zadania -->
             <button type="button" class="grid-item zadania" id="zadania-open" aria-label="Otwórz osiągnięcia i zadania">
                 <span class="zadania-etykieta">ZADANIA</span>
-                <span class="zadania-prompt">Osiągnięcia i zadania</span>
+                <span class="zadania-przypiente">Osiągnięcia i zadania</span>
             </button>
 
             <!-- lista pracownikow -->
             <div class="grid-item pracownicy" id="pracownicy-kontener">
-                <div class="pracownicy-blokada" aria-label="Pracownicy odblokują się na poziomie 2">🔒</div>
+                <div class="pracownicy-blokada" aria-label="Pracownicy odblokują się na poziomie 3">🔒</div>
             </div>
 
             <!-- gielda -->
@@ -129,7 +132,6 @@
             </div>
             <!-- wydarzenia -->
             <div class="grid-item wydarzenia" id="wydarzenia-kontener">
-                <div id="wydarzenia-lista" aria-live="polite"></div>
             </div>
             <!-- bank -->
             <button type="button" class="grid-item bank" id="bank-open" aria-label="Otwórz bank">

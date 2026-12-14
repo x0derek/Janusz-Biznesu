@@ -1,9 +1,8 @@
 import { bank } from './pieniadze.js';
 
-const MIN_ODSTEPU_WYDARZEN = 1_000;
-const MAX_ODSTEPU_WYDARZEN = 2 * 1_000;
+const MIN_ODSTEPU_WYDARZEN = 300_000;
+const MAX_ODSTEPU_WYDARZEN = 900_000;
 const CZAS_TRWANIA_BOOSTU = 30_000;
-const MAKS_WYDARZEN = 5;
 
 export const mnoznikiWydarzen = {
     zakup: 1,
@@ -64,10 +63,6 @@ function dodajDoDziennika(klasa, opis) {
     wpis.className = `opis ${klasa}`;
     wpis.textContent = opis;
     lista.prepend(wpis);
-
-    while (lista.children.length > MAKS_WYDARZEN) {
-        lista.lastElementChild.remove();
-    }
     licznik.textContent = String(lista.children.length);
 }
 
@@ -93,6 +88,7 @@ function renderujBlokadeWydarzen() {
                 <div id="wydarzenia-naglowek">
                     <span class="wydarzenia-etykieta">Wydarzenia</span>
                     <span id="ilosc-wydarzen">0</span>
+                    <button id="wyczysc-tablice" type="button" aria-label="Wyczyść wydarzenia">🗑️</button>
                 </div>
                 <div id="wydarzenia-lista" aria-live="polite"></div>
             `;
@@ -110,6 +106,23 @@ function wylosujWydarzenie() {
 
 document.addEventListener('DOMContentLoaded', () => {
     let timerUruchomiony = false;
+    const kontenerWydarzen = document.getElementById('wydarzenia-kontener');
+
+    if (!kontenerWydarzen) {
+        console.error('Nie można uruchomić wydarzeń: brakuje kontenera wydarzeń.');
+        return;
+    }
+
+    kontenerWydarzen.addEventListener('click', event => {
+        if (!(event.target instanceof Element) || !event.target.closest('#wyczysc-tablice')) return;
+
+        const lista = document.getElementById('wydarzenia-lista');
+        const licznik = document.getElementById('ilosc-wydarzen');
+        if (!lista || !licznik) return;
+
+        lista.replaceChildren();
+        licznik.textContent = '0';
+    });
 
     function aktualizujWydarzenia() {
         renderujBlokadeWydarzen();

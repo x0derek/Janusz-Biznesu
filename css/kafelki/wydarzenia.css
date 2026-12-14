@@ -20,15 +20,13 @@
 #wydarzenia-lista {
     display: flex;
     flex-direction: column;
-    justify-content: center;
-    flex-wrap: wrap;
     align-content: flex-start;
     row-gap: clamp(3px, 0.8vh, 6px);
     column-gap: 0;
     flex: 1 1 0;
     min-height: 0;
     width: 100%;
-    overflow: hidden;
+    overflow: auto;
 }
 
 .wydarzenia-etykieta {

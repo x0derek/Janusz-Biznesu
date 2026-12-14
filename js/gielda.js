@@ -15,19 +15,19 @@ document.addEventListener('DOMContentLoaded', () => {
             etykieta: 'KRYPTO (PLN)',
             cena: 10,
             wzrost: 0,
-            zmiennosc: 0.02
+            zmiennosc: 0.025
         },
         ZLOTO: {
             etykieta: 'ZŁOTO (PLN/oz)',
             cena: 250,
             wzrost: 0,
-            zmiennosc: 0.03
+            zmiennosc: 0.035
         },
         KGHM: {
             etykieta: 'KGHM (PLN)',
             cena: 50,
             wzrost: 0,
-            zmiennosc: 0.06
+            zmiennosc: 0.065
         }
     };
 
@@ -132,7 +132,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
         wykres.update('none');
         aktualizujInterfejs();
-    }, 250);
+    }, 3000);
 
     document.getElementById('action-buy')?.addEventListener('click', () => {
         const input = document.getElementById('wymiana-amount');
