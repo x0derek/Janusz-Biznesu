@@ -47,9 +47,25 @@
     color: var(--biały);
 }
 
+#poziom-open {
+    padding: clamp(5px, 0.6vh, 6px) clamp(9px, 1vh, 10px);
+    background-color: var(--numer-poziomu-bg);
+    border: 1px solid var(--numer-poziomu-border);
+    border-radius: 6px;
+    transition: all 0.2s ease;
+}
+
+#poziom-open:hover{
+    cursor: pointer;
+}
+
+#poziom-open:active{
+    transform: scale(0.90);
+}
+
 .uzytkownik-poziom {
     font-size: clamp(0.75rem, min(1.8vw, 2.2vh), 1.2rem);
-    color: var(--etykieta);
+    color: var(--biały);
     font-weight: normal;
     line-height: 1.2;
     white-space: nowrap;

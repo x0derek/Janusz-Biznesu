@@ -48,8 +48,10 @@
     /* UŻYTKOWNIK */
     --pasek-poziomu-bg: #cbd5e0;
     --pasek-poziomu-border: #cbd5e0;
-
     --wypelnienie-poziomu-bg: #2458c9c7;
+
+    --numer-poziomu-bg: #192336;
+    --numer-poziomu-border: #4a5568;
 
     /* WYDARZENIA */
     --ilosc-wydarzen-bg: #c06c1e48;
