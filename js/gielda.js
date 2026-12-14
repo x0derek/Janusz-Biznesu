@@ -96,6 +96,13 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     });
 
+    document.getElementById('kolory-motywu')?.addEventListener('load', () => {
+        const kolorTekstu = pobierzKolorZmiennej('--biały');
+        wykres.options.scales.x.ticks.color = kolorTekstu;
+        wykres.options.scales.y.ticks.color = kolorTekstu;
+        wykres.update('none');
+    });
+
     function aktualnaCena() {
         const dane = daneRynkow[aktualnyRynek];
         return dane[dane.length - 1].c;

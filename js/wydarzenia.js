@@ -74,7 +74,7 @@ function renderujBlokadeWydarzen() {
         if (!wydarzenia.querySelector('.wydarzenia-blokada')) {
             wydarzenia.innerHTML = `
                 <div class="wydarzenia-blokada" aria-label="Wydarzenia odblokują się na poziomie 2">
-                    <span class="wydarzenia-etykieta">Wydarzenia odblokują się na poziomie 3</span>
+                    <span class="wydarzenia-etykieta">Wydarzenia odblokują się na poziomie 2</span>
                 </div>
             `;
         }
