@@ -56,6 +56,15 @@ document.addEventListener('DOMContentLoaded', () => {
     const kanwa = document.getElementById('gieldaCanvas');
     if (!kanwa) return;
 
+    const pobierzKolorZmiennej = nazwa => {
+        const kolor = getComputedStyle(document.documentElement)
+            .getPropertyValue(nazwa)
+            .trim();
+        return kolor;
+    };
+
+    const kolorTekstu = pobierzKolorZmiennej('--biały');
+
     const wykres = new Chart(kanwa.getContext('2d'), {
         type: 'candlestick',
         data: {
@@ -78,10 +87,10 @@ document.addEventListener('DOMContentLoaded', () => {
                 x: {
                     type: 'time',
                     time: { unit: 'second', displayFormats: { second: 'HH:mm:ss' } },
-                    ticks: { color: 'rgba(255,255,255,.6)', font: { size: 10 } }
+                    ticks: { color: kolorTekstu, font: { size: 10 } }
                 },
                 y: {
-                    ticks: { color: 'rgba(255,255,255,.6)', font: { size: 10 } }
+                    ticks: { color: kolorTekstu, font: { size: 10 } }
                 }
             }
         }
