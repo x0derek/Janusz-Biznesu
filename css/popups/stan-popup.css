@@ -1,0 +1,7 @@
+.pozytywny-kontener{
+    color: var(--pozytywny);
+}
+
+.negatywny-kontener{
+    color: var(--negatywny);
+}

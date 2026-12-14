@@ -36,7 +36,6 @@ import { bank } from '../pieniadze.js';
             minimumFractionDigits: 2,
             maximumFractionDigits: 2
         })} PLN`;
-        RoznicaTag.textContent = roznica < 0 ? 'Strata:' : roznica > 0 ? 'Zysk:' : 'Różnica:';
 
         const procent = staraKwota > 0
             ? ((bank.gotowka - staraKwota) / staraKwota) * 100
