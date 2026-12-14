@@ -1,7 +1,7 @@
 import { bank } from './pieniadze.js';
 
-const MIN_ODSTEPU_WYDARZEN = 300_000;
-const MAX_ODSTEPU_WYDARZEN = 900_000;
+const MIN_ODSTEPU_WYDARZEN = 180_000;
+const MAX_ODSTEPU_WYDARZEN = 420_000;
 const CZAS_TRWANIA_BOOSTU = 30_000;
 
 export const mnoznikiWydarzen = {
