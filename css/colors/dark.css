@@ -4,7 +4,12 @@
     --przycisk-active-border: #6e6e6e;
     --przycisk-active-shadow: #26292c;
     /* INPUT */
+    --input-bg: #16191d;
+    --input-border: #3d3d3d;
     --input-focus: #bbbbbb;
+    /* UŻYTKOWNIK */
+    --numer-poziomu-bg: #16191d;
+    --numer-poziomu-border: #3d3d3d;
     /* PRACOWNIK/MIESZKANIE (PARZYSTE) */
     --mieszkanie-bg-parzysty: #393e46a8;
     --pracownik-bg-parzysty: #393e46a8;
@@ -17,6 +22,7 @@
     --popup-bg: #13171b;
     --popup-border: #ffffff1a;
     --popup-shadow: #42424233;
+    --popup-input-background: #16191d;
     /* OGÓLNE */
     --bg: #000000;
     --scrollbar: #0a0a0a;
