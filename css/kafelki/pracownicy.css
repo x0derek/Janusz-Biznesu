@@ -1,20 +1,21 @@
 .pracownicy {
-    overflow-y: auto;
     display: flex;
-    flex-direction: row;
+    flex-direction: column;
     align-items: flex-start;
     min-height: 0;
     box-sizing: border-box;
+    padding: clamp(6px, 1vh, 10px);
+    gap: clamp(6px, 1vh, 10px);
 }
 
 #zakladki {
-    height: 100%;
     display: flex;
-    align-items: center;
-    flex-direction: column;
-    padding: 0;
-    border-right: 1px solid var(--rozdzielacz);
-    overflow: hidden;
+    align-items: stretch;
+    gap: clamp(4px, 0.8vw, 8px);
+    width: 100%;
+    flex: 0 0 auto;
+    padding-bottom: clamp(5px, 0.8vh, 8px);
+    border-bottom: 1px solid var(--rozdzielacz);
     box-sizing: border-box;
 }
 
@@ -22,44 +23,37 @@
     display: flex;
     flex-direction: column;
     width: 100%;
+    flex: 1 1 0;
+    min-height: 0;
+    overflow-y: auto;
     gap: clamp(4px, 1.2vh, 10px);
 }
 
 .zakladka-przyciski {
     -webkit-appearance: none;
     appearance: none;
-    width: 100%;
-    flex: 1 1 0;
-    min-height: 0;
-    min-width: clamp(72px, 7vw, 96px);
-    padding: clamp(6px, 1vh, 10px) clamp(1.2rem, 1vw, 2rem);
-    gap: clamp(3px, 0.5vh, 6px);
-    background: transparent;
-    border: none;
-    border-bottom: 1px solid var(--rozdzielacz);
-    border-radius: 0;
+    padding: clamp(5px, 0.6vh, 6px) clamp(9px, 1vh, 10px);
+    border: 1px solid var(--przycisk-border);
+    border-radius: 6px;
+    background: var(--przycisk-bg);
     color: var(--przycisk);
-    font-size: clamp(0.7rem, min(1.6vw, 2vh), 1rem);
+    font-size: clamp(0.6rem, min(1.7vw, 1.4vh), 1.2rem);
     font-weight: 600;
-    line-height: 1.1;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    transition: all 0.2s ease;
+    line-height: 1;
+    white-space: nowrap;
     cursor: pointer;
-}
-.zakladka-przyciski:last-child {
-    border-bottom: none;
+    transition: all 0.2s ease;
+
 }
 
-.zakladka-przyciski:hover{
+.zakladka-przyciski:hover,
+.zakladka-przyciski:focus-visible {
     background: var(--przycisk-hover-bg);
     color: var(--biały);
 }
 
 .zakladka-przyciski:active {
-    background: var(--pracownik-bg-parzysty);
+    background: var(--przycisk-active-bg);
     color: var(--biały);
     transform: none;
 }
@@ -92,8 +86,7 @@
     color: var(--biały);
 }
 
-.pracownik img,
-#zakladki img {
+.pracownik img {
     width: clamp(40px, min(6vw, 6vh), 60px);
     height: clamp(40px, min(6vw, 6vh), 60px);
     aspect-ratio: 1 / 1;
@@ -102,11 +95,6 @@
     object-fit: contain;
     border: 2px solid var(--zdjecie-border);
     -webkit-user-drag: none;
-}
-
-#zakladki img {
-    width: clamp(40px, min(8vw, 8vh), 80px);
-    height: clamp(40px, min(8vw, 8vh), 80px);
 }
 
 .pracownik-info {
@@ -182,16 +170,6 @@
     color: var(--etykieta);
     font-weight: 500;
     line-height: 1;
-}
-
-.pracownik-ustawienia:hover {
-    background: var(--przycisk-hover-bg);
-    color: var(--biały);
-}
-
-.pracownik-ustawienia:active {
-    transform: scale(0.95);
-    background: var(--przycisk-active-bg);
 }
 
 .pracownik:nth-child(even) {
