@@ -1,9 +1,9 @@
 import { utworzPopup } from './popup.js';
+import './porwierdzenie-resetu.js';
 
 (() => {
     const popup = document.getElementById('uzytkownik-popup');
     const przyciskUstawien = document.querySelector('.uzytkownik-ustawienia');
-    const przyciskResetuj = document.getElementById('resetuj-gre');
     const inputNazwy = document.getElementById('ustaw-pracownik-nazwa');
     const nazwaGracza = document.querySelector('.uzytkownik-nazwa');
 
@@ -12,9 +12,9 @@ import { utworzPopup } from './popup.js';
     utworzPopup({
         popup,
         otworz: [przyciskUstawien],
-        zamknij: [document.getElementById('uzytkownik-wyjdz'), przyciskResetuj],
+        zamknij: [document.getElementById('uzytkownik-wyjdz')],
         otwarteFocus: inputNazwy,
-    })
+    });
 
     if (inputNazwy && nazwaGracza) {
         inputNazwy.value = localStorage.getItem('JanuszBiznesu-Nazwa')
@@ -31,12 +31,4 @@ import { utworzPopup } from './popup.js';
             window.location.reload();
         });
     }
-
-    przyciskResetuj?.addEventListener('click', () => {
-        if (!window.confirm('Czy na pewno zresetować całą grę?')) return;
-
-        ['Portfel', 'Pracownicy', 'Mieszkania', 'JanuszBiznesu-Nazwa']
-            .forEach(klucz => localStorage.removeItem(klucz));
-        window.location.reload();
-    });
 })();
