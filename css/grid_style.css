@@ -127,3 +127,13 @@
         grid-row: span 4;
     }
 }
+
+@media (max-width: 480px) {
+    .wydarzenia {
+        grid-column: span 10;
+    }
+
+    .bank {
+        grid-column: span 10;
+    }
+}

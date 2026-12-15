@@ -284,3 +284,78 @@
         min-height: 44px;
     }
 }
+
+@media (max-width: 480px) {
+    .bank {
+        gap: 4px;
+        padding: 7px 8px;
+        border-radius: 9px;
+    }
+
+    .bank-naglowek {
+        min-height: 24px;
+        padding-bottom: 3px;
+    }
+
+    .bank-etykieta {
+        font-size: 0.95rem;
+        letter-spacing: 0.2px;
+    }
+
+    .bank-status {
+        max-width: 72px;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        font-size: 0.58rem;
+        padding: 4px 6px;
+    }
+
+    .bank-dlug {
+        gap: 1px;
+    }
+
+    .bank-dlug-etykieta {
+        font-size: 0.68rem;
+    }
+
+    .bank-dlug-kwota {
+        max-width: 100%;
+        font-size: clamp(0.95rem, 4.5vw, 1.18rem);
+        letter-spacing: -0.25px;
+    }
+
+    .bank-postep {
+        gap: 3px;
+    }
+
+    .bank-pasek {
+        height: 7px;
+    }
+
+    .bank-postep-opis {
+        font-size: 0.68rem;
+    }
+
+    .bank-dostepne-etykieta {
+        display: block;
+        font-size: 0.62rem;
+    }
+
+    #bank-kafelek-dostepne {
+        max-width: 100%;
+        font-size: 0.68rem;
+    }
+}
+
+@media (max-width: 360px) {
+    .bank-status {
+        display: none;
+    }
+
+    .bank-dostepne {
+        flex-direction: row;
+        align-items: baseline;
+        justify-content: space-between;
+        width: 100%;
+    }
+}
