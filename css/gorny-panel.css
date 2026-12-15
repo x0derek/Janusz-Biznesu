@@ -6,15 +6,12 @@
     box-sizing: border-box;
     z-index: 9999;
     background-color: var(--panel-bg);
-
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
     gap: 8px 15px;
-
-    padding:
-        clamp(8px, 1.2vh, 14px) clamp(12px, 2vw, 28px);
+    padding: clamp(8px, 1.2vh, 14px) clamp(12px, 2vw, 28px);
     transform: translateX(0);
     transition: transform 0.3s ease-in-out;
 }
