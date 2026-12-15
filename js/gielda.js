@@ -56,53 +56,357 @@ document.addEventListener('DOMContentLoaded', () => {
 
     const kanwa = document.getElementById('gieldaCanvas');
     if (!kanwa) return;
+    const context = kanwa.getContext('2d');
+    let szerokoscCanvas = 0;
+    let wysokoscCanvas = 0;
+    let liczbaWidocznychSwiec = pobierzBazowaLiczbeSwiec();
+    let podgladSwiecy = null;
+    let ostatniaOdlegloscPincza = null;
 
-    const pobierzKolorZmiennej = nazwa => {
-        const kolor = getComputedStyle(document.documentElement)
+    function pobierzBazowaLiczbeSwiec() {
+        if (window.innerWidth <= 480) return 12;
+        if (window.innerWidth <= 700) return 20;
+        if (window.innerWidth <= 1024) return 28;
+        if (window.innerWidth <= 1440) return 36;
+        return 40;
+    }
+
+    function pobierzLiczbeWidocznychSwiec() {
+        return liczbaWidocznychSwiec;
+    }
+
+    function pobierzKolorZmiennej(nazwa) {
+        return getComputedStyle(document.documentElement)
             .getPropertyValue(nazwa)
             .trim();
-        return kolor;
-    };
+    }
 
-    const kolorTekstu = pobierzKolorZmiennej('--biały');
+    function narysujGielde() {
+        const prostokat = kanwa.getBoundingClientRect();
+        if (prostokat.width < 1 || prostokat.height < 1) return;
 
-    const wykres = new Chart(kanwa.getContext('2d'), {
-        type: 'candlestick',
-        data: {
-            datasets: [{
-                label: rynki[aktualnyRynek].etykieta,
-                data: daneRynkow[aktualnyRynek],
-                color: {
-                    up: '#48bb78',
-                    down: '#f56565',
-                    unchanged: '#cbd5e0'
-                }
-            }]
-        },
-        options: {
-            responsive: true,
-            maintainAspectRatio: false,
-            animation: false,
-            plugins: { legend: { display: false } },
-            scales: {
-                x: {
-                    type: 'time',
-                    time: { unit: 'second', displayFormats: { second: 'HH:mm:ss' } },
-                    ticks: { color: kolorTekstu, font: { size: 10 } }
-                },
-                y: {
-                    ticks: { color: kolorTekstu, font: { size: 10 } }
-                }
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        szerokoscCanvas = Math.round(prostokat.width);
+        wysokoscCanvas = Math.round(prostokat.height);
+
+        if (kanwa.width !== Math.round(szerokoscCanvas * dpr)
+            || kanwa.height !== Math.round(wysokoscCanvas * dpr)) {
+            kanwa.width = Math.round(szerokoscCanvas * dpr);
+            kanwa.height = Math.round(wysokoscCanvas * dpr);
+        }
+
+        context.setTransform(dpr, 0, 0, dpr, 0, 0);
+        context.clearRect(0, 0, szerokoscCanvas, wysokoscCanvas);
+
+        const dane = daneRynkow[aktualnyRynek]
+            .slice(-pobierzLiczbeWidocznychSwiec());
+        if (dane.length === 0) return;
+
+        const jestMalyEkran = window.innerWidth <= 480;
+        const lewyMargines = jestMalyEkran ? 54 : 48;
+        const prawyMargines = jestMalyEkran ? 52 : 8;
+        const gornyMargines = 8;
+        const dolnyMargines = jestMalyEkran ? 22 : 22;
+        const wykresLewo = lewyMargines;
+        const wykresPrawo = szerokoscCanvas - prawyMargines;
+        const wykresGora = gornyMargines;
+        const wykresDol = wysokoscCanvas - dolnyMargines;
+        const wykresSzerokosc = wykresPrawo - wykresLewo;
+        const wykresWysokosc = wykresDol - wykresGora;
+
+        const najmniejszaCena = Math.min(...dane.map(swieca => swieca.l));
+        const najwiekszaCena = Math.max(...dane.map(swieca => swieca.h));
+        const zakres = Math.max(najwiekszaCena - najmniejszaCena, najmniejszaCena * 0.01, 0.01);
+        const dolSkali = najmniejszaCena - zakres * 0.08;
+        const goraSkali = najwiekszaCena + zakres * 0.08;
+        const zakresSkali = goraSkali - dolSkali;
+
+        const skalaY = cena => wykresDol
+            - ((cena - dolSkali) / zakresSkali) * wykresWysokosc;
+
+        const kolorTekstu = pobierzKolorZmiennej('--biały');
+        const kolorSiatki = pobierzKolorZmiennej('--popup-linia');
+
+        context.font = `${jestMalyEkran ? 10 : 9}px Quicksand, sans-serif`;
+        context.textAlign = 'right';
+        context.textBaseline = 'middle';
+        const formatCeny = new Intl.NumberFormat('pl-PL', {
+            minimumFractionDigits: 2,
+            maximumFractionDigits: 2
+        });
+
+        for (let i = 0; i < 4; i++) {
+            const y = wykresGora + (wykresWysokosc * i / 3);
+            const cena = goraSkali - (zakresSkali * i / 3);
+
+            context.beginPath();
+            context.strokeStyle = kolorSiatki;
+            context.globalAlpha = 0.45;
+            context.lineWidth = 1;
+            context.moveTo(wykresLewo, Math.round(y) + 0.5);
+            context.lineTo(wykresPrawo, Math.round(y) + 0.5);
+            context.stroke();
+            context.globalAlpha = 1;
+
+            context.fillStyle = kolorTekstu;
+            context.fillText(formatCeny.format(cena), wykresLewo - 7, y);
+        }
+
+        const slot = wykresSzerokosc / dane.length;
+        const szerokoscSlupka = jestMalyEkran
+            ? Math.max(7, Math.min(16, slot * 0.72))
+            : Math.max(5, Math.min(12, slot * 0.52));
+
+        dane.forEach((swieca, index) => {
+            const x = wykresLewo + slot * (index + 0.5);
+            const yOpen = skalaY(swieca.o);
+            const yClose = skalaY(swieca.c);
+            const yHigh = skalaY(swieca.h);
+            const yLow = skalaY(swieca.l);
+            const jestWzrost = swieca.c >= swieca.o;
+            const kolor = jestWzrost ? pobierzKolorZmiennej('--pozytywny') : pobierzKolorZmiennej('--negatywny');
+
+            if (podgladSwiecy === index) {
+                context.beginPath();
+                context.strokeStyle = kolorTekstu;
+                context.globalAlpha = 0.45;
+                context.setLineDash([3, 3]);
+                context.moveTo(Math.round(x) + 0.5, wykresGora);
+                context.lineTo(Math.round(x) + 0.5, wykresDol);
+                context.stroke();
+                context.setLineDash([]);
+                context.globalAlpha = 1;
             }
+
+            context.beginPath();
+            context.strokeStyle = kolor;
+            context.lineWidth = jestMalyEkran ? 1.5 : 1;
+            context.moveTo(Math.round(x) + 0.5, yHigh);
+            context.lineTo(Math.round(x) + 0.5, yLow);
+            context.stroke();
+
+            const gorny = Math.min(yOpen, yClose);
+            let wysokosc = Math.abs(yClose - yOpen);
+            if (wysokosc < 2) wysokosc = 2;
+
+            context.fillStyle = kolor;
+            context.fillRect(
+                Math.round(x - szerokoscSlupka / 2),
+                Math.round(gorny),
+                Math.round(szerokoscSlupka),
+                Math.round(wysokosc)
+            );
+        });
+
+        const ostatniaSwieca = dane[dane.length - 1];
+        if (ostatniaSwieca) {
+            const cenaY = skalaY(ostatniaSwieca.c);
+            const kolorCeny = ostatniaSwieca.c >= ostatniaSwieca.o
+                ? pobierzKolorZmiennej('--pozytywny')
+                : pobierzKolorZmiennej('--negatywny');
+            context.beginPath();
+            context.strokeStyle = kolorCeny;
+            context.globalAlpha = 0.55;
+            context.setLineDash([3, 3]);
+            context.moveTo(wykresLewo, Math.round(cenaY) + 0.5);
+            context.lineTo(wykresPrawo, Math.round(cenaY) + 0.5);
+            context.stroke();
+            context.setLineDash([]);
+            context.globalAlpha = 1;
+
+            if (jestMalyEkran) {
+                const etykietaSzerokosc = 47;
+                const etykietaWysokosc = 18;
+                const etykietaX = wykresPrawo + 3;
+                const etykietaY = Math.max(wykresGora,
+                    Math.min(wykresDol - etykietaWysokosc, cenaY - etykietaWysokosc / 2));
+
+                context.fillStyle = kolorCeny;
+                context.beginPath();
+                if (context.roundRect) {
+                    context.roundRect(etykietaX, etykietaY, etykietaSzerokosc, etykietaWysokosc, 4);
+                } else {
+                    context.rect(etykietaX, etykietaY, etykietaSzerokosc, etykietaWysokosc);
+                }
+                context.fill();
+                context.fillStyle = pobierzKolorZmiennej('--biały');
+                context.font = '600 9px Quicksand, sans-serif';
+                context.textAlign = 'center';
+                context.textBaseline = 'middle';
+                context.fillText(
+                    formatCeny.format(ostatniaSwieca.c),
+                    etykietaX + etykietaSzerokosc / 2,
+                    etykietaY + etykietaWysokosc / 2
+                );
+            }
+        }
+
+        if (podgladSwiecy !== null) {
+            const index = Math.max(0, Math.min(dane.length - 1, podgladSwiecy));
+            const swieca = dane[index];
+            const x = wykresLewo + slot * (index + 0.5);
+            const szerokoscRamki = jestMalyEkran ? 174 : 190;
+            const wysokoscRamki = 72;
+            const xRamki = Math.max(4,
+                Math.min(szerokoscCanvas - szerokoscRamki - 4, x + 8));
+            const yRamki = wykresGora + 4;
+
+            context.beginPath();
+            context.fillStyle = pobierzKolorZmiennej('--popup-bg');
+            context.strokeStyle = swieca.c >= swieca.o ? pobierzKolorZmiennej('--pozytywny') : pobierzKolorZmiennej('--negatywny');
+            context.lineWidth = 1;
+            context.roundRect
+                ? context.roundRect(xRamki, yRamki, szerokoscRamki, wysokoscRamki, 7)
+                : context.rect(xRamki, yRamki, szerokoscRamki, wysokoscRamki);
+            context.fill();
+            context.stroke();
+
+            context.fillStyle = pobierzKolorZmiennej('--biały');
+            context.textAlign = 'left';
+            context.textBaseline = 'top';
+            context.font = '600 12px Quicksand, sans-serif';
+            context.fillText(
+                new Date(swieca.x).toLocaleTimeString('pl-PL', {
+                    hour: '2-digit',
+                    minute: '2-digit'
+                }),
+                xRamki + 8,
+                yRamki + 8,
+                szerokoscRamki - 16
+            );
+
+            context.font = '11px Quicksand, sans-serif';
+            context.fillText(
+                `Otw. ${formatCeny.format(swieca.o)}  Zam. ${formatCeny.format(swieca.c)}`,
+                xRamki + 8,
+                yRamki + 28,
+                szerokoscRamki - 16
+            );
+            context.fillText(
+                `Max. ${formatCeny.format(swieca.h)}  Min. ${formatCeny.format(swieca.l)}`,
+                xRamki + 8,
+                yRamki + 49,
+                szerokoscRamki - 16
+            );
+        }
+
+        const liczbaEtykiet = jestMalyEkran ? 3 : 5;
+        context.fillStyle = kolorTekstu;
+        context.textAlign = 'center';
+        context.textBaseline = 'bottom';
+
+        for (let i = 0; i < liczbaEtykiet; i++) {
+            const index = liczbaEtykiet === 1
+                ? 0
+                : Math.round(i * (dane.length - 1) / (liczbaEtykiet - 1));
+            const swieca = dane[index];
+            if (!swieca) continue;
+            const x = wykresLewo + slot * (index + 0.5);
+            const time = new Date(swieca.x).toLocaleTimeString('pl-PL', {
+                hour: '2-digit',
+                minute: '2-digit'
+            });
+            context.fillText(time, x, wysokoscCanvas - 2);
+        }
+    }
+
+    narysujGielde();
+
+    function aktualizujPodgladZPozycji(clientX) {
+        const prostokat = kanwa.getBoundingClientRect();
+        if (!prostokat.width) return;
+
+        const dane = daneRynkow[aktualnyRynek]
+            .slice(-liczbaWidocznychSwiec);
+        const jestMalyEkran = window.innerWidth <= 480;
+        const lewyMargines = jestMalyEkran ? 54 : 48;
+        const prawyMargines = jestMalyEkran ? 52 : 8;
+        const wykresSzerokosc = prostokat.width - lewyMargines - prawyMargines;
+        const slot = wykresSzerokosc / dane.length;
+        const x = clientX - prostokat.left - lewyMargines;
+        podgladSwiecy = Math.max(0,
+            Math.min(dane.length - 1, Math.floor((x - slot * 0.5) / slot)));
+        narysujGielde();
+    }
+
+    kanwa.addEventListener('pointermove', event => {
+        if (event.pointerType === 'mouse') {
+            aktualizujPodgladZPozycji(event.clientX);
         }
     });
 
-    document.getElementById('kolory-motywu')?.addEventListener('load', () => {
-        const kolorTekstu = pobierzKolorZmiennej('--biały');
-        wykres.options.scales.x.ticks.color = kolorTekstu;
-        wykres.options.scales.y.ticks.color = kolorTekstu;
-        wykres.update('none');
+    kanwa.addEventListener('pointerleave', event => {
+        if (event.pointerType === 'mouse' && podgladSwiecy !== null) {
+            podgladSwiecy = null;
+            narysujGielde();
+        }
     });
+
+    kanwa.addEventListener('pointerdown', event => {
+        if (event.pointerType !== 'mouse') {
+            aktualizujPodgladZPozycji(event.clientX);
+        }
+    });
+
+    kanwa.addEventListener('touchstart', event => {
+        if (event.touches.length === 2) {
+            const [pierwszy, drugi] = event.touches;
+            ostatniaOdlegloscPincza = Math.hypot(
+                drugi.clientX - pierwszy.clientX,
+                drugi.clientY - pierwszy.clientY
+            );
+        }
+    }, { passive: true });
+
+    kanwa.addEventListener('touchmove', event => {
+        if (event.touches.length !== 2) return;
+        event.preventDefault();
+
+        const [pierwszy, drugi] = event.touches;
+        const odleglosc = Math.hypot(
+            drugi.clientX - pierwszy.clientX,
+            drugi.clientY - pierwszy.clientY
+        );
+
+        if (!ostatniaOdlegloscPincza) {
+            ostatniaOdlegloscPincza = odleglosc;
+            return;
+        }
+
+        const zmiana = odleglosc / ostatniaOdlegloscPincza;
+        if (zmiana > 1.08 || zmiana < 0.92) {
+            const nowaLiczba = zmiana > 1
+                ? liczbaWidocznychSwiec - 2
+                : liczbaWidocznychSwiec + 2;
+            liczbaWidocznychSwiec = Math.max(6,
+                Math.min(40, nowaLiczba));
+            ostatniaOdlegloscPincza = odleglosc;
+            podgladSwiecy = null;
+            narysujGielde();
+        }
+    }, { passive: false });
+
+    kanwa.addEventListener('touchend', () => {
+        ostatniaOdlegloscPincza = null;
+    }, { passive: true });
+
+    kanwa.addEventListener('dblclick', () => {
+        liczbaWidocznychSwiec = liczbaWidocznychSwiec > 8
+            ? 8
+            : 16;
+        podgladSwiecy = null;
+        narysujGielde();
+    });
+
+    const obserwatorRozmiaru = new ResizeObserver(narysujGielde);
+    obserwatorRozmiaru.observe(kanwa);
+    window.addEventListener('resize', () => {
+        liczbaWidocznychSwiec = pobierzBazowaLiczbeSwiec();
+        podgladSwiecy = null;
+        narysujGielde();
+    });
+
+    document.getElementById('kolory-motywu')?.addEventListener('load', narysujGielde);
 
     function aktualnaCena() {
         const dane = daneRynkow[aktualnyRynek];
@@ -112,7 +416,12 @@ document.addEventListener('DOMContentLoaded', () => {
     function aktualizujInterfejs() {
         const cena = document.getElementById('user-price');
         const ilosc = document.getElementById('user-has');
-        if (cena) cena.textContent = aktualnaCena().toFixed(2);
+        if (cena) {
+            cena.textContent = aktualnaCena().toLocaleString('pl-PL', {
+                minimumFractionDigits: 2,
+                maximumFractionDigits: 2
+            });
+        }
         if (ilosc) ilosc.textContent = aktywa[aktualnyRynek].ilosc;
     }
 
@@ -121,10 +430,7 @@ document.addEventListener('DOMContentLoaded', () => {
             document.querySelector('.zakladka-przyciskow.active')?.classList.remove('active');
             zakladka.classList.add('active');
             aktualnyRynek = zakladka.dataset.market;
-
-            wykres.data.datasets[0].label = rynki[aktualnyRynek].etykieta;
-            wykres.data.datasets[0].data = daneRynkow[aktualnyRynek];
-            wykres.update('none');
+            narysujGielde();
             aktualizujInterfejs();
         });
     });
@@ -147,7 +453,7 @@ document.addEventListener('DOMContentLoaded', () => {
             if (dane.length > 40) dane.shift();
         });
 
-        wykres.update('none');
+        narysujGielde();
         aktualizujInterfejs();
     }, 3000);
 

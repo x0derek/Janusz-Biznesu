@@ -182,4 +182,17 @@
     display: block;
     width: 100% !important;
     height: 100% !important;
+    touch-action: none;
+}
+
+@media (pointer: coarse) {
+    .gielda-wyglad canvas {
+        cursor: default;
+    }
+}
+
+@media (max-width: 480px) {
+    .gielda-cena {
+        display: none;
+    }
 }
