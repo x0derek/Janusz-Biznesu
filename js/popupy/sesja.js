@@ -16,6 +16,8 @@ export async function sprawdzSesje() {
         return zalogowany;
     } catch {
         return false;
+    } finally {
+        document.body?.classList.remove('sprawdzanie-sesji');
     }
 }
 

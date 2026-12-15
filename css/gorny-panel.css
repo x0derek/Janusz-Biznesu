@@ -16,6 +16,11 @@
     transition: transform 0.3s ease-in-out;
 }
 
+body.sprawdzanie-sesji #gorny-panel,
+body.sprawdzanie-sesji #boczny-panel {
+    visibility: hidden;
+}
+
 #gorny-panel.schowany,
 #gorny-panel.ukryty {
     transform: translateX(100%);
