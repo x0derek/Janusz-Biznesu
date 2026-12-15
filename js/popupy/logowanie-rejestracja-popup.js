@@ -1,5 +1,6 @@
 import { utworzPopup } from "./popup.js";
 import { sprawdzSesje } from "./sesja.js";
+import { pokazSnackbar } from "./snackbar-popup.js";
 
 const POPUPY = [
     {
@@ -60,7 +61,7 @@ POPUPY.forEach(({ id, przyciskOtwarciaId, przyciskZamknieciaId, przyciskZmianyId
 
         const dane = new FormData(formularz);
         if (dane.has("powtorz-haslo") && dane.get("haslo") !== dane.get("powtorz-haslo")) {
-            alert("Hasła się różnią.");
+            pokazSnackbar("Hasła powinny być takie same.");
             return;
         }
 
@@ -77,10 +78,10 @@ POPUPY.forEach(({ id, przyciskOtwarciaId, przyciskZamknieciaId, przyciskZmianyId
                 sterowanie?.zamknijPopup();
                 window.location.reload();
             } else {
-                alert(tekst);
+                pokazSnackbar(tekst);
             }
         } catch {
-            alert("Nie udało się połączyć z serwerem.");
+            pokazSnackbar("Nie udało się połączyć z serwerem.");
         }
     });
 
