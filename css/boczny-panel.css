@@ -1,8 +1,8 @@
 #boczny-panel {
     position: fixed;
-    top: calc(env(safe-area-inset-top) + clamp(12px, 2vh, 25px));
+    top: clamp(12px, 2vh, 25px);
     right: 0;
-    width: calc(35px + env(safe-area-inset-right));
+    width: 35px;
     height: 40px;;
     padding: 0 env(safe-area-inset-right) 0 0;
     box-sizing: border-box;
@@ -39,7 +39,7 @@
 
 @media (hover: hover) {
     #boczny-panel:hover {
-        width: calc(35px + 5px + env(safe-area-inset-right));
+        width: 40px;
         background: var(--panel-przycisk-bg);
     }
 

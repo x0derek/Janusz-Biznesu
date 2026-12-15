@@ -14,11 +14,7 @@
     gap: 8px 15px;
 
     padding:
-        calc(clamp(8px, 1.2vh, 14px) + env(safe-area-inset-top))
-        calc(clamp(12px, 2vw, 28px) + env(safe-area-inset-right))
-        clamp(8px, 1.2vh, 14px)
-        calc(clamp(12px, 2vw, 28px) + env(safe-area-inset-left));
-
+        clamp(8px, 1.2vh, 14px) clamp(12px, 2vw, 28px);
     transform: translateX(0);
     transition: transform 0.3s ease-in-out;
 }
