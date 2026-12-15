@@ -8,6 +8,27 @@
     gap: clamp(4px, 1vh, 8px);
 }
 
+#licznik-przycisk {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+#wyczysc-tablice{
+    background: none;
+    border: none;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+#wyczysc-tablice:hover{
+    filter: brightness(1.2);
+}
+
+#wyczysc-tablice:active{
+    transform: scale(0.90);
+}
+
 #wydarzenia-naglowek {
     display: flex;
     align-items: center;

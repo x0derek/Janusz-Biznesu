@@ -87,8 +87,10 @@ function renderujBlokadeWydarzen() {
         wydarzenia.innerHTML = `
                 <div id="wydarzenia-naglowek">
                     <span class="wydarzenia-etykieta">Wydarzenia</span>
-                    <span id="ilosc-wydarzen">0</span>
-                    <button id="wyczysc-tablice" type="button" aria-label="Wyczyść wydarzenia">🗑️</button>
+                    <div id="licznik-przycisk">
+                        <button id="wyczysc-tablice" type="button" aria-label="Wyczyść wydarzenia">🗑️</button>
+                        <span id="ilosc-wydarzen">0</span>
+                    </div>   
                 </div>
                 <div id="wydarzenia-lista" aria-live="polite"></div>
             `;
