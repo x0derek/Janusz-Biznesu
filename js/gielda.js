@@ -158,7 +158,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
         const koszt = ilosc * aktualnaCena() * mnoznikiWydarzen.zakup;
         if (!bank.odejmij(koszt)) {
-            pokazSnackbar('Nie masz pieniędzy');
+            pokazSnackbar('Nie masz wystarczająco środków na koncie');
             return;
         }
 
