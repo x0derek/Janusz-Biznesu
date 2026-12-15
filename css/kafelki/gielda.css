@@ -19,15 +19,8 @@
     justify-content: center;
     gap: clamp(6px, 1.2vw, 12px);
     min-width: 0;
-}
-
-.gielda-etykieta {
-    flex: 0 0 auto;
-    font-size: clamp(1rem, min(3.5vw, 2.4vh), 2.2rem);
-    letter-spacing: 0.8px;
-    color: var(--etykieta);
-    font-weight: 600;
-    line-height: 1;
+    padding-bottom: clamp(3px, 0.5vh, 5px);
+    border-bottom: 1px solid var(--rozdzielacz);
 }
 
 .gielda-zakladki-wrapper {
