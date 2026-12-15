@@ -28,7 +28,7 @@
     gap: clamp(4px, 1.2vh, 10px);
 }
 
-.zakladka-przyciski {
+.zakladka-przyciski-pracownicy {
     -webkit-appearance: none;
     appearance: none;
     padding: clamp(5px, 0.6vh, 6px) clamp(9px, 1vh, 10px);
@@ -36,7 +36,7 @@
     border-radius: 6px;
     background: var(--przycisk-bg);
     color: var(--przycisk);
-    font-size: clamp(0.6rem, min(1.7vw, 1.4vh), 1.2rem);
+    font-size: clamp(0.7rem, min(3vw, 1.5vh), 0.95rem);
     font-weight: 600;
     line-height: 1;
     white-space: nowrap;
@@ -132,7 +132,7 @@
 .btn-kup-pracownika {
     -webkit-appearance: none;
     appearance: none;
-    font-size: clamp(0.6rem, min(1.6vw, 1.3vh), 0.95rem);
+    font-size: clamp(0.7rem, min(3vw, 1.5vh), 0.95rem);
     padding: clamp(4px, 0.6vh, 6px) clamp(8px, 1.1vh, 12px);
     border-radius: 20px;
     font-weight: 600;

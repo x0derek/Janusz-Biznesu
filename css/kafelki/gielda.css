@@ -1,18 +1,20 @@
 .gielda {
     display: grid;
-    grid-template-columns: minmax(0, 1fr);
-    grid-template-rows: auto auto minmax(0, 1fr) auto;
+    grid-template-columns: max-content minmax(0, 1fr);
+    grid-template-rows: auto minmax(0, 1fr) auto;
     justify-content: stretch;
     align-content: stretch;
     justify-items: stretch;
     align-items: stretch;
-    row-gap: clamp(3px, 0.6vh, 6px);
+    column-gap: clamp(4px, 0.8vw, 8px);
     padding: clamp(4px, 0.8vh, 8px);
+    padding-left: 0;
     min-height: 0;
     overflow: hidden;
 }
 
 .gielda-naglowek {
+    grid-column: 2;
     grid-row: 1;
     display: flex;
     align-items: center;
@@ -46,7 +48,7 @@
 .zakladka-przyciskow {
     -webkit-appearance: none;
     appearance: none;
-    font-size: clamp(0.6rem, min(1.7vw, 1.4vh), 1.2rem);
+    font-size: clamp(0.7rem, min(3vw, 1.5vh), 0.95rem);
     padding: clamp(4px, 0.7vh, 7px) clamp(8px, 1.2vh, 12px);
     border-radius: 20px;
     font-weight: 600;
@@ -75,7 +77,8 @@
 }
 
 .panel-kontrolny-marketu {
-    grid-row: 4;
+    grid-column: 2;
+    grid-row: 3;
     display: flex;
     flex-direction: row;
     justify-content: space-between;
@@ -163,16 +166,76 @@
     box-shadow: 0 4px 12px var(--sprzedaj-hover-shadow);
 }
 
+#przyciski-wyboru-gieldy{
+    padding: 6px;
+    grid-column: 1;
+    grid-row: 1 / -1;
+    margin-top: calc(0px - clamp(4px, 0.8vh, 8px));
+    margin-bottom: calc(0px - clamp(4px, 0.8vh, 8px));
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    min-height: 0;
+    flex: 0 0 auto;
+    direction: rtl;
+    border-right: 1px solid var(--rozdzielacz);
+    overflow-y: auto;
+}
+
+#przyciski-wyboru-gieldy::-webkit-scrollbar-button {
+    display: none;
+    width: 0;
+    height: 0;
+}
+
+.przycisk-wyboru-gieldy {
+    -webkit-appearance: none;
+    appearance: none;
+    flex: 0 0 auto;
+    min-height: clamp(30px, 4vh, 36px);
+    direction: ltr;
+    padding: 5px clamp(8px, 1vw, 10px);
+    border: 1px solid var(--przycisk-border);
+    border-radius: 8px;
+    background: var(--przycisk-bg);
+    color: var(--przycisk);
+    font-size: clamp(0.7rem, min(3vw, 1.5vh), 0.95rem);
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: 0.04em;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.przycisk-wyboru-gieldy:hover {
+    background: var(--przycisk-active-bg);
+    color: var(--biały);
+    border-color: var(--przycisk-active-border);
+    box-shadow: 0 3px 8px var(--przycisk-active-shadow);
+}
+
+.przycisk-wyboru-gieldy:active {
+    background: var(--przycisk-active-bg);
+    color: var(--biały);
+    border-color: var(--przycisk-active-border);
+    box-shadow: 0 2px 6px var(--przycisk-active-shadow);
+}
+
 .gielda-wyglad {
-    grid-row: 3;
+    grid-column: 2;
+    grid-row: 2;
     position: relative;
     min-width: 0;
     min-height: 0;
     overflow: hidden;
+    display: flex;
 }
 
 .gielda-wyglad canvas {
     display: block;
+    flex: 1 1 0;
+    min-width: 0;
     width: 100% !important;
     height: 100% !important;
     touch-action: none;
