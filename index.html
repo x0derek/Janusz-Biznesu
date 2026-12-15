@@ -40,18 +40,13 @@
             <button class="gorny-panel-przycisk" id="logowanie">Zaloguj się</button>
             <button class="gorny-panel-przycisk" id="rejestracja">Utwórz konto</button>
             <button class="gorny-panel-przycisk" id="gorny-panel-zwin" title="Ukryj panel" aria-label="Ukryj panel">
-                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5"
-                    stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M9 6l6 6-6 6" />
-                </svg>
+                <span class="material-symbols-outlined" aria-hidden="true">chevron_right</span>
             </button>
         </div>
     </div>
 
     <button id="boczny-panel" title="Pokaż panel" aria-label="Pokaż panel">
-        <svg viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M15 6l-6 6 6 6" />
-        </svg>
+        <span class="material-symbols-outlined" aria-hidden="true">chevron_left</span>
     </button>
 
     <section id="strona-glowna">
@@ -73,7 +68,9 @@
                         <div id="wypelnienie-poziomu"></div>
                     </div>
                 </div>
-                <button class="uzytkownik-ustawienia" name="setting">⚙️</button>
+                <button class="uzytkownik-ustawienia" name="setting">
+                    <span class="material-symbols-outlined" aria-hidden="true">settings</span>
+                </button>
             </div>
             <!-- balans -->
             <button type="button" class="grid-item balans" id="balans-open" aria-label="Otwórz stan konta">
