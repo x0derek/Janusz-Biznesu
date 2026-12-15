@@ -287,75 +287,83 @@
 
 @media (max-width: 480px) {
     .bank {
-        gap: 4px;
+        justify-content: center;
+        gap: 5px;
         padding: 7px 8px;
         border-radius: 9px;
     }
 
     .bank-naglowek {
         min-height: 24px;
-        padding-bottom: 3px;
+        justify-content: center;
+        border-bottom: 0;
+        padding-bottom: 0;
     }
 
     .bank-etykieta {
         font-size: 0.95rem;
         letter-spacing: 0.2px;
+        text-align: center;
     }
 
-    .bank-status {
-        max-width: 72px;
-        overflow: hidden;
-        text-overflow: ellipsis;
-        font-size: 0.58rem;
-        padding: 4px 6px;
-    }
-
-    .bank-dlug {
-        gap: 1px;
-    }
-
-    .bank-dlug-etykieta {
-        font-size: 0.68rem;
-    }
-
-    .bank-dlug-kwota {
-        max-width: 100%;
-        font-size: clamp(0.95rem, 4.5vw, 1.18rem);
-        letter-spacing: -0.25px;
-    }
-
-    .bank-postep {
-        gap: 3px;
-    }
-
-    .bank-pasek {
-        height: 7px;
-    }
-
-    .bank-postep-opis {
-        font-size: 0.68rem;
-    }
-
-    .bank-dostepne-etykieta {
-        display: block;
-        font-size: 0.62rem;
-    }
-
-    #bank-kafelek-dostepne {
-        max-width: 100%;
-        font-size: 0.68rem;
-    }
-}
-
-@media (max-width: 360px) {
     .bank-status {
         display: none;
     }
 
-    .bank-dostepne {
-        flex-direction: row;
-        align-items: baseline;
-        justify-content: space-between;
-        width: 100%;
+    .bank-dlug {
+        flex: 0 0 auto;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 2px;
+    }
+
+    .bank-dlug-etykieta {
+        display: none;
+    }
+
+    .bank-dlug-kwota {
+        max-width: 100%;
+        font-size: clamp(1rem, 4.8vw, 1.2rem);
+        letter-spacing: -0.25px;
+    }
+
+    .bank-postep {
+        display: none;
+    }
+}
+
+@media (max-width: 360px) {
+    .bank {
+        min-height: 44px;
+        padding-inline: 6px;
+    }
+
+    .bank-etykieta {
+        font-size: 0.9rem;
+    }
+
+    .bank-dlug-kwota {
+        font-size: clamp(0.92rem, 4.5vw, 1.08rem);
+    }
+}
+
+@container bank (max-width: 240px) {
+    .bank-naglowek {
+        justify-content: center;
+        border-bottom: 0;
+        padding-bottom: 0;
+    }
+
+    .bank-status,
+    .bank-dlug-etykieta,
+    .bank-postep {
+        display: none;
+    }
+
+    .bank-dlug {
+        flex: 0 0 auto;
+        align-items: center;
+        justify-content: center;
     }
 }
