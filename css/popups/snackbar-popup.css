@@ -27,6 +27,23 @@
     transform: translate(-50%, 0);
 }
 
+#snackbar-popup.snackbar-gielda-wzrost {
+    color: var(--biały);
+    background-color: var(--popup-bg);
+    border-color: var(--pozytywny);
+}
+
+#snackbar-popup.snackbar-gielda-spadek {
+    color: var(--biały);
+    background-color: var(--popup-bg);
+    border-color: var(--negatywny);
+}
+
+#snackbar-popup.snackbar-gielda-wzrost #snackbar-tytul,
+#snackbar-popup.snackbar-gielda-spadek #snackbar-tytul {
+    white-space: pre-line;
+}
+
 #snackbar-tytul {
     font-size: clamp(0.9rem, min(2.8vw, 2.6vh), 1.1rem);
     font-weight: 600;

@@ -62,6 +62,10 @@ document.addEventListener('DOMContentLoaded', () => {
     let liczbaWidocznychSwiec = pobierzBazowaLiczbeSwiec();
     let podgladSwiecy = null;
     let ostatniaOdlegloscPincza = null;
+    const formatCeny = new Intl.NumberFormat('pl-PL', {
+        minimumFractionDigits: 2,
+        maximumFractionDigits: 2
+    });
 
     function pobierzBazowaLiczbeSwiec() {
         if (window.innerWidth <= 480) return 12;
@@ -130,11 +134,6 @@ document.addEventListener('DOMContentLoaded', () => {
         context.font = `${jestMalyEkran ? 10 : 9}px Quicksand, sans-serif`;
         context.textAlign = 'right';
         context.textBaseline = 'middle';
-        const formatCeny = new Intl.NumberFormat('pl-PL', {
-            minimumFractionDigits: 2,
-            maximumFractionDigits: 2
-        });
-
         for (let i = 0; i < 4; i++) {
             const y = wykresGora + (wykresWysokosc * i / 3);
             const cena = goraSkali - (zakresSkali * i / 3);
@@ -241,11 +240,11 @@ document.addEventListener('DOMContentLoaded', () => {
             }
         }
 
-        if (podgladSwiecy !== null) {
+        if (podgladSwiecy !== null && !jestMalyEkran) {
             const index = Math.max(0, Math.min(dane.length - 1, podgladSwiecy));
             const swieca = dane[index];
             const x = wykresLewo + slot * (index + 0.5);
-            const szerokoscRamki = jestMalyEkran ? 174 : 190;
+            const szerokoscRamki = 190;
             const wysokoscRamki = 72;
             const xRamki = Math.max(4,
                 Math.min(szerokoscCanvas - szerokoscRamki - 4, x + 8));
@@ -312,7 +311,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     narysujGielde();
 
-    function aktualizujPodgladZPozycji(clientX) {
+    function aktualizujPodgladZPozycji(clientX, pokazPodglad = true) {
         const prostokat = kanwa.getBoundingClientRect();
         if (!prostokat.width) return;
 
@@ -324,13 +323,19 @@ document.addEventListener('DOMContentLoaded', () => {
         const wykresSzerokosc = prostokat.width - lewyMargines - prawyMargines;
         const slot = wykresSzerokosc / dane.length;
         const x = clientX - prostokat.left - lewyMargines;
-        podgladSwiecy = Math.max(0,
+        if (x < 0 || x > wykresSzerokosc) return null;
+
+        const index = Math.max(0,
             Math.min(dane.length - 1, Math.floor((x - slot * 0.5) / slot)));
-        narysujGielde();
+        if (pokazPodglad) {
+            podgladSwiecy = index;
+            narysujGielde();
+        }
+        return dane[index];
     }
 
     kanwa.addEventListener('pointermove', event => {
-        if (event.pointerType === 'mouse') {
+        if (event.pointerType === 'mouse' && window.innerWidth > 480) {
             aktualizujPodgladZPozycji(event.clientX);
         }
     });
@@ -343,9 +348,29 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 
     kanwa.addEventListener('pointerdown', event => {
-        if (event.pointerType !== 'mouse') {
+        if (event.pointerType !== 'mouse' && window.innerWidth > 480) {
             aktualizujPodgladZPozycji(event.clientX);
         }
+    });
+
+    kanwa.addEventListener('click', event => {
+        if (window.innerWidth > 480) return;
+        const swieca = aktualizujPodgladZPozycji(event.clientX, false);
+        if (!swieca) return;
+
+        const kierunek = swieca.c >= swieca.o ? 'wzrost' : 'spadek';
+        const czas = new Date(swieca.x).toLocaleTimeString('pl-PL', {
+            hour: '2-digit',
+            minute: '2-digit'
+        });
+        const ruch = kierunek === 'wzrost' ? 'Wzrost ↑' : 'Spadek ↓';
+
+        pokazSnackbar(
+            `${rynki[aktualnyRynek].etykieta} · ${czas} · ${ruch}\n`
+            + `Otwarcie: ${formatCeny.format(swieca.o)} PLN | Zamknięcie: ${formatCeny.format(swieca.c)} PLN\n`
+            + `Maksimum: ${formatCeny.format(swieca.h)} PLN | Minimum: ${formatCeny.format(swieca.l)} PLN`,
+            { kierunek, czas: 5000 }
+        );
     });
 
     kanwa.addEventListener('touchstart', event => {
