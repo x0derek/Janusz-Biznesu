@@ -4,7 +4,6 @@
     align-items: flex-start;
     min-height: 0;
     box-sizing: border-box;
-    padding: clamp(6px, 1vh, 10px);
     gap: clamp(6px, 1vh, 10px);
 }
 
@@ -25,12 +24,12 @@
 }
 
 #zakladki-mieszkania {
+    padding: clamp(6px, 1vh, 10px);
     display: flex;
     align-items: stretch;
     gap: clamp(4px, 0.8vw, 8px);
     width: 100%;
     flex: 0 0 auto;
-    padding-bottom: clamp(5px, 0.8vh, 8px);
     border-bottom: 1px solid var(--rozdzielacz);
     box-sizing: border-box;
     overflow-x: auto;
