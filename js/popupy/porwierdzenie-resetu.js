@@ -1,4 +1,5 @@
 import { utworzPopup } from './popup.js';
+import { pokazSuccessbarPoOdswiezeniu } from './successbar-popup.js';
 
 (() => {
     const popup = document.getElementById('potwierdzenie-resetu-popup');
@@ -19,6 +20,7 @@ import { utworzPopup } from './popup.js';
         event.preventDefault();
         ['Portfel', 'Pracownicy', 'Mieszkania', 'JanuszBiznesu-Nazwa']
             .forEach(klucz => localStorage.removeItem(klucz));
+        pokazSuccessbarPoOdswiezeniu('Postęp gry został zresetowany.');
         window.location.reload();
     });
 })();

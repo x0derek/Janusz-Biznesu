@@ -1,5 +1,7 @@
 import { utworzPopup } from './popup.js';
 import { podepnijWyborMotywu } from '../motyw.js';
+import { pokazSnackbar } from './snackbar-popup.js';
+import { pokazSuccessbarPoOdswiezeniu } from './successbar-popup.js';
 import './porwierdzenie-resetu.js';
 
 (() => {
@@ -29,8 +31,14 @@ import './porwierdzenie-resetu.js';
         });
         
         document.getElementById('wyloguj')?.addEventListener('click', async () => {
-            await fetch('php/wyloguj.php');
-            window.location.reload();
+            try {
+                const odpowiedz = await fetch('php/wyloguj.php');
+                if (!odpowiedz.ok) throw new Error('Nie udało się wylogować.');
+                pokazSuccessbarPoOdswiezeniu('Wylogowano pomyślnie.');
+                window.location.reload();
+            } catch {
+                pokazSnackbar('Nie udało się wylogować. Spróbuj ponownie.');
+            }
         });
     }
 })();

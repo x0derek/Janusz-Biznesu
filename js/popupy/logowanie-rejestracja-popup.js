@@ -1,6 +1,7 @@
 import { utworzPopup } from "./popup.js";
 import { sprawdzSesje } from "./sesja.js";
 import { pokazSnackbar } from "./snackbar-popup.js";
+import { pokazSuccessbarPoOdswiezeniu } from "./successbar-popup.js";
 
 const POPUPY = [
     {
@@ -76,6 +77,9 @@ POPUPY.forEach(({ id, przyciskOtwarciaId, przyciskZamknieciaId, przyciskZmianyId
                 formularz.reset();
                 ukryjHasla();
                 sterowanie?.zamknijPopup();
+                pokazSuccessbarPoOdswiezeniu(id === "rejestracja-popup"
+                    ? "Konto utworzone. Zalogowano pomyślnie."
+                    : "Zalogowano pomyślnie.");
                 window.location.reload();
             } else {
                 pokazSnackbar(tekst);
