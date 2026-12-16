@@ -1,6 +1,6 @@
 import { bank } from '../pieniadze.js';
 import { utworzPopup } from './popup.js';
-import { formatujWalute } from '../waluta.js';
+import { formatujWalute, przewalutowanie, przeliczZWaluty, pobierzWalute } from '../waluta.js';
 
 (() => {
     const popup = document.getElementById('bank-popup');
@@ -38,6 +38,18 @@ import { formatujWalute } from '../waluta.js';
         return formatujWalute(kwota);
     }
 
+    function pobierzKwoteBazowa(kwota) {
+        return przeliczZWaluty(kwota);
+    }
+
+    function aktualizujEtykietyWaluty() {
+        const symbol = pobierzWalute();
+        const etykietaPozyczki = document.querySelector('label[for="bank-borrow-amount"]');
+        const etykietaSplaty = document.querySelector('label[for="bank-repay-amount"]');
+        if (etykietaPozyczki) etykietaPozyczki.textContent = `Kwota (${symbol})`;
+        if (etykietaSplaty) etykietaSplaty.textContent = `Kwota spłaty (${symbol})`;
+    }
+
     function odswiez() {
         const calyDlug = bank.pobierzSumePozyczek();
         const dostepnyLimit = bank.pobierzDostepnyLimitPozyczek();
@@ -46,6 +58,7 @@ import { formatujWalute } from '../waluta.js';
             ? Math.min(100, (calyDlug / limitCalkowity) * 100)
             : 0;
 
+        aktualizujEtykietyWaluty();
         saldo.textContent = formatujKwote(bank.gotowka);
         limit.innerHTML = `<span class="limit-etykieta">Twój limit</span><span class="hajs">${formatujKwote(limitCalkowity)}</span><small>tyle bank maksymalnie Ci pożyczy</small>`;
         dostepne.innerHTML = `<span class="limit-etykieta">Możesz pożyczyć</span><span class="hajs">${formatujKwote(dostepnyLimit)}</span><small>limit minus to, co już jesteś winien</small>`;
@@ -53,8 +66,8 @@ import { formatujWalute } from '../waluta.js';
         pasekTekst.textContent = `Wykorzystano ${procentWykorzystania.toFixed(0)}% limitu`;
         dlug.textContent = formatujKwote(calyDlug);
         liczbaPozyczek.textContent = String(bank.pozyczki.length);
-        inputPozyczki.max = String(dostepnyLimit);
-        inputSplaty.max = String(Math.min(calyDlug, bank.gotowka));
+        inputPozyczki.max = String(przewalutowanie(dostepnyLimit));
+        inputSplaty.max = String(przewalutowanie(Math.min(calyDlug, bank.gotowka)));
 
         statusKafelka.textContent = calyDlug > 0 ? 'Zadłużenie' : 'Bez długu';
         przyciskBanku.classList.toggle('bank--dlug', calyDlug > 0);
@@ -76,10 +89,11 @@ import { formatujWalute } from '../waluta.js';
 
     formularzPozyczki.addEventListener('submit', event => {
         event.preventDefault();
-        const kwota = Number(inputPozyczki.value);
+        const kwotaWyswietlana = Number(inputPozyczki.value);
+        const kwota = pobierzKwoteBazowa(kwotaWyswietlana);
         const dostepnyLimit = bank.pobierzDostepnyLimitPozyczek();
 
-        if (!Number.isFinite(kwota) || kwota <= 0) {
+        if (!Number.isFinite(kwotaWyswietlana) || kwotaWyswietlana <= 0) {
             statusPozyczki.textContent = 'Podaj poprawną kwotę pożyczki.';
             return;
         }
@@ -99,10 +113,11 @@ import { formatujWalute } from '../waluta.js';
 
     formularzSplaty.addEventListener('submit', event => {
         event.preventDefault();
-        const kwota = Number(inputSplaty.value);
+        const kwotaWyswietlana = Number(inputSplaty.value);
+        const kwota = pobierzKwoteBazowa(kwotaWyswietlana);
         const calyDlug = bank.pobierzSumePozyczek();
 
-        if (!Number.isFinite(kwota) || kwota <= 0) {
+        if (!Number.isFinite(kwotaWyswietlana) || kwotaWyswietlana <= 0) {
             statusSplaty.textContent = 'Podaj poprawną kwotę spłaty.';
             return;
         }

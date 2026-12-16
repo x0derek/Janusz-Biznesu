@@ -17,7 +17,7 @@
                 <article class="popup-sekcja zadania-karta">
                     <h3 class="popup-naglowek">Mój pierwszy pieniądz</h3>
                     <div class="popup-wiersz">
-                        <span>Zarób łącznie 100 PLN, aby odblokować to osiągnięcie.</span>
+                        <span id="osiagniecie-zadanie-opis">Zarób łącznie 100 PLN, aby odblokować to osiągnięcie.</span>
                         <span id="osiagniecie-status" class="zadania-status">W trakcie</span>
                     </div>
                     <div class="popup-wiersz zadania-wiersz-postep">
@@ -34,25 +34,50 @@
         </section>
 
         <section id="panel-zadania" class="zadania-panel" role="tabpanel" aria-labelledby="zakladka-zadania" hidden>
-            <article class="popup-sekcja zadania-karta">
-                <button id="zadania-przypnij" type="button" aria-label="Przypnij zadanie" aria-pressed="false"
-                    title="Przypnij zadanie" class="zadanie-przypnij">📌</button>
+            <article class="popup-sekcja zadania-karta" data-task-id="gieldowy-gracz-1"
+                data-progress-key="zakupy" data-goal="10" data-reward="50">
+                <button class="zadanie-przypnij" type="button" aria-label="Przypnij zadanie" aria-pressed="false"
+                    title="Przypnij zadanie">📌</button>
                 <h3 class="popup-naglowek">Giełdowy gracz</h3>
                 <div class="popup-wiersz">
                     <span>Kup aktywa na giełdzie 10 razy i odbierz nagrodę.</span>
-                    <strong id="zadanie-postep-tekst">0 / 10 zakupów</strong>
+                    <strong class="zadanie-postep-tekst">0 / 10 zakupów</strong>
                 </div>
                 <div class="zadania-wiersz-postep">
                     <div class="limit-pasek-wrapper">
                         <div class="limit-pasek zadania-postep" role="progressbar" aria-label="Postęp zadania"
                             aria-valuemin="0" aria-valuemax="10" aria-valuenow="0">
-                            <div id="zadanie-pasek"></div>
+                            <div class="zadanie-pasek"></div>
                         </div>
                     </div>
                 </div>
                 <div class="popup-wiersz">
-                    <p id="zadania-komunikat" class="zadania-komunikat" aria-live="polite"></p>
-                    <button id="zadanie-odbierz" class="popup-przycisk" type="button" disabled>
+                    <p class="zadania-komunikat" aria-live="polite"></p>
+                    <button class="zadanie-odbierz popup-przycisk" type="button" disabled>
+                        Odbierz 50 PLN
+                    </button>
+                </div>
+            </article>
+            <article class="popup-sekcja zadania-karta" data-task-id="gieldowy-gracz-2"
+                data-progress-key="zakupy" data-goal="10" data-reward="50">
+                <button class="zadanie-przypnij" type="button" aria-label="Przypnij zadanie" aria-pressed="false"
+                    title="Przypnij zadanie">📌</button>
+                <h3 class="popup-naglowek">Giełdowy gracz 2</h3>
+                <div class="popup-wiersz">
+                    <span>Kup aktywa na giełdzie 100 razy i odbierz nagrodę.</span>
+                    <strong class="zadanie-postep-tekst">0 / 100 zakupów</strong>
+                </div>
+                <div class="zadania-wiersz-postep">
+                    <div class="limit-pasek-wrapper">
+                        <div class="limit-pasek zadania-postep" role="progressbar" aria-label="Postęp zadania"
+                            aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+                            <div class="zadanie-pasek"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="popup-wiersz">
+                    <p class="zadania-komunikat" aria-live="polite"></p>
+                    <button class="zadanie-odbierz popup-przycisk" type="button" disabled>
                         Odbierz 50 PLN
                     </button>
                 </div>

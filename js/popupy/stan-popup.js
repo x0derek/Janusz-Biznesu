@@ -27,7 +27,7 @@ import { formatujWalute } from '../waluta.js';
         Roznica.textContent = formatujWalute(roznica);
 
         const procent = staraKwota > 0
-            ? ((bank.gotowka - staraKwota) / staraKwota) * 100
+            ? (roznica / staraKwota) * 100
             : 0;
 
         stanProcent.textContent = `${procent.toFixed(1)}%`;

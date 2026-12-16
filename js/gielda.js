@@ -2,7 +2,7 @@ import { bank } from './pieniadze.js';
 import { mnoznikiWydarzen } from './wydarzenia.js';
 import { zarejestrujZakup } from './popupy/zadania-popup.js';
 import { pokazSnackbar } from './popupy/snackbar-popup.js';
-import { formatujWalute, pobierzSymbolWaluty, pobierzWalute } from './waluta.js';
+import { pobierzSymbolWaluty, pobierzWalute, przewalutowanie } from './waluta.js';
 
 document.addEventListener('DOMContentLoaded', () => {
     let aktualnyRynek = 'KRYPTO';
@@ -14,19 +14,19 @@ document.addEventListener('DOMContentLoaded', () => {
 
     const rynki = {
         KRYPTO: {
-            etykieta: 'KRYPTO (PLN)',
+            etykieta: 'KRYPTO',
             cena: 10,
             wzrost: 0,
             zmiennosc: 0.025
         },
         ZLOTO: {
-            etykieta: 'ZŁOTO (PLN/oz)',
+            etykieta: 'ZŁOTO',
             cena: 250,
             wzrost: 0,
             zmiennosc: 0.035
         },
         KGHM: {
-            etykieta: 'KGHM (PLN)',
+            etykieta: 'KGHM',
             cena: 50,
             wzrost: 0,
             zmiennosc: 0.065
@@ -149,7 +149,7 @@ document.addEventListener('DOMContentLoaded', () => {
             context.globalAlpha = 1;
 
             context.fillStyle = kolorTekstu;
-            context.fillText(formatCeny.format(cena), wykresLewo - 7, y);
+            context.fillText(formatCeny.format(przewalutowanie(cena)), wykresLewo - 7, y);
         }
 
         const slot = wykresSzerokosc / dane.length;
@@ -234,7 +234,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 context.textAlign = 'center';
                 context.textBaseline = 'middle';
                 context.fillText(
-                    formatCeny.format(ostatniaSwieca.c),
+                    formatCeny.format(przewalutowanie(ostatniaSwieca.c)),
                     etykietaX + etykietaSzerokosc / 2,
                     etykietaY + etykietaWysokosc / 2
                 );
@@ -277,13 +277,13 @@ document.addEventListener('DOMContentLoaded', () => {
 
             context.font = '11px Quicksand, sans-serif';
             context.fillText(
-                `Otw. ${formatCeny.format(swieca.o)}  Zam. ${formatCeny.format(swieca.c)}`,
+                `Otw. ${formatCeny.format(przewalutowanie(swieca.o))}  Zam. ${formatCeny.format(przewalutowanie(swieca.c))}`,
                 xRamki + 8,
                 yRamki + 28,
                 szerokoscRamki - 16
             );
             context.fillText(
-                `Max. ${formatCeny.format(swieca.h)}  Min. ${formatCeny.format(swieca.l)}`,
+                `Max. ${formatCeny.format(przewalutowanie(swieca.h))}  Min. ${formatCeny.format(przewalutowanie(swieca.l))}`,
                 xRamki + 8,
                 yRamki + 49,
                 szerokoscRamki - 16
@@ -368,8 +368,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
         pokazSnackbar(
             `${rynki[aktualnyRynek].etykieta} · ${czas} · ${ruch}\n`
-            + `Otwarcie: ${formatCeny.format(swieca.o)} PLN | Zamknięcie: ${formatCeny.format(swieca.c)} PLN\n`
-            + `Maksimum: ${formatCeny.format(swieca.h)} PLN | Minimum: ${formatCeny.format(swieca.l)} PLN`,
+            + `Otwarcie: ${formatCeny.format(przewalutowanie(swieca.o))} ${pobierzSymbolWaluty()} | Zamknięcie: ${formatCeny.format(przewalutowanie(swieca.c))} ${pobierzSymbolWaluty()}\n`
+            + `Maksimum: ${formatCeny.format(przewalutowanie(swieca.h))} ${pobierzSymbolWaluty()} | Minimum: ${formatCeny.format(przewalutowanie(swieca.l))} ${pobierzSymbolWaluty()}`,
             { kierunek, czas: 5000 }
         );
     });
@@ -444,7 +444,7 @@ document.addEventListener('DOMContentLoaded', () => {
         const ilosc = document.getElementById('user-has');
         const waluta = document.getElementById('gielda-waluta');
         if (cena) {
-            cena.textContent = aktualnaCena().toLocaleString('pl-PL', {
+            cena.textContent = przewalutowanie(aktualnaCena()).toLocaleString('pl-PL', {
                 minimumFractionDigits: 2,
                 maximumFractionDigits: 2
             });
@@ -453,7 +453,10 @@ document.addEventListener('DOMContentLoaded', () => {
         if (ilosc) ilosc.textContent = aktywa[aktualnyRynek].ilosc;
     }
 
-    window.addEventListener('waluta-zmieniona', aktualizujInterfejs);
+    window.addEventListener('waluta-zmieniona', () => {
+        narysujGielde();
+        aktualizujInterfejs();
+    });
 
     document.querySelectorAll('.zakladka-przyciskow').forEach(zakladka => {
         zakladka.addEventListener('click', () => {

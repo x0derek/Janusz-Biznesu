@@ -78,7 +78,7 @@
 }
 
 #zadania-popup #osiagniecie-pasek,
-#zadania-popup #zadanie-pasek {
+#zadania-popup .zadanie-pasek {
     height: 100%;
     width: 0;
     background: var(--wypelnienie-poziomu-bg);

@@ -1,4 +1,5 @@
 import { bank } from './pieniadze.js';
+import { formatujWalute } from './waluta.js';
 
 const MIN_ODSTEPU_WYDARZEN = 180_000;
 const MAX_ODSTEPU_WYDARZEN = 420_000;
@@ -39,7 +40,7 @@ const mozliweWydarzenia = [
         klasa: 'wydarzenie-bank',
         uruchom() {
             bank.dodaj(1000);
-            return '+1000 PLN! Czysty zysk 🗿';
+            return `+${formatujWalute(1000)}! Czysty zysk 🗿`;
         }
     },
     {
@@ -48,7 +49,7 @@ const mozliweWydarzenia = [
             const strata = Math.min(1000, bank.gotowka);
             if (strata > 0) bank.odejmij(strata);
             return strata
-                ? `NOT STONKS! -${strata.toLocaleString('pl-PL')} PLN 📉`
+                ? `NOT STONKS! -${formatujWalute(strata)} 📉`
                 : 'BIDOK Z CIEBIE ZARÓB MENELIKU';
         }
     }

@@ -1,4 +1,4 @@
-import { pobierzSymbolWaluty, pobierzWalute } from './waluta.js';
+import { pobierzSymbolWaluty, pobierzWalute, przewalutowanie } from './waluta.js';
 
 const KLUCZ_ZAPISU = "Portfel"
 const OKRES_ODSETEK = 10 * 60 * 1000;
@@ -222,21 +222,22 @@ export const bank = {
             walutaEl.textContent = pobierzSymbolWaluty(pobierzWalute(), maMaloMiejsca);
         }
         if (cashEl) {
-            if (this.gotowka >= 1000 && this.gotowka < 1000000) {
-                cashEl.textContent = (this.gotowka / 1000).toLocaleString('pl-PL', {
+            const gotowkaWaluta = przewalutowanie(this.gotowka);
+            if (gotowkaWaluta >= 1000 && gotowkaWaluta < 1000000) {
+                cashEl.textContent = (gotowkaWaluta / 1000).toLocaleString('pl-PL', {
                     maximumFractionDigits: 0
                 }) + ' tys.';
-            } else if (this.gotowka > 1000000 && this.gotowka < 1000000000) {
-                cashEl.textContent = (this.gotowka / 1000000).toLocaleString('pl-PL', {
+            } else if (gotowkaWaluta > 1000000 && gotowkaWaluta < 1000000000) {
+                cashEl.textContent = (gotowkaWaluta / 1000000).toLocaleString('pl-PL', {
                     maximumFractionDigits: 0
                 }) + ' mln';
-            } else if (this.gotowka >= 1000000000) {
-                cashEl.textContent = (this.gotowka / 1000000000).toLocaleString('pl-PL', {
+            } else if (gotowkaWaluta >= 1000000000) {
+                cashEl.textContent = (gotowkaWaluta / 1000000000).toLocaleString('pl-PL', {
                     maximumFractionDigits: 0
                 }) + ' mld';
             }
             else {
-                cashEl.textContent = this.gotowka.toLocaleString('pl-PL', {
+                cashEl.textContent = gotowkaWaluta.toLocaleString('pl-PL', {
                     minimumFractionDigits: 2,
                     maximumFractionDigits: 2
                 });
@@ -299,6 +300,7 @@ document.addEventListener('DOMContentLoaded', () => {
 });
 
 window.addEventListener('waluta-zmieniona', () => bank.odswiezUI());
+window.addEventListener('resize', () => bank.odswiezUI());
 
 import('./komendy.js').catch(error => {
     console.error('Nie udało się wczytać komend:', error);

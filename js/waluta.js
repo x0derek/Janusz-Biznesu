@@ -24,11 +24,25 @@ export function pobierzSymbolWaluty(waluta = pobierzWalute(), krotki = false) {
 }
 
 export function formatujWalute(kwota, { minimalneMiejsca = 2, maksymalneMiejsca = 2, krotki = false } = {}) {
-    const liczba = Number.isFinite(kwota) ? kwota : 0;
+    const liczba = Number.isFinite(kwota) ? przewalutowanie(kwota) : 0;
     const symbol = pobierzSymbolWaluty(pobierzWalute(), krotki);
     const sformatowana = liczba.toLocaleString('pl-PL', {
         minimumFractionDigits: minimalneMiejsca,
         maximumFractionDigits: maksymalneMiejsca
     });
     return `${sformatowana} ${symbol}`;
+}
+
+export function przewalutowanie(kwota) {
+    const waluta = pobierzWalute();
+    if (waluta === 'USD') return kwota / 4;
+    if (waluta === 'EUR') return kwota / 5;
+    return kwota;
+}
+
+export function przeliczZWaluty(kwota) {
+    const waluta = pobierzWalute();
+    if (waluta === 'USD') return kwota * 4;
+    if (waluta === 'EUR') return kwota * 5;
+    return kwota;
 }
