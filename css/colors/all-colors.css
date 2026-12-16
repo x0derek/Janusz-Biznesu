@@ -98,7 +98,7 @@
     --popup-sekcja-bg: #ffffff0f;
     --popup-linia: #ffffff14;
 
-    --checked : #48bb78;
+    --checked: #48bb78;
     --checked-border: #48bb784d;
 
     --reset-bg: #f56565;
@@ -118,6 +118,6 @@
     /* POTWIERDZENIE RESETU */
     --potwierdz-tekst: #ffffff;
     --potwierdz-przycisk: #000000;
-    --reset-tak: #e30000;
-    --reset-nie: #16ad55;
+    --tak: #e30000;
+    --nie: #16ad55;
 }

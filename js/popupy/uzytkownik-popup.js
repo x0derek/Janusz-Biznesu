@@ -1,9 +1,9 @@
 import { utworzPopup } from './popup.js';
 import { podepnijWyborMotywu } from '../motyw.js';
 import { pokazSnackbar } from './snackbar-popup.js';
-import { pokazSuccessbarPoOdswiezeniu } from './successbar-popup.js';
+import { pokazSuccessbar, pokazSuccessbarPoOdswiezeniu } from './successbar-popup.js';
 import { pobierzWalute, ustawWalute } from '../waluta.js';
-import './porwierdzenie-resetu.js';
+import { pokazPotwierdzenie } from './porwierdzenie.js';
 
 (() => {
     const popup = document.getElementById('uzytkownik-popup');
@@ -39,7 +39,7 @@ import './porwierdzenie-resetu.js';
             nazwaGracza.textContent = nazwa;
             localStorage.setItem('JanuszBiznesu-Nazwa', nazwa);
         });
-        
+
         document.getElementById('wyloguj')?.addEventListener('click', async () => {
             try {
                 const odpowiedz = await fetch('php/wyloguj.php');
@@ -51,4 +51,32 @@ import './porwierdzenie-resetu.js';
             }
         });
     }
+
+    document.getElementById('resetuj-gre')?.addEventListener('click', async () => {
+        const potwierdzono = await pokazPotwierdzenie('Czy na pewno chcesz zresetować swój postęp?', {
+            opis: 'Klikając tak usuniesz swój cały postęp i zaczniesz od nowa.',
+            potwierdzTekst: 'Tak',
+            anulujTekst: 'Nie',
+        });
+
+        if (!potwierdzono) return;
+
+        ['Portfel', 'Pracownicy', 'Mieszkania', 'JanuszBiznesu-Nazwa']
+            .forEach(klucz => localStorage.removeItem(klucz));
+        pokazSuccessbarPoOdswiezeniu('Postęp gry został zresetowany.');
+        window.location.reload();
+    });
+
+    document.getElementById('usun-konto')?.addEventListener('click', async () => {
+        const potwierdzono = await pokazPotwierdzenie('Czy na pewno chcesz usunąć swoje konto?', {
+            opis: 'Klikając tak usuniesz swój cały postęp i stracisz dostęp do konta.',
+            potwierdzTekst: 'Tak',
+            anulujTekst: 'Nie',
+        });
+
+        if (!potwierdzono) return;
+
+        pokazSuccessbarPoOdswiezeniu('Konto zostało usunięte.');
+        window.location.reload();
+    });
 })();
