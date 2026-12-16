@@ -16,22 +16,57 @@ document.addEventListener('DOMContentLoaded', () => {
         KRYPTO: {
             etykieta: 'KRYPTO',
             cena: 10,
-            wzrost: 0,
-            zmiennosc: 0.025
+            zmiennosc: 0.035,
+            silaTrendu: 0.004,
+            szansaSzoku: 0.0025,
+            spadekSzoku: [0.14, 0.28],
+            wzrostSzoku: [0.18, 0.38]
         },
         ZLOTO: {
             etykieta: 'ZŁOTO',
             cena: 250,
-            wzrost: 0,
-            zmiennosc: 0.035
+            zmiennosc: 0.014,
+            silaTrendu: 0.001,
+            szansaSzoku: 0.0015,
+            spadekSzoku: [0.08, 0.15],
+            wzrostSzoku: [0.08, 0.18]
         },
         KGHM: {
             etykieta: 'KGHM',
             cena: 50,
-            wzrost: 0,
-            zmiennosc: 0.065
+            zmiennosc: 0.022,
+            silaTrendu: 0.0022,
+            szansaSzoku: 0.002,
+            spadekSzoku: [0.1, 0.2],
+            wzrostSzoku: [0.12, 0.25]
         }
     };
+
+    const trendyRynkow = Object.fromEntries(
+        Object.keys(rynki).map(nazwa => [nazwa, { kierunek: 0, pozostaleKroki: 0, sila: 1 }])
+    );
+
+    function wygenerujZmiane(rynek, trend) {
+        if (trend.pozostaleKroki <= 0) {
+            const los = Math.random();
+            trend.kierunek = los < 0.4 ? -1 : los < 0.85 ? 1 : 0;
+            trend.pozostaleKroki = 8 + Math.floor(Math.random() * 25);
+            trend.sila = 0.5 + Math.random();
+        }
+
+        trend.pozostaleKroki -= 1;
+        let zmiana = trend.kierunek * rynek.silaTrendu * trend.sila
+            + (Math.random() - 0.5) * rynek.zmiennosc;
+
+        if (Math.random() < rynek.szansaSzoku) {
+            const wzrost = Math.random() < 0.5;
+            const zakres = wzrost ? rynek.wzrostSzoku : rynek.spadekSzoku;
+            const wielkosc = zakres[0] + Math.random() * (zakres[1] - zakres[0]);
+            zmiana += wzrost ? wielkosc : -wielkosc;
+        }
+
+        return zmiana;
+    }
 
     const teraz = Date.now();
     const daneRynkow = {};
@@ -42,11 +77,11 @@ document.addEventListener('DOMContentLoaded', () => {
 
         for (let i = 25; i >= 0; i--) {
             const otwarcie = cena;
-            const zmiana = rynek.wzrost + (Math.random() - 0.5) * rynek.zmiennosc;
+            const zmiana = wygenerujZmiane(rynek, trendyRynkow[nazwa]);
             cena = Math.max(1, Number((otwarcie * (1 + zmiana)).toFixed(2)));
 
             daneRynkow[nazwa].push({
-                x: teraz - i * 250,
+                x: teraz - i * 3000,
                 o: otwarcie,
                 h: Math.max(otwarcie, cena) * 1.01,
                 l: Math.min(otwarcie, cena) * 0.99,
@@ -473,11 +508,11 @@ document.addEventListener('DOMContentLoaded', () => {
             const dane = daneRynkow[nazwa];
             const ostatnia = dane[dane.length - 1];
             const otwarcie = ostatnia.c;
-            const zmiana = rynek.wzrost + (Math.random() - 0.5) * rynek.zmiennosc;
+            const zmiana = wygenerujZmiane(rynek, trendyRynkow[nazwa]);
             const zamkniecie = Math.max(1, Number((otwarcie * (1 + zmiana)).toFixed(2)));
 
             dane.push({
-                x: ostatnia.x + 250,
+                x: ostatnia.x + 3000,
                 o: otwarcie,
                 h: Math.max(otwarcie, zamkniecie) * 1.01,
                 l: Math.min(otwarcie, zamkniecie) * 0.99,

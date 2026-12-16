@@ -2,92 +2,142 @@ import { bank } from './pieniadze.js';
 import { formatujWalute } from './waluta.js';
 
 const KLUCZ_MIESZKAN = 'Mieszkania';
-const mieszkania = [
-    { id: 'kawalerka', nazwa: 'Kawalerka', koszt: 1000, czynsz: 100, standard: 0 },
-    { id: 'mieszkanie', nazwa: 'Mieszkanie', koszt: 5000, czynsz: 500, standard: 0 },
-    { id: 'dom', nazwa: 'Dom', koszt: 20000, czynsz: 2000, standard: 0 }
-];
+const OBRAZ_PRODUKTU = 'obrazy/pieniadze/prop-stack.svg';
+const MNOZNIK_DOCHODU = 0.1;
+const kategorie = {
+    mieszkania: [
+        { id: 'kawalerka', nazwa: 'Kawalerka', koszt: 1000, dochod: 10, poziom: 0 },
+        { id: 'mieszkanie', nazwa: 'Mieszkanie', koszt: 5000, dochod: 75, poziom: 0 },
+        { id: 'dom', nazwa: 'Dom', koszt: 25000, dochod: 450, poziom: 0 },
+        { id: 'willa', nazwa: 'Willa', koszt: 125000, dochod: 3000, poziom: 0 }
+    ],
+    spozywcze: [
+        { id: 'jablka', nazwa: 'Jabłka', koszt: 10, dochod: 0.1, poziom: 0 },
+        { id: 'maslo', nazwa: 'Masło', koszt: 25, dochod: 0.2, poziom: 0 },
+        { id: 'chleb', nazwa: 'Chleb', koszt: 50, dochod: 0.5, poziom: 0 },
+        { id: 'koszyk-produktow', nazwa: 'Koszyk produktów', koszt: 150, dochod: 2, poziom: 0 }
+    ],
+    elektronika: [
+        { id: 'komputer-uzywany', nazwa: 'Używany komputer', koszt: 500, dochod: 5, poziom: 0 },
+        { id: 'laptop', nazwa: 'Laptop', koszt: 3000, dochod: 40, poziom: 0 },
+        { id: 'komputer-gamingowy', nazwa: 'Komputer gamingowy', koszt: 15000, dochod: 300, poziom: 0 },
+        { id: 'serwerownia', nazwa: 'Serwerownia', koszt: 100000, dochod: 2500, poziom: 0 }
+    ]
+};
 
-function kosztUlepszenia(mieszkanie) {
-    return Math.round(mieszkanie.koszt * 1.5 ** mieszkanie.standard);
+let aktywnaKategoria = 'spozywcze';
+
+function wszystkieProdukty() {
+    return Object.values(kategorie).flat();
 }
 
-function zapiszMieszkania() {
+function kosztUlepszenia(produkt) {
+    return Math.round(produkt.koszt * 5 ** (produkt.poziom || 0));
+}
+
+function obliczDochod(produkt) {
+    if (produkt.poziom < 1) return 0;
+    return produkt.dochod * 5 ** (produkt.poziom - 1) * MNOZNIK_DOCHODU;
+}
+
+function wczytajProdukty() {
+    const zapisane = localStorage.getItem(KLUCZ_MIESZKAN);
+    if (!zapisane) return;
+
+    try {
+        const dane = JSON.parse(zapisane);
+        wszystkieProdukty().forEach(produkt => {
+            const poziom = dane[produkt.id];
+            if (Number.isInteger(poziom) && poziom > 0) produkt.poziom = poziom;
+        });
+    } catch (error) {
+        console.error('Nie udało się odczytać zapisanych produktów.', error);
+    }
+}
+
+function zapiszProdukty() {
     const zapis = {};
-    mieszkania.forEach(mieszkanie => {
-        zapis[mieszkanie.id] = mieszkanie.standard;
+    wszystkieProdukty().forEach(produkt => {
+        zapis[produkt.id] = produkt.poziom;
     });
     localStorage.setItem(KLUCZ_MIESZKAN, JSON.stringify(zapis));
 }
 
-function renderujMieszkania() {
+function renderujProdukty() {
     const kontener = document.getElementById('mieszkania-kontener');
     if (!kontener) return;
 
     if (!bank.osiagnietePoziomy[4]) {
         kontener.innerHTML = `
-            <div class="mieszkania-blokada" aria-label="Mieszkania odblokują się na poziomie 4">
-                <span class="mieszkania-etykieta">Mieszkania odblokują się na poziomie 4</span>
+            <div class="mieszkania-blokada" aria-label="Produkty odblokują się na poziomie 4">
+                <span class="mieszkania-etykieta">Produkty odblokują się na poziomie 4</span>
             </div>
         `;
         return;
     }
 
-    kontener.innerHTML = mieszkania.map(mieszkanie => {
-        const koszt = kosztUlepszenia(mieszkanie);
-        const czynsz = mieszkanie.standard * mieszkanie.czynsz;
-        const opisStandardu = mieszkanie.standard
-            ? `Standard: ${mieszkanie.standard} (${formatujWalute(czynsz, { minimalneMiejsca: 0, maksymalneMiejsca: 2 })}/s)`
+    kontener.innerHTML = kategorie[aktywnaKategoria].map(produkt => {
+        const koszt = kosztUlepszenia(produkt);
+        const dochod = obliczDochod(produkt);
+        const opisPoziomu = produkt.poziom
+            ? `Poziom ${produkt.poziom} · ${formatujWalute(dochod, { minimalneMiejsca: 0, maksymalneMiejsca: 2 })}/s`
             : 'Nie posiadasz';
 
         return `
     <div class="mieszkanie">
-        <img src="obrazy/pieniadze/prop-stack.svg" alt="${mieszkanie.nazwa}">
+        <img src="${OBRAZ_PRODUKTU}" alt="">
         <div class="mieszkanie-info">
-            <div class="mieszkanie-nazwa">${mieszkanie.nazwa}</div>
-            <div class="mieszkanie-poziom">${opisStandardu}</div>
+            <div class="mieszkanie-nazwa">${produkt.nazwa}</div>
+            <div class="mieszkanie-poziom">${opisPoziomu}</div>
         </div>
         <div class="mieszkanie-akcja">
-            <button
-                class="btn-kup-mieszkania"
-                data-id="${mieszkanie.id}"
+            <button class="btn-kup-mieszkania" type="button" data-id="${produkt.id}"
                 ${bank.gotowka < koszt ? 'disabled' : ''}>
-                ${mieszkanie.standard ? 'Ulepsz' : 'Kup'}
+                ${produkt.poziom ? 'Ulepsz' : 'Kup'}
             </button>
             <span class="cena-mieszkania">${formatujWalute(koszt, { minimalneMiejsca: 0, maksymalneMiejsca: 2 })}</span>
         </div>
     </div>
 `;
     }).join('');
-
-    kontener.querySelectorAll('.btn-kup-mieszkania').forEach(przycisk => {
-        przycisk.addEventListener('click', () => {
-            const mieszkanie = mieszkania.find(element => element.id === przycisk.dataset.id);
-            if (!mieszkanie || !bank.odejmij(kosztUlepszenia(mieszkanie))) return;
-
-            mieszkanie.standard++;
-            zapiszMieszkania();
-            renderujMieszkania();
-        });
-    });
 }
 
 document.addEventListener('DOMContentLoaded', () => {
-    const zapisane = JSON.parse(localStorage.getItem(KLUCZ_MIESZKAN) || '{}');
-    mieszkania.forEach(mieszkanie => {
-        const standard = zapisane[mieszkanie.id];
-        if (Number.isInteger(standard) && standard > 0) mieszkanie.standard = standard;
+    wczytajProdukty();
+    renderujProdukty();
+
+    document.querySelectorAll('#zakladki-mieszkania [data-kategoria]').forEach(przycisk => {
+        przycisk.addEventListener('click', () => {
+            aktywnaKategoria = przycisk.dataset.kategoria;
+            document.querySelectorAll('#zakladki-mieszkania [data-kategoria]').forEach(zakladka => {
+                const aktywna = zakladka === przycisk;
+                zakladka.classList.toggle('active', aktywna);
+                zakladka.setAttribute('aria-selected', String(aktywna));
+            });
+            renderujProdukty();
+        });
     });
 
-    renderujMieszkania();
-    bank.onAktualizacja(renderujMieszkania);
-    window.addEventListener('waluta-zmieniona', renderujMieszkania);
+    document.getElementById('mieszkania-kontener')?.addEventListener('click', event => {
+        if (!(event.target instanceof Element)) return;
+        const przycisk = event.target.closest('.btn-kup-mieszkania');
+        if (!przycisk || przycisk.disabled) return;
+
+        const produkt = wszystkieProdukty().find(element => element.id === przycisk.dataset.id);
+        if (!produkt || !bank.odejmij(kosztUlepszenia(produkt))) return;
+        produkt.poziom += 1;
+        zapiszProdukty();
+        renderujProdukty();
+    });
+
+    bank.onAktualizacja(renderujProdukty);
+    window.addEventListener('waluta-zmieniona', renderujProdukty);
 
     window.setInterval(() => {
-        const czynsz = mieszkania.reduce(
-            (suma, mieszkanie) => suma + mieszkanie.standard * mieszkanie.czynsz,
+        const dochod = wszystkieProdukty().reduce(
+            (suma, produkt) => suma + obliczDochod(produkt),
             0
         );
-        if (czynsz > 0) bank.dodaj(czynsz, 'pasywny');
+        if (dochod > 0) bank.dodaj(dochod, 'pasywny');
     }, 1000);
 });

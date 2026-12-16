@@ -43,7 +43,9 @@ window.komendy = Object.freeze({
 });
 window.bank = bank;
 
-document.addEventListener('DOMContentLoaded', () => {
+function inicjalizujPanelKomend() {
+    if (document.getElementById('panel-komend')) return;
+
     const panel = document.createElement('div');
     panel.id = 'panel-komend';
     panel.setAttribute('aria-hidden', 'true');
@@ -77,7 +79,8 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     document.addEventListener('keydown', event => {
-        if (event.key === '`' && panel.style.display === 'none') {
+        const wcisnietoBacktick = event.code === 'Backquote' || event.key === '`';
+        if (wcisnietoBacktick && panel.style.display === 'none') {
             event.preventDefault();
             panel.style.display = 'block';
             panel.setAttribute('aria-hidden', 'false');
@@ -94,4 +97,10 @@ document.addEventListener('DOMContentLoaded', () => {
         wykonajKomende(pole.value);
         zamknijPanel();
     });
-});
+}
+
+if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', inicjalizujPanelKomend, { once: true });
+} else {
+    inicjalizujPanelKomend();
+}

@@ -62,6 +62,23 @@
 
 }
 
+.zakladka-przyciski-mieszkania.active {
+    background: var(--przycisk-active-bg);
+    color: var(--biały);
+    border-color: var(--przycisk-active-border);
+}
+
+.zakladka-przyciski-mieszkania:hover,
+.zakladka-przyciski-mieszkania:focus-visible {
+    background: var(--przycisk-hover-bg);
+    color: var(--biały);
+}
+
+.zakladka-przyciski-mieszkania:focus-visible {
+    outline: 2px solid var(--przycisk-active-border);
+    outline-offset: 2px;
+}
+
 .mieszkanie {
     display: flex;
     align-items: center;

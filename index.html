@@ -150,14 +150,17 @@
             <!-- mieszkania -->
             <div class="grid-item mieszkania" id="mieszkania">
                 <div id="zakladki-mieszkania">
-                    <button class="zakladka-przyciski-mieszkania">
-                        <span>Mieszkania</span>
-                    </button>
-                    <button class="zakladka-przyciski-mieszkania">
+                    <button class="zakladka-przyciski-mieszkania active" type="button"
+                        data-kategoria="spozywcze" aria-selected="true">
                         <span>Produkty spożywcze</span>
                     </button>
-                    <button class="zakladka-przyciski-mieszkania">
+                    <button class="zakladka-przyciski-mieszkania" type="button"
+                        data-kategoria="elektronika" aria-selected="false">
                         <span>Elektronika</span>
+                    </button>
+                    <button class="zakladka-przyciski-mieszkania" type="button"
+                        data-kategoria="mieszkania" aria-selected="false">
+                        <span>Mieszkania</span>
                     </button>
                 </div>
                 <div id="mieszkania-kontener"></div>
