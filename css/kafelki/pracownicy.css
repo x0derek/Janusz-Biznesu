@@ -45,13 +45,24 @@
 
 }
 
-.zakladka-przyciski:hover,
-.zakladka-przyciski:focus-visible {
+.zakladka-przyciski-pracownicy.active {
+    background: var(--przycisk-active-bg);
+    color: var(--biały);
+    border-color: var(--przycisk-active-border);
+}
+
+.zakladka-przyciski-pracownicy:focus-visible {
+    outline: 2px solid var(--przycisk-active-border);
+    outline-offset: 2px;
+}
+
+.zakladka-przyciski-pracownicy:hover,
+.zakladka-przyciski-pracownicy:focus-visible {
     background: var(--przycisk-hover-bg);
     color: var(--biały);
 }
 
-.zakladka-przyciski:active {
+.zakladka-przyciski-pracownicy:active {
     background: var(--przycisk-active-bg);
     color: var(--biały);
     transform: none;
@@ -71,6 +82,14 @@
     color: var(--etykieta);
     font-weight: 600;
     line-height: 1;
+}
+
+.zarzad-premia {
+    padding: 4px 8px;
+    color: var(--etykieta);
+    font-size: clamp(0.7rem, min(1.8vw, 2.5vh), 0.95rem);
+    font-weight: 600;
+    text-align: center;
 }
 
 .pracownik {
