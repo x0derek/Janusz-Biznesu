@@ -8,6 +8,7 @@
     padding: clamp(6px, 1.5vh, 12px) clamp(8px, 2vw, 16px);
     gap: clamp(2px, 1.7vh, 10px);
     box-sizing: border-box;
+    cursor: pointer;
 }
 
 .stan-konta {
