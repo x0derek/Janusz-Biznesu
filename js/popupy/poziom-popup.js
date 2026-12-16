@@ -1,5 +1,6 @@
 import { bank, progiPoziomow } from '../pieniadze.js';
 import { utworzPopup } from './popup.js';
+import { formatujWalute } from '../waluta.js';
 
 const NAGRODY_POZIOMOW = {
     2: 'Odblokowanie wydarzeń',
@@ -29,10 +30,7 @@ const NAGRODY_POZIOMOW = {
     }
 
     function formatujKwote(kwota) {
-        return `${kwota.toLocaleString('pl-PL', {
-            minimumFractionDigits: 2,
-            maximumFractionDigits: 2
-        })} PLN`;
+        return formatujWalute(kwota);
     }
 
     function odswiezPostep() {
@@ -78,5 +76,6 @@ const NAGRODY_POZIOMOW = {
     });
 
     bank.onAktualizacja(odswiezPostep);
+    window.addEventListener('waluta-zmieniona', odswiezPostep);
     odswiezPostep();
 })();

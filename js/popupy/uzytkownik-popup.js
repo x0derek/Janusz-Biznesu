@@ -2,6 +2,7 @@ import { utworzPopup } from './popup.js';
 import { podepnijWyborMotywu } from '../motyw.js';
 import { pokazSnackbar } from './snackbar-popup.js';
 import { pokazSuccessbarPoOdswiezeniu } from './successbar-popup.js';
+import { pobierzWalute, ustawWalute } from '../waluta.js';
 import './porwierdzenie-resetu.js';
 
 (() => {
@@ -12,6 +13,15 @@ import './porwierdzenie-resetu.js';
 
     if (!popup) return;
     podepnijWyborMotywu(document.getElementById('ustaw-motyw'));
+
+    const wyborWaluty = document.getElementById('ustaw-waluta');
+    if (wyborWaluty) {
+        wyborWaluty.value = pobierzWalute();
+        wyborWaluty.addEventListener('change', () => {
+            ustawWalute(wyborWaluty.value);
+            pokazSuccessbarPoOdswiezeniu(`Zmieniono walutę na ${wyborWaluty.value}.`);
+        });
+    }
 
     utworzPopup({
         popup,

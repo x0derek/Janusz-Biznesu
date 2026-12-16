@@ -1,4 +1,5 @@
 import { bank } from './pieniadze.js';
+import { formatujWalute } from './waluta.js';
 
 const KLUCZ_PRACOWNICY = "Pracownicy"
 
@@ -62,7 +63,6 @@ function renderujPracownikow() {
     kontener.innerHTML = listaPracownikow.map(p => {
         const koszt = obliczKoszt(p);
         const stacGracza = bank.gotowka >= koszt;
-        const tekstPrzycisku = p.poziom === 0 ? `Zatrudnij (${koszt}$)` : `Ulepsz (${koszt}$)`;
         const obecnyZarobek = p.zarobekBazowy ** p.poziom;
 
         return `
@@ -70,7 +70,7 @@ function renderujPracownikow() {
         <img src="${p.obrazek}" alt="pracownik_pp">
         <div class="pracownik-info">
             <div class="pracownik-nazwa">${p.nazwa}</div>
-            <div class="pracownik-poziom">Poziom: ${p.poziom} (${obecnyZarobek}$/s)</div>
+            <div class="pracownik-poziom">Poziom: ${p.poziom} (${formatujWalute(obecnyZarobek, { minimalneMiejsca: 0, maksymalneMiejsca: 2 })}/s)</div>
         </div>
         <div class="pracownik-akcja">
             <button
@@ -79,7 +79,7 @@ function renderujPracownikow() {
                 ${stacGracza ? '' : 'disabled'}>
                 ${p.poziom === 0 ? 'Zatrudnij' : 'Ulepsz'}
             </button>
-            <span class="cena-pracownika">${koszt}$</span>
+            <span class="cena-pracownika">${formatujWalute(koszt, { minimalneMiejsca: 0, maksymalneMiejsca: 2 })}</span>
         </div>
     </div>
 `;
@@ -105,6 +105,7 @@ document.addEventListener('DOMContentLoaded', () => {
     wczytajPracownikow();
     renderujPracownikow();
     bank.onAktualizacja(renderujPracownikow);
+    window.addEventListener('waluta-zmieniona', renderujPracownikow);
 
     setInterval(() => {
         let sumaZarobku = 0;

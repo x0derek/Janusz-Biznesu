@@ -1,4 +1,5 @@
 import { bank } from './pieniadze.js';
+import { formatujWalute } from './waluta.js';
 
 const KLUCZ_MIESZKAN = 'Mieszkania';
 const mieszkania = [
@@ -36,7 +37,7 @@ function renderujMieszkania() {
         const koszt = kosztUlepszenia(mieszkanie);
         const czynsz = mieszkanie.standard * mieszkanie.czynsz;
         const opisStandardu = mieszkanie.standard
-            ? `Standard: ${mieszkanie.standard} (${czynsz}$/s)`
+            ? `Standard: ${mieszkanie.standard} (${formatujWalute(czynsz, { minimalneMiejsca: 0, maksymalneMiejsca: 2 })}/s)`
             : 'Nie posiadasz';
 
         return `
@@ -53,7 +54,7 @@ function renderujMieszkania() {
                 ${bank.gotowka < koszt ? 'disabled' : ''}>
                 ${mieszkanie.standard ? 'Ulepsz' : 'Kup'}
             </button>
-            <span class="cena-mieszkania">${koszt}$</span>
+            <span class="cena-mieszkania">${formatujWalute(koszt, { minimalneMiejsca: 0, maksymalneMiejsca: 2 })}</span>
         </div>
     </div>
 `;
@@ -80,6 +81,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     renderujMieszkania();
     bank.onAktualizacja(renderujMieszkania);
+    window.addEventListener('waluta-zmieniona', renderujMieszkania);
 
     window.setInterval(() => {
         const czynsz = mieszkania.reduce(

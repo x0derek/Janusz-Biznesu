@@ -2,6 +2,7 @@ import { bank } from './pieniadze.js';
 import { mnoznikiWydarzen } from './wydarzenia.js';
 import { zarejestrujZakup } from './popupy/zadania-popup.js';
 import { pokazSnackbar } from './popupy/snackbar-popup.js';
+import { formatujWalute, pobierzSymbolWaluty, pobierzWalute } from './waluta.js';
 
 document.addEventListener('DOMContentLoaded', () => {
     let aktualnyRynek = 'KRYPTO';
@@ -441,14 +442,18 @@ document.addEventListener('DOMContentLoaded', () => {
     function aktualizujInterfejs() {
         const cena = document.getElementById('user-price');
         const ilosc = document.getElementById('user-has');
+        const waluta = document.getElementById('gielda-waluta');
         if (cena) {
             cena.textContent = aktualnaCena().toLocaleString('pl-PL', {
                 minimumFractionDigits: 2,
                 maximumFractionDigits: 2
             });
         }
+        if (waluta) waluta.textContent = pobierzSymbolWaluty(pobierzWalute(), false);
         if (ilosc) ilosc.textContent = aktywa[aktualnyRynek].ilosc;
     }
+
+    window.addEventListener('waluta-zmieniona', aktualizujInterfejs);
 
     document.querySelectorAll('.zakladka-przyciskow').forEach(zakladka => {
         zakladka.addEventListener('click', () => {

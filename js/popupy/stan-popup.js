@@ -1,5 +1,6 @@
 import { utworzPopup } from './popup.js';
 import { bank } from '../pieniadze.js';
+import { formatujWalute } from '../waluta.js';
 
 (() => {
     let staraKwota = bank.gotowka;
@@ -10,10 +11,7 @@ import { bank } from '../pieniadze.js';
 
     const stanKonta = document.getElementById('stan-popup-wartosc');
     const stanProcent = document.getElementById('stan-procent');
-    stanKonta.textContent = `${bank.gotowka.toLocaleString('pl-PL', {
-        minimumFractionDigits: 2,
-        maximumFractionDigits: 2
-    })} PLN`;
+    stanKonta.textContent = formatujWalute(bank.gotowka);
 
     function aktualizujProcent() {
         const StaraWartosc = document.getElementById('stan-popup-zysk-stare');
@@ -23,19 +21,10 @@ import { bank } from '../pieniadze.js';
         const RoznicaTag = document.getElementById('roznica');
         if (!StaraWartosc || !NowaWartosc || !Roznica || !RoznicaContainer || !RoznicaTag) return;
 
-        StaraWartosc.textContent = `${staraKwota.toLocaleString('pl-PL', {
-            minimumFractionDigits: 2,
-            maximumFractionDigits: 2
-        })} PLN`;
-        NowaWartosc.textContent = `${bank.gotowka.toLocaleString('pl-PL', {
-            minimumFractionDigits: 2,
-            maximumFractionDigits: 2
-        })} PLN`;
+        StaraWartosc.textContent = formatujWalute(staraKwota);
+        NowaWartosc.textContent = formatujWalute(bank.gotowka);
         const roznica = bank.gotowka - staraKwota;
-        Roznica.textContent = `${roznica.toLocaleString('pl-PL', {
-            minimumFractionDigits: 2,
-            maximumFractionDigits: 2
-        })} PLN`;
+        Roznica.textContent = formatujWalute(roznica);
 
         const procent = staraKwota > 0
             ? ((bank.gotowka - staraKwota) / staraKwota) * 100
@@ -52,16 +41,17 @@ import { bank } from '../pieniadze.js';
 
     function odswiezStanKonta() {
 
-        stanKonta.textContent = `${bank.gotowka.toLocaleString('pl-PL', {
-            minimumFractionDigits: 2,
-            maximumFractionDigits: 2
-        })} PLN`;
+        stanKonta.textContent = formatujWalute(bank.gotowka);
     }
 
     utworzPopup({ popup, otworz: [przyciskStan], zamknij: [przyciskZamknij] });
     odswiezStanKonta();
     aktualizujProcent();
     bank.onAktualizacja(() => {
+        odswiezStanKonta();
+        aktualizujProcent();
+    });
+    window.addEventListener('waluta-zmieniona', () => {
         odswiezStanKonta();
         aktualizujProcent();
     });

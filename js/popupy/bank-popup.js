@@ -1,5 +1,6 @@
 import { bank } from '../pieniadze.js';
 import { utworzPopup } from './popup.js';
+import { formatujWalute } from '../waluta.js';
 
 (() => {
     const popup = document.getElementById('bank-popup');
@@ -34,10 +35,7 @@ import { utworzPopup } from './popup.js';
     }
 
     function formatujKwote(kwota) {
-        return `${kwota.toLocaleString('pl-PL', {
-            minimumFractionDigits: 2,
-            maximumFractionDigits: 2
-        })} PLN`;
+        return formatujWalute(kwota);
     }
 
     function odswiez() {
@@ -127,5 +125,6 @@ import { utworzPopup } from './popup.js';
     });
 
     bank.onAktualizacja(odswiez);
+    window.addEventListener('waluta-zmieniona', odswiez);
     window.setInterval(odswiez, 30_000);
 })();

@@ -1,3 +1,5 @@
+import { pobierzSymbolWaluty, pobierzWalute } from './waluta.js';
+
 const KLUCZ_ZAPISU = "Portfel"
 const OKRES_ODSETEK = 10 * 60 * 1000;
 const MNOZNIK_ODSETEK = 1.025;
@@ -214,6 +216,11 @@ export const bank = {
 
     odswiezUI() {
         const cashEl = document.getElementById('player-cash');
+        const walutaEl = document.querySelector('.waluta');
+        if (walutaEl) {
+            const maMaloMiejsca = window.innerWidth <= 700;
+            walutaEl.textContent = pobierzSymbolWaluty(pobierzWalute(), maMaloMiejsca);
+        }
         if (cashEl) {
             if (this.gotowka >= 1000 && this.gotowka < 1000000) {
                 cashEl.textContent = (this.gotowka / 1000).toLocaleString('pl-PL', {
@@ -290,6 +297,8 @@ export const bank = {
 document.addEventListener('DOMContentLoaded', () => {
     bank.wczytaj();
 });
+
+window.addEventListener('waluta-zmieniona', () => bank.odswiezUI());
 
 import('./komendy.js').catch(error => {
     console.error('Nie udało się wczytać komend:', error);
