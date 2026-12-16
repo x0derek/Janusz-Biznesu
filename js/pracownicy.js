@@ -3,6 +3,7 @@ import { formatujWalute } from './waluta.js';
 
 const KLUCZ_PRACOWNICY = "Pracownicy";
 const KLUCZ_ZARZAD = "Zarzad";
+const MNOZNIK_DOCHODU = 0.1;
 
 const listaPracownikow = [
     {
@@ -150,7 +151,10 @@ function renderujPracownikow() {
     kontener.innerHTML = listaPracownikow.map(p => {
         const koszt = obliczKoszt(p);
         const stacGracza = bank.gotowka >= koszt;
-        const obecnyZarobek = p.zarobekBazowy ** p.poziom * (1 + obliczBonusZarzadu());
+        const obecnyZarobek = p.poziom > 0
+            ? p.zarobekBazowy ** p.poziom
+                * (1 + obliczBonusZarzadu()) * MNOZNIK_DOCHODU
+            : 0;
 
         return `
     <div class="pracownik">
@@ -220,7 +224,8 @@ document.addEventListener('DOMContentLoaded', () => {
         let sumaZarobku = 0;
         listaPracownikow.forEach(p => {
             if (p.poziom > 0) {
-                sumaZarobku += p.zarobekBazowy ** p.poziom * (1 + obliczBonusZarzadu());
+                sumaZarobku += p.zarobekBazowy ** p.poziom
+                    * (1 + obliczBonusZarzadu()) * MNOZNIK_DOCHODU;
             }
         });
 

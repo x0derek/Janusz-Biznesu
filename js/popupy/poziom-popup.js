@@ -1,4 +1,4 @@
-import { bank, progiPoziomow } from '../pieniadze.js';
+import { bank, pobierzProgPoziomu } from '../pieniadze.js';
 import { utworzPopup } from './popup.js';
 import { formatujWalute } from '../waluta.js';
 
@@ -34,33 +34,21 @@ const NAGRODY_POZIOMOW = {
     }
 
     function odswiezPostep() {
-        const kolejnyProg = progiPoziomow.find(prog => prog.poziom > bank.poziom);
-        const wymaganyRekord = kolejnyProg?.wymaganaKwota
-            ?? progiPoziomow[progiPoziomow.length - 1].wymaganaKwota;
-        const progObecnegoPoziomu = progiPoziomow.find(prog => prog.poziom === bank.poziom);
+        const kolejnyProg = pobierzProgPoziomu(bank.poziom + 1);
+        const wymaganyRekord = kolejnyProg.wymaganaKwota;
+        const progObecnegoPoziomu = pobierzProgPoziomu(bank.poziom);
         const poczatkowyRekord = progObecnegoPoziomu?.wymaganaKwota ?? 0;
         const rekord = bank.najwyzszaGotowka;
         const zakres = wymaganyRekord - poczatkowyRekord;
         const postep = Math.max(0, Math.min(zakres, rekord - poczatkowyRekord));
-        const procent = kolejnyProg
-            ? (postep / zakres) * 100
-            : 100;
+        const procent = (postep / zakres) * 100;
 
         wypelnienieMale.style.width = `${procent}%`;
         wypelnienieDuze.style.width = `${procent}%`;
         pasekMaly.setAttribute('aria-valuenow', String(Math.round(procent)));
         pasekDuzy.setAttribute('aria-valuenow', String(Math.round(procent)));
 
-        if (!kolejnyProg) {
-            biezacyPoziom.textContent = `Poziom ${bank.poziom} — maksymalny`;
-            wartoscPostepu.textContent = `${formatujKwote(rekord)} / ${formatujKwote(wymaganyRekord)}`;
-            informacjaBrakuje.textContent = 'Osiągnięto maksymalny poziom.';
-            celPoziomu.textContent = 'Maksymalny poziom osiągnięty';
-            nagrodaPoziomu.textContent = 'Wszystkie dostępne poziomy zdobyte';
-            return;
-        }
-
-        const brakuje = Math.max(0, kolejnyProg.wymaganaKwota - rekord);
+        const brakuje = Math.max(0, wymaganyRekord - rekord);
         biezacyPoziom.textContent = `Poziom ${bank.poziom} → ${kolejnyProg.poziom}`;
         wartoscPostepu.textContent = `${formatujKwote(postep)} / ${formatujKwote(zakres)}`;
         informacjaBrakuje.textContent = `Brakuje ${formatujKwote(brakuje)} do poziomu ${kolejnyProg.poziom}.`;

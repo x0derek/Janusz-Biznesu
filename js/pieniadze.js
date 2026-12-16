@@ -18,6 +18,21 @@ export const progiPoziomow = [
     { poziom: 7, wymaganaKwota: 1000000 }
 ];
 
+export function pobierzProgPoziomu(poziom) {
+    const progZapisany = progiPoziomow.find(prog => prog.poziom === poziom);
+    if (progZapisany) return progZapisany;
+
+    const ostatniProg = progiPoziomow[progiPoziomow.length - 1];
+    if (poziom > ostatniProg.poziom) {
+        return {
+            poziom,
+            wymaganaKwota: ostatniProg.wymaganaKwota * 5 ** (poziom - ostatniProg.poziom)
+        };
+    }
+
+    return null;
+}
+
 const nasluchiwacze = [];
 
 export const bank = {
@@ -62,14 +77,16 @@ export const bank = {
             this.najwyzszaGotowka = this.gotowka;
         }
 
-        progiPoziomow.forEach(prog => {
-            if (this.najwyzszaGotowka >= prog.wymaganaKwota && !this.osiagnietePoziomy[prog.poziom]) {
-                this.osiagnietePoziomy[prog.poziom] = true;
-                if (prog.poziom > this.poziom) {
-                    this.poziom = prog.poziom;
-                }
-            }
-        });
+        let kolejnyPoziom = this.poziom + 1;
+        let kolejnyProg = pobierzProgPoziomu(kolejnyPoziom);
+        while (kolejnyProg
+            && Number.isFinite(kolejnyProg.wymaganaKwota)
+            && this.najwyzszaGotowka >= kolejnyProg.wymaganaKwota) {
+            this.poziom = kolejnyPoziom;
+            this.osiagnietePoziomy[kolejnyPoziom] = true;
+            kolejnyPoziom += 1;
+            kolejnyProg = pobierzProgPoziomu(kolejnyPoziom);
+        }
     },
 
     dodaj(kwota, typMnoznika = 'globalny', liczJakoZarobek = true) {
