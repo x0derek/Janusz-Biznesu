@@ -13,82 +13,14 @@ document.addEventListener('DOMContentLoaded', () => {
     };
 
     const rynki = {
-        KRYPTO: {
-            etykieta: 'KRYPTO',
-            cena: 10,
-            zmiennosc: 0.035,
-            silaTrendu: 0.004,
-            szansaSzoku: 0.0025,
-            spadekSzoku: [0.14, 0.28],
-            wzrostSzoku: [0.18, 0.38]
-        },
-        ZLOTO: {
-            etykieta: 'ZŁOTO',
-            cena: 250,
-            zmiennosc: 0.014,
-            silaTrendu: 0.001,
-            szansaSzoku: 0.0015,
-            spadekSzoku: [0.08, 0.15],
-            wzrostSzoku: [0.08, 0.18]
-        },
-        KGHM: {
-            etykieta: 'KGHM',
-            cena: 50,
-            zmiennosc: 0.022,
-            silaTrendu: 0.0022,
-            szansaSzoku: 0.002,
-            spadekSzoku: [0.1, 0.2],
-            wzrostSzoku: [0.12, 0.25]
-        }
+        KRYPTO: { etykieta: 'KRYPTO' },
+        ZLOTO: { etykieta: 'ZŁOTO' },
+        KGHM: { etykieta: 'KGHM' }
     };
 
-    const trendyRynkow = Object.fromEntries(
-        Object.keys(rynki).map(nazwa => [nazwa, { kierunek: 0, pozostaleKroki: 0, sila: 1 }])
+    const daneRynkow = Object.fromEntries(
+        Object.keys(rynki).map(nazwa => [nazwa, []])
     );
-
-    function wygenerujZmiane(rynek, trend) {
-        if (trend.pozostaleKroki <= 0) {
-            const los = Math.random();
-            trend.kierunek = los < 0.4 ? -1 : los < 0.85 ? 1 : 0;
-            trend.pozostaleKroki = 8 + Math.floor(Math.random() * 25);
-            trend.sila = 0.5 + Math.random();
-        }
-
-        trend.pozostaleKroki -= 1;
-        let zmiana = trend.kierunek * rynek.silaTrendu * trend.sila
-            + (Math.random() - 0.5) * rynek.zmiennosc;
-
-        if (Math.random() < rynek.szansaSzoku) {
-            const wzrost = Math.random() < 0.5;
-            const zakres = wzrost ? rynek.wzrostSzoku : rynek.spadekSzoku;
-            const wielkosc = zakres[0] + Math.random() * (zakres[1] - zakres[0]);
-            zmiana += wzrost ? wielkosc : -wielkosc;
-        }
-
-        return zmiana;
-    }
-
-    const teraz = Date.now();
-    const daneRynkow = {};
-
-    Object.entries(rynki).forEach(([nazwa, rynek]) => {
-        daneRynkow[nazwa] = [];
-        let cena = rynek.cena;
-
-        for (let i = 25; i >= 0; i--) {
-            const otwarcie = cena;
-            const zmiana = wygenerujZmiane(rynek, trendyRynkow[nazwa]);
-            cena = Math.max(1, Number((otwarcie * (1 + zmiana)).toFixed(2)));
-
-            daneRynkow[nazwa].push({
-                x: teraz - i * 3000,
-                o: otwarcie,
-                h: Math.max(otwarcie, cena) * 1.01,
-                l: Math.min(otwarcie, cena) * 0.99,
-                c: cena
-            });
-        }
-    });
 
     const kanwa = document.getElementById('gieldaCanvas');
     if (!kanwa) return;
@@ -471,7 +403,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     function aktualnaCena() {
         const dane = daneRynkow[aktualnyRynek];
-        return dane[dane.length - 1].c;
+        return dane.length > 0 ? dane[dane.length - 1].c : 0;
     }
 
     function aktualizujInterfejs() {
@@ -503,32 +435,38 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     });
 
-    setInterval(() => {
-        Object.entries(rynki).forEach(([nazwa, rynek]) => {
-            const dane = daneRynkow[nazwa];
-            const ostatnia = dane[dane.length - 1];
-            const otwarcie = ostatnia.c;
-            const zmiana = wygenerujZmiane(rynek, trendyRynkow[nazwa]);
-            const zamkniecie = Math.max(1, Number((otwarcie * (1 + zmiana)).toFixed(2)));
+    const strumienGieldy = new EventSource('api/gielda/events');
+    strumienGieldy.addEventListener('market', event => {
+        let notowania;
+        try {
+            notowania = JSON.parse(event.data);
+        } catch (error) {
+            console.error('Nie udało się odczytać notowań giełdowych.', error);
+            return;
+        }
 
-            dane.push({
-                x: ostatnia.x + 3000,
-                o: otwarcie,
-                h: Math.max(otwarcie, zamkniecie) * 1.01,
-                l: Math.min(otwarcie, zamkniecie) * 0.99,
-                c: zamkniecie
-            });
-            if (dane.length > 40) dane.shift();
+        Object.keys(rynki).forEach(nazwa => {
+            const swiece = notowania[nazwa];
+            if (Array.isArray(swiece) && swiece.length > 0) {
+                daneRynkow[nazwa] = swiece;
+            }
         });
-
         narysujGielde();
         aktualizujInterfejs();
-    }, 3000);
+    });
+    strumienGieldy.onerror = () => {
+        console.error('Utracono połączenie ze wspólnym rynkiem. Trwa ponawianie połączenia.');
+    };
 
     document.getElementById('action-buy')?.addEventListener('click', () => {
         const input = document.getElementById('wymiana-amount');
         const ilosc = Number.parseInt(input?.value ?? '1');
         if (!Number.isInteger(ilosc) || ilosc <= 0) return;
+
+        if (aktualnaCena() <= 0) {
+            pokazSnackbar('Notowania giełdowe są chwilowo niedostępne');
+            return;
+        }
 
         const koszt = ilosc * aktualnaCena() * mnoznikiWydarzen.zakup;
         if (!bank.odejmij(koszt)) {
@@ -551,6 +489,10 @@ document.addEventListener('DOMContentLoaded', () => {
         if (!Number.isInteger(ilosc) || ilosc <= 0) return;
 
         const aktywo = aktywa[aktualnyRynek];
+        if (aktualnaCena() <= 0) {
+            pokazSnackbar('Notowania giełdowe są chwilowo niedostępne');
+            return;
+        }
         if (aktywo.ilosc < ilosc) {
             pokazSnackbar('Nie masz wystarczająco aktywów');
             return;
