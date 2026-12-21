@@ -5,17 +5,21 @@ import { pokazSnackbar } from './popupy/snackbar-popup.js';
 import { pobierzSymbolWaluty, pobierzWalute, przewalutowanie } from './waluta.js';
 
 document.addEventListener('DOMContentLoaded', () => {
-    let aktualnyRynek = 'KRYPTO';
+    let aktualnyRynek = 'BTC';
     const aktywa = {
-        KRYPTO: { ilosc: 0, sredniaCena: 0 },
-        ZLOTO: { ilosc: 0, sredniaCena: 0 },
-        KGHM: { ilosc: 0, sredniaCena: 0 }
+        BTC: { ilosc: 0, sredniaCena: 0 },
+        ETH: { ilosc: 0, sredniaCena: 0 },
+        LTC: { ilosc: 0, sredniaCena: 0 },
+        XAU: { ilosc: 0, sredniaCena: 0 },
+        XAG: { ilosc: 0, sredniaCena: 0 }
     };
 
     const rynki = {
-        KRYPTO: { etykieta: 'KRYPTO' },
-        ZLOTO: { etykieta: 'ZŁOTO' },
-        KGHM: { etykieta: 'KGHM' }
+        BTC: { etykieta: 'BTC' },
+        ETH: { etykieta: 'ETH' },
+        LTC: { etykieta: 'LTC' },
+        XAU: { etykieta: 'XAU' },
+        XAG: { etykieta: 'XAG' }
     };
 
     const daneRynkow = Object.fromEntries(
@@ -425,11 +429,14 @@ document.addEventListener('DOMContentLoaded', () => {
         aktualizujInterfejs();
     });
 
-    document.querySelectorAll('.zakladka-przyciskow').forEach(zakladka => {
-        zakladka.addEventListener('click', () => {
-            document.querySelector('.zakladka-przyciskow.active')?.classList.remove('active');
-            zakladka.classList.add('active');
-            aktualnyRynek = zakladka.dataset.market;
+    document.querySelectorAll('#przyciski-wyboru-gieldy [data-market]').forEach(przycisk => {
+        przycisk.addEventListener('click', () => {
+            document.querySelectorAll('#przyciski-wyboru-gieldy [data-market]').forEach(zakladka => {
+                const aktywna = zakladka === przycisk;
+                zakladka.classList.toggle('active', aktywna);
+                zakladka.setAttribute('aria-selected', String(aktywna));
+            });
+            aktualnyRynek = przycisk.dataset.market;
             narysujGielde();
             aktualizujInterfejs();
         });

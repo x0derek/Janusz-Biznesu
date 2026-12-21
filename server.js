@@ -8,7 +8,7 @@ const PLIK_DANYCH = process.env.GIELDA_DATA_FILE
     || path.join(__dirname, 'data', 'gielda.json');
 
 const RYNKI = {
-    KRYPTO: {
+    BTC: {
         cena: 10,
         zmiennosc: 0.035,
         silaTrendu: 0.004,
@@ -16,21 +16,37 @@ const RYNKI = {
         spadekSzoku: [0.14, 0.28],
         wzrostSzoku: [0.18, 0.38]
     },
-    ZLOTO: {
-        cena: 250,
-        zmiennosc: 0.014,
-        silaTrendu: 0.001,
-        szansaSzoku: 0.0015,
-        spadekSzoku: [0.08, 0.15],
-        wzrostSzoku: [0.08, 0.18]
+    ETH: {
+        cena: 8,
+        zmiennosc: 0.035,
+        silaTrendu: 0.004,
+        szansaSzoku: 0.0025,
+        spadekSzoku: [0.14, 0.28],
+        wzrostSzoku: [0.18, 0.38]
     },
-    KGHM: {
-        cena: 50,
-        zmiennosc: 0.022,
-        silaTrendu: 0.0022,
-        szansaSzoku: 0.002,
-        spadekSzoku: [0.1, 0.2],
-        wzrostSzoku: [0.12, 0.25]
+    LTC: {
+        cena: 5,
+        zmiennosc: 0.035,
+        silaTrendu: 0.004,
+        szansaSzoku: 0.0025,
+        spadekSzoku: [0.14, 0.28],
+        wzrostSzoku: [0.18, 0.38]
+    },
+    XAU: {
+        cena: 4,
+        zmiennosc: 0.035,
+        silaTrendu: 0.004,
+        szansaSzoku: 0.0025,
+        spadekSzoku: [0.14, 0.28],
+        wzrostSzoku: [0.18, 0.38]
+    },
+    XAG: {
+        cena: 2,
+        zmiennosc: 0.035,
+        silaTrendu: 0.004,
+        szansaSzoku: 0.0025,
+        spadekSzoku: [0.14, 0.28],
+        wzrostSzoku: [0.18, 0.38]
     }
 };
 
@@ -109,7 +125,19 @@ function sprawdzStan(stan) {
 
 function wczytajStan() {
     try {
-        return sprawdzStan(JSON.parse(fs.readFileSync(PLIK_DANYCH, 'utf8')));
+        const zapis = JSON.parse(fs.readFileSync(PLIK_DANYCH, 'utf8'));
+        if (zapis?.rynki?.KRYPTO && zapis.rynki.ZLOTO && zapis.rynki.KGHM) {
+            console.warn('Zapis giełdy używa starego formatu; inicjalizuję nowe rynki.');
+            return utworzSwiecePoczatkowe();
+        }
+        if (zapis?.rynki?.BTC && zapis.rynki.ETH && zapis.rynki.LTC
+            && !zapis.rynki.XAU && !zapis.rynki.XAG) {
+            const noweRynki = utworzSwiecePoczatkowe().rynki;
+            zapis.rynki.XAU = noweRynki.XAU;
+            zapis.rynki.XAG = noweRynki.XAG;
+            console.warn('Dodano rynki XAU i XAG do zapisu giełdy.');
+        }
+        return sprawdzStan(zapis);
     } catch (error) {
         if (error.code === 'ENOENT') return utworzSwiecePoczatkowe();
         throw error;
