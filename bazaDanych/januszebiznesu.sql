@@ -32,7 +32,8 @@ CREATE TABLE `ranking` (
 CREATE TABLE `uzytkownicy` (
   `nazwa` varchar(50) NOT NULL,
   `email` varchar(50) DEFAULT NULL,
-  `haslo` text DEFAULT NULL
+  `haslo` text DEFAULT NULL,
+  `zdjecie_profilowe` varchar(100) NOT NULL DEFAULT 'w-man-brown.svg'
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_general_ci;
 
 -- --------------------------------------------------------

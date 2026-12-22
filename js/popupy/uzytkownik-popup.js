@@ -11,6 +11,7 @@ import { pokazPotwierdzenie } from './porwierdzenie.js';
     const przyciskZmianyZdjecia = document.getElementById('zdjecie-profilowe-zmien');
     const popupWyboruZdjecia = document.getElementById('zdjecie-profilowe-popup');
     const przyciskZamknieciaWyboruZdjecia = document.getElementById('zdjecie-profilowe-zamknij');
+    const zdjecieGracza = document.querySelector('.uzytkownik > img');
     const inputNazwy = document.getElementById('ustaw-pracownik-nazwa');
     const nazwaGracza = document.querySelector('.uzytkownik-nazwa');
 
@@ -48,6 +49,29 @@ import { pokazPotwierdzenie } from './porwierdzenie.js';
             przyciskZamknieciaWyboruZdjecia.focus();
         });
         przyciskZamknieciaWyboruZdjecia.addEventListener('click', zamknijWyborZdjecia);
+        popupWyboruZdjecia.querySelectorAll('.przycisk-zdjecia').forEach(przycisk => {
+            przycisk.addEventListener('click', async () => {
+                const obrazek = przycisk.querySelector('img');
+                const plik = obrazek?.getAttribute('src')?.split('/').pop();
+                if (!plik || !zdjecieGracza) return;
+
+                const sciezka = `obrazy/pracownicy/${plik}`;
+                zdjecieGracza.src = sciezka;
+                localStorage.setItem('JanuszBiznesu-ZdjecieProfilowe', plik);
+                zamknijWyborZdjecia();
+
+                try {
+                    const odpowiedz = await fetch('php/zmien-zdjecie-profilowe.php', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+                        body: new URLSearchParams({ zdjecie_profilowe: plik }),
+                    });
+                    if (!odpowiedz.ok) throw new Error('Nie udało się zapisać zdjęcia na koncie.');
+                } catch {
+                    pokazSnackbar('Zdjęcie zmieniono lokalnie, ale nie udało się zapisać go na koncie.');
+                }
+            });
+        });
         popupWyboruZdjecia.addEventListener('click', event => {
             if (event.target === popupWyboruZdjecia) zamknijWyborZdjecia();
         });
