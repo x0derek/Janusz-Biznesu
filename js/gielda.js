@@ -5,16 +5,20 @@ import { pokazSnackbar } from './popupy/snackbar-popup.js';
 import { pobierzSymbolWaluty, pobierzWalute, przewalutowanie } from './waluta.js';
 
 document.addEventListener('DOMContentLoaded', () => {
-    let aktualnyRynek = 'KRYPTO';
+    let aktualnyRynek = 'XAG';
     const aktywa = {
+        XAG: { ilosc: 0, sredniaCena: 0 },
+        XAU: { ilosc: 0, sredniaCena: 0 },
         KRYPTO: { ilosc: 0, sredniaCena: 0 },
         ZLOTO: { ilosc: 0, sredniaCena: 0 },
         KGHM: { ilosc: 0, sredniaCena: 0 }
     };
 
     const rynki = {
+        XAG: { etykieta: 'XAG' },
+        XAU: { etykieta: 'XAU' },
         KRYPTO: { etykieta: 'KRYPTO' },
-        ZLOTO: { etykieta: 'ZŁOTO' },
+        ZLOTO: { etykieta: 'ETH' },
         KGHM: { etykieta: 'KGHM' }
     };
 
@@ -425,11 +429,11 @@ document.addEventListener('DOMContentLoaded', () => {
         aktualizujInterfejs();
     });
 
-    document.querySelectorAll('.zakladka-przyciskow').forEach(zakladka => {
-        zakladka.addEventListener('click', () => {
-            document.querySelector('.zakladka-przyciskow.active')?.classList.remove('active');
-            zakladka.classList.add('active');
-            aktualnyRynek = zakladka.dataset.market;
+    document.querySelectorAll('.przycisk-wyboru-gieldy[data-market]').forEach(przycisk => {
+        przycisk.addEventListener('click', () => {
+            document.querySelector('.przycisk-wyboru-gieldy.active')?.classList.remove('active');
+            przycisk.classList.add('active');
+            aktualnyRynek = przycisk.dataset.market;
             narysujGielde();
             aktualizujInterfejs();
         });
