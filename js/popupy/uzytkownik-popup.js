@@ -1,13 +1,16 @@
 import { utworzPopup } from './popup.js';
 import { podepnijWyborMotywu } from '../motyw.js';
 import { pokazSnackbar } from './snackbar-popup.js';
-import { pokazSuccessbar, pokazSuccessbarPoOdswiezeniu } from './successbar-popup.js';
+import { pokazSuccessbarPoOdswiezeniu } from './successbar-popup.js';
 import { pobierzWalute, ustawWalute } from '../waluta.js';
 import { pokazPotwierdzenie } from './porwierdzenie.js';
 
 (() => {
     const popup = document.getElementById('uzytkownik-popup');
     const przyciskUstawien = document.querySelector('.uzytkownik-ustawienia');
+    const przyciskZmianyZdjecia = document.getElementById('zdjecie-profilowe-zmien');
+    const popupWyboruZdjecia = document.getElementById('zdjecie-profilowe-popup');
+    const przyciskZamknieciaWyboruZdjecia = document.getElementById('zdjecie-profilowe-zamknij');
     const inputNazwy = document.getElementById('ustaw-pracownik-nazwa');
     const nazwaGracza = document.querySelector('.uzytkownik-nazwa');
 
@@ -29,6 +32,32 @@ import { pokazPotwierdzenie } from './porwierdzenie.js';
         zamknij: [document.getElementById('uzytkownik-wyjdz')],
         otwarteFocus: inputNazwy,
     });
+
+    if (przyciskZmianyZdjecia && popupWyboruZdjecia && przyciskZamknieciaWyboruZdjecia) {
+        function zamknijWyborZdjecia() {
+            popup.style.display = 'flex'
+            popupWyboruZdjecia.style.display = 'none';
+            popupWyboruZdjecia.setAttribute('aria-hidden', 'true');
+            przyciskZmianyZdjecia.focus();
+        }
+
+        przyciskZmianyZdjecia.addEventListener('click', () => {
+            popup.style.display = 'none'
+            popupWyboruZdjecia.style.display = 'flex';
+            popupWyboruZdjecia.setAttribute('aria-hidden', 'false');
+            przyciskZamknieciaWyboruZdjecia.focus();
+        });
+        przyciskZamknieciaWyboruZdjecia.addEventListener('click', zamknijWyborZdjecia);
+        popupWyboruZdjecia.addEventListener('click', event => {
+            if (event.target === popupWyboruZdjecia) zamknijWyborZdjecia();
+        });
+        document.addEventListener('keydown', event => {
+            if (event.key === 'Escape' && popupWyboruZdjecia.getAttribute('aria-hidden') === 'false') {
+                event.stopImmediatePropagation();
+                zamknijWyborZdjecia();
+            }
+        }, true);
+    }
 
     if (inputNazwy && nazwaGracza) {
         inputNazwy.value = localStorage.getItem('JanuszBiznesu-Nazwa')
