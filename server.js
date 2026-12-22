@@ -34,21 +34,37 @@ const RYNKI = {
         spadekSzoku: [0.14, 0.28],
         wzrostSzoku: [0.18, 0.38]
     },
-    ZLOTO: {
-        cena: 250,
-        zmiennosc: 0.014,
-        silaTrendu: 0.001,
-        szansaSzoku: 0.0015,
-        spadekSzoku: [0.08, 0.15],
-        wzrostSzoku: [0.08, 0.18]
+    ETH: {
+        cena: 8,
+        zmiennosc: 0.035,
+        silaTrendu: 0.004,
+        szansaSzoku: 0.0025,
+        spadekSzoku: [0.14, 0.28],
+        wzrostSzoku: [0.18, 0.38]
     },
-    KGHM: {
-        cena: 50,
-        zmiennosc: 0.022,
-        silaTrendu: 0.0022,
-        szansaSzoku: 0.002,
-        spadekSzoku: [0.1, 0.2],
-        wzrostSzoku: [0.12, 0.25]
+    LTC: {
+        cena: 5,
+        zmiennosc: 0.035,
+        silaTrendu: 0.004,
+        szansaSzoku: 0.0025,
+        spadekSzoku: [0.14, 0.28],
+        wzrostSzoku: [0.18, 0.38]
+    },
+    XAU: {
+        cena: 4,
+        zmiennosc: 0.035,
+        silaTrendu: 0.004,
+        szansaSzoku: 0.0025,
+        spadekSzoku: [0.14, 0.28],
+        wzrostSzoku: [0.18, 0.38]
+    },
+    XAG: {
+        cena: 2,
+        zmiennosc: 0.035,
+        silaTrendu: 0.004,
+        szansaSzoku: 0.0025,
+        spadekSzoku: [0.14, 0.28],
+        wzrostSzoku: [0.18, 0.38]
     }
 };
 
