@@ -410,6 +410,18 @@ document.addEventListener('DOMContentLoaded', () => {
         return dane.length > 0 ? dane[dane.length - 1].c : 0;
     }
 
+    function zaokraglijIlosc(ilosc) {
+        return Math.round((ilosc + Number.EPSILON) * 10) / 10;
+    }
+
+    function pobierzIloscTransakcji() {
+        const wartosc = Number(document.getElementById('wymiana-amount')?.value);
+        if (!Number.isFinite(wartosc) || wartosc < 0.1) return null;
+
+        const ilosc = zaokraglijIlosc(wartosc);
+        return Math.abs(wartosc - ilosc) < 0.000001 ? ilosc : null;
+    }
+
     function aktualizujInterfejs() {
         const cena = document.getElementById('user-price');
         const ilosc = document.getElementById('user-has');
@@ -421,12 +433,22 @@ document.addEventListener('DOMContentLoaded', () => {
             });
         }
         if (waluta) waluta.textContent = pobierzSymbolWaluty(pobierzWalute(), false);
-        if (ilosc) ilosc.textContent = aktywa[aktualnyRynek].ilosc;
+        if (ilosc) ilosc.textContent = zaokraglijIlosc(aktywa[aktualnyRynek].ilosc).toFixed(1);
     }
 
     window.addEventListener('waluta-zmieniona', () => {
         narysujGielde();
         aktualizujInterfejs();
+    });
+
+    const inputIlosci = document.getElementById('wymiana-amount');
+    document.querySelectorAll('.wymiana-krok').forEach(przycisk => {
+        przycisk.addEventListener('click', () => {
+            const aktualnaIlosc = Number(inputIlosci?.value);
+            const zmiana = Number(przycisk.dataset.amount);
+            const nowaIlosc = Math.max(0.1, zaokraglijIlosc(aktualnaIlosc + zmiana));
+            if (inputIlosci) inputIlosci.value = nowaIlosc.toFixed(1);
+        });
     });
 
     document.querySelectorAll('.przycisk-wyboru-gieldy[data-market]').forEach(przycisk => {
@@ -463,9 +485,8 @@ document.addEventListener('DOMContentLoaded', () => {
     };
 
     document.getElementById('action-buy')?.addEventListener('click', () => {
-        const input = document.getElementById('wymiana-amount');
-        const ilosc = Number.parseInt(input?.value ?? '1');
-        if (!Number.isInteger(ilosc) || ilosc <= 0) return;
+        const ilosc = pobierzIloscTransakcji();
+        if (ilosc === null) return;
 
         if (aktualnaCena() <= 0) {
             pokazSnackbar('Notowania giełdowe są chwilowo niedostępne');
@@ -479,7 +500,7 @@ document.addEventListener('DOMContentLoaded', () => {
         }
 
         const aktywo = aktywa[aktualnyRynek];
-        const nowaIlosc = aktywo.ilosc + ilosc;
+        const nowaIlosc = zaokraglijIlosc(aktywo.ilosc + ilosc);
         aktywo.sredniaCena =
             (aktywo.ilosc * aktywo.sredniaCena + koszt) / nowaIlosc;
         aktywo.ilosc = nowaIlosc;
@@ -488,22 +509,21 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 
     document.getElementById('action-sell')?.addEventListener('click', () => {
-        const input = document.getElementById('wymiana-amount');
-        const ilosc = Number.parseInt(input?.value ?? '1');
-        if (!Number.isInteger(ilosc) || ilosc <= 0) return;
+        const ilosc = pobierzIloscTransakcji();
+        if (ilosc === null) return;
 
         const aktywo = aktywa[aktualnyRynek];
         if (aktualnaCena() <= 0) {
             pokazSnackbar('Notowania giełdowe są chwilowo niedostępne');
             return;
         }
-        if (aktywo.ilosc < ilosc) {
+        if (aktywo.ilosc + 0.000001 < ilosc) {
             pokazSnackbar('Nie masz wystarczająco aktywów');
             return;
         }
 
         bank.dodaj(ilosc * aktualnaCena() * mnoznikiWydarzen.sprzedaz);
-        aktywo.ilosc -= ilosc;
+        aktywo.ilosc = zaokraglijIlosc(aktywo.ilosc - ilosc);
         if (aktywo.ilosc === 0) aktywo.sredniaCena = 0;
         aktualizujInterfejs();
     });
