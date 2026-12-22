@@ -5,6 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport"
         content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <link rel="icon" type="image/svg+xml" href="obrazy/pracownicy/w-man-brown.svg">
     <link rel="stylesheet" href="css/style.css">
     <link id="kolory-motywu" rel="stylesheet" href="css/colors/default.css">
     <script src="js/motyw-startowy.js"></script>
@@ -106,28 +107,19 @@
 
             <!-- gielda -->
             <div class="grid-item gielda">
-                <div id="przyciski-wyboru-gieldy">
-                    <button class="przycisk-wyboru-gieldy">BTC</button>
-                    <button class="przycisk-wyboru-gieldy">ETH</button>
-                    <button class="przycisk-wyboru-gieldy">LTC</button>
-                    <button class="przycisk-wyboru-gieldy">BNB</button>
-                    <button class="przycisk-wyboru-gieldy">XRP</button>
-                    <button class="przycisk-wyboru-gieldy">SOL</button>
-                    <button class="przycisk-wyboru-gieldy">TRX</button>
-                    <button class="przycisk-wyboru-gieldy">ZEC</button>
-                    <button class="przycisk-wyboru-gieldy">HYPE</button>
-                    <button class="przycisk-wyboru-gieldy">LEO</button>
-                    <button class="przycisk-wyboru-gieldy">DOGE</button>
-                    <button class="przycisk-wyboru-gieldy">LINK</button>
+                <div id="przyciski-wyboru-gieldy" role="tablist" aria-label="Wybór aktywa giełdowego">
+                    <button class="przycisk-wyboru-gieldy active" type="button" role="tab"
+                        data-market="BTC" aria-selected="true">BTC</button>
+                    <button class="przycisk-wyboru-gieldy" type="button" role="tab"
+                        data-market="ETH" aria-selected="false">ETH</button>
+                    <button class="przycisk-wyboru-gieldy" type="button" role="tab"
+                        data-market="LTC" aria-selected="false">LTC</button>
+                    <button class="przycisk-wyboru-gieldy" type="button" role="tab"
+                        data-market="XAU" aria-selected="false" title="Złoto">XAU</button>
+                    <button class="przycisk-wyboru-gieldy" type="button" role="tab"
+                        data-market="XAG" aria-selected="false" title="Srebro">XAG</button>
                 </div>
                 <div class="gielda-naglowek">
-                    <div class="gielda-zakladki-wrapper">
-                        <div class="gielda-zakladki">
-                            <button class="zakladka-przyciskow active" data-market="KRYPTO">Kryptowaluty</button>
-                            <button class="zakladka-przyciskow" data-market="ZLOTO">Surowce</button>
-                            <button class="zakladka-przyciskow" data-market="KGHM">Akcje</button>
-                        </div>
-                    </div>
                     <div class="gielda-cena"><span id="user-price">0.00</span> <span id="gielda-waluta">PLN</span></div>
                 </div>
 
