@@ -59,7 +59,8 @@
 }
 
 .wymiana-input {
-    width: clamp(90px, min(22vw, 11.5vh), 140px);
+    width: clamp(42px, 7vw, 58px);
+    flex: 0 0 clamp(42px, 7vw, 58px);
     background: var(--input-bg);
     border: 1px solid var(--input-border);
     border-radius: 6px;
@@ -75,6 +76,23 @@
 
 .wymiana-input:focus {
     border-color: var(--input-focus);
+}
+
+.wymiana-krok {
+    appearance: none;
+    flex: 0 0 auto;
+    border: 1px solid var(--input-border);
+    border-radius: 6px;
+    background: var(--input-bg);
+    color: var(--biały);
+    cursor: pointer;
+    font-size: clamp(0.65rem, min(2.5vw, 1.2vh), 0.85rem);
+    font-weight: 700;
+    padding: 5px 6px;
+}
+
+.wymiana-krok:active {
+    transform: scale(0.95);
 }
 
 .wymiana-input::-webkit-inner-spin-button,
@@ -226,10 +244,15 @@
     }
 
     .wymiana-input {
-        flex: 1 1 0;
-        min-width: 0;
-        width: auto;
-        padding: 4px;
+        flex: 0 0 42px;
+        min-width: 42px;
+        width: 42px;
+        padding: 4px 2px;
+    }
+
+    .wymiana-krok {
+        padding: 4px 5px;
+        font-size: 0.65rem;
     }
 
     .wymiana-przycisk {

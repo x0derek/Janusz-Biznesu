@@ -4,11 +4,29 @@ const path = require('path');
 
 const KROK_MS = 3000;
 const LIMIT_SWIEC = 40;
+const MAKSYMALNA_CENA_SREBRA = 100;
+const MAKSYMALNA_CENA_ZLOTA = 1000;
 const PLIK_DANYCH = process.env.GIELDA_DATA_FILE
     || path.join(__dirname, 'data', 'gielda.json');
 
 const RYNKI = {
-    BTC: {
+    XAG: {
+        cena: 50,
+        zmiennosc: 0.014,
+        silaTrendu: 0.001,
+        szansaSzoku: 0.0015,
+        spadekSzoku: [0.08, 0.15],
+        wzrostSzoku: [0.08, 0.18]
+    },
+    XAU: {
+        cena: 250,
+        zmiennosc: 0.014,
+        silaTrendu: 0.001,
+        szansaSzoku: 0.0015,
+        spadekSzoku: [0.08, 0.15],
+        wzrostSzoku: [0.08, 0.18]
+    },
+    KRYPTO: {
         cena: 10,
         zmiennosc: 0.035,
         silaTrendu: 0.004,
@@ -72,6 +90,16 @@ function wygenerujZmiane(rynek, trend) {
     return zmiana;
 }
 
+function ograniczCeneAktywa(nazwa, cena) {
+    if (nazwa === 'XAG') {
+        return Math.min(MAKSYMALNA_CENA_SREBRA, Math.max(1, cena));
+    }
+    if (nazwa === 'XAU') {
+        return Math.min(MAKSYMALNA_CENA_ZLOTA, Math.max(1, cena));
+    }
+    return cena;
+}
+
 function utworzSwiecePoczatkowe() {
     const teraz = Date.now();
     const rynki = {};
@@ -83,14 +111,14 @@ function utworzSwiecePoczatkowe() {
 
         for (let i = 25; i >= 0; i--) {
             const otwarcie = cena;
-            cena = Math.max(1, Number(
-                (otwarcie * (1 + wygenerujZmiane(rynek, trend))).toFixed(2)
-            ));
+            cena = Number(ograniczCeneAktywa(nazwa,
+                Math.max(1, otwarcie * (1 + wygenerujZmiane(rynek, trend)))
+            ).toFixed(2));
             swiece.push({
                 x: teraz - i * KROK_MS,
                 o: otwarcie,
-                h: Math.max(otwarcie, cena) * 1.01,
-                l: Math.min(otwarcie, cena) * 0.99,
+                h: ograniczCeneAktywa(nazwa, Math.max(otwarcie, cena) * 1.01),
+                l: ograniczCeneAktywa(nazwa, Math.min(otwarcie, cena) * 0.99),
                 c: cena
             });
         }
@@ -118,6 +146,12 @@ function sprawdzStan(stan) {
                 || !['x', 'o', 'h', 'l', 'c'].every(pole => Number.isFinite(swieca[pole])))) {
             throw new Error(`Zapis giełdy dla rynku ${nazwa} jest nieprawidłowy.`);
         }
+
+        rynek.swiece.forEach(swieca => {
+            ['o', 'h', 'l', 'c'].forEach(pole => {
+                swieca[pole] = ograniczCeneAktywa(nazwa, swieca[pole]);
+            });
+        });
     });
 
     return stan;
@@ -125,19 +159,13 @@ function sprawdzStan(stan) {
 
 function wczytajStan() {
     try {
-        const zapis = JSON.parse(fs.readFileSync(PLIK_DANYCH, 'utf8'));
-        if (zapis?.rynki?.KRYPTO && zapis.rynki.ZLOTO && zapis.rynki.KGHM) {
-            console.warn('Zapis giełdy używa starego formatu; inicjalizuję nowe rynki.');
-            return utworzSwiecePoczatkowe();
-        }
-        if (zapis?.rynki?.BTC && zapis.rynki.ETH && zapis.rynki.LTC
-            && !zapis.rynki.XAU && !zapis.rynki.XAG) {
-            const noweRynki = utworzSwiecePoczatkowe().rynki;
-            zapis.rynki.XAU = noweRynki.XAU;
-            zapis.rynki.XAG = noweRynki.XAG;
-            console.warn('Dodano rynki XAU i XAG do zapisu giełdy.');
-        }
-        return sprawdzStan(zapis);
+        const stan = JSON.parse(fs.readFileSync(PLIK_DANYCH, 'utf8'));
+        const stanPoczatkowy = utworzSwiecePoczatkowe();
+        stan.rynki ||= {};
+        Object.entries(stanPoczatkowy.rynki).forEach(([nazwa, rynek]) => {
+            stan.rynki[nazwa] ||= rynek;
+        });
+        return sprawdzStan(stan);
     } catch (error) {
         if (error.code === 'ENOENT') return utworzSwiecePoczatkowe();
         throw error;
@@ -170,15 +198,15 @@ function aktualizujRynki() {
         const rynek = stan.rynki[nazwa];
         const ostatnia = rynek.swiece[rynek.swiece.length - 1];
         const otwarcie = ostatnia.c;
-        const zamkniecie = Math.max(1, Number(
-            (otwarcie * (1 + wygenerujZmiane(parametry, rynek.trend))).toFixed(2)
-        ));
+        const zamkniecie = Number(ograniczCeneAktywa(nazwa,
+            Math.max(1, otwarcie * (1 + wygenerujZmiane(parametry, rynek.trend)))
+        ).toFixed(2));
 
         rynek.swiece.push({
             x: teraz,
             o: otwarcie,
-            h: Math.max(otwarcie, zamkniecie) * 1.01,
-            l: Math.min(otwarcie, zamkniecie) * 0.99,
+            h: ograniczCeneAktywa(nazwa, Math.max(otwarcie, zamkniecie) * 1.01),
+            l: ograniczCeneAktywa(nazwa, Math.min(otwarcie, zamkniecie) * 0.99),
             c: zamkniecie
         });
         if (rynek.swiece.length > LIMIT_SWIEC) rynek.swiece.shift();
