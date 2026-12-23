@@ -3,25 +3,28 @@ import { formatujWalute } from './waluta.js';
 
 const KLUCZ_MIESZKAN = 'Mieszkania';
 const OBRAZ_PRODUKTU = 'obrazy/pieniadze/prop-stack.svg';
+const KURCZAK = 'obrazy/produkty/kurczak.svg'
+const MASLO = 'obrazy/produkty/maslo.svg'
+const CHLEB = 'obrazy/produkty/chleb.svg'
 const MNOZNIK_DOCHODU = 0.1;
 const kategorie = {
     mieszkania: [
-        { id: 'kawalerka', nazwa: 'Kawalerka', koszt: 1000, dochod: 10, poziom: 0 },
-        { id: 'mieszkanie', nazwa: 'Mieszkanie', koszt: 5000, dochod: 75, poziom: 0 },
-        { id: 'dom', nazwa: 'Dom', koszt: 25000, dochod: 450, poziom: 0 },
-        { id: 'willa', nazwa: 'Willa', koszt: 125000, dochod: 3000, poziom: 0 }
+        { id: 'kawalerka', nazwa: 'Kawalerka', koszt: 1000, dochod: 10, poziom: 0, obraz: OBRAZ_PRODUKTU },
+        { id: 'mieszkanie', nazwa: 'Mieszkanie', koszt: 5000, dochod: 75, poziom: 0, obraz: OBRAZ_PRODUKTU },
+        { id: 'dom', nazwa: 'Dom', koszt: 25000, dochod: 450, poziom: 0, obraz: OBRAZ_PRODUKTU },
+        { id: 'willa', nazwa: 'Willa', koszt: 125000, dochod: 3000, poziom: 0, obraz: OBRAZ_PRODUKTU }
     ],
     spozywcze: [
-        { id: 'jablka', nazwa: 'Jabłka', koszt: 10, dochod: 0.1, poziom: 0 },
-        { id: 'maslo', nazwa: 'Masło', koszt: 25, dochod: 0.2, poziom: 0 },
-        { id: 'chleb', nazwa: 'Chleb', koszt: 50, dochod: 0.5, poziom: 0 },
-        { id: 'koszyk-produktow', nazwa: 'Koszyk produktów', koszt: 150, dochod: 2, poziom: 0 }
+        { id: 'kurczak', nazwa: 'Kurczak', koszt: 10, dochod: 0.1, poziom: 0, obraz: KURCZAK },
+        { id: 'maslo', nazwa: 'Masło', koszt: 25, dochod: 0.2, poziom: 0, obraz: MASLO },
+        { id: 'chleb', nazwa: 'Chleb', koszt: 50, dochod: 0.5, poziom: 0, obraz: CHLEB },
+        { id: 'koszyk-produktow', nazwa: 'Koszyk produktów', koszt: 150, dochod: 2, poziom: 0, obraz: OBRAZ_PRODUKTU }
     ],
     elektronika: [
-        { id: 'komputer-uzywany', nazwa: 'Używany komputer', koszt: 500, dochod: 5, poziom: 0 },
-        { id: 'laptop', nazwa: 'Laptop', koszt: 3000, dochod: 40, poziom: 0 },
-        { id: 'komputer-gamingowy', nazwa: 'Komputer gamingowy', koszt: 15000, dochod: 300, poziom: 0 },
-        { id: 'serwerownia', nazwa: 'Serwerownia', koszt: 100000, dochod: 2500, poziom: 0 }
+        { id: 'komputer-uzywany', nazwa: 'Używany komputer', koszt: 500, dochod: 5, poziom: 0, obraz: OBRAZ_PRODUKTU },
+        { id: 'laptop', nazwa: 'Laptop', koszt: 3000, dochod: 40, poziom: 0, obraz: OBRAZ_PRODUKTU },
+        { id: 'komputer-gamingowy', nazwa: 'Komputer gamingowy', koszt: 15000, dochod: 300, poziom: 0, obraz: OBRAZ_PRODUKTU },
+        { id: 'serwerownia', nazwa: 'Serwerownia', koszt: 100000, dochod: 2500, poziom: 0, obraz: OBRAZ_PRODUKTU }
     ]
 };
 
@@ -85,7 +88,7 @@ function renderujProdukty() {
 
         return `
     <div class="mieszkanie">
-        <img src="${OBRAZ_PRODUKTU}" alt="">
+        <img src="${produkt.obraz}" alt="">
         <div class="mieszkanie-info">
             <div class="mieszkanie-nazwa">${produkt.nazwa}</div>
             <div class="mieszkanie-poziom">${opisPoziomu}</div>

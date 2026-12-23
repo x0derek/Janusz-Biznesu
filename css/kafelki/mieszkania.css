@@ -92,13 +92,12 @@
 }
 
 .mieszkanie img {
-    width: clamp(40px, min(6vw, 6vh), 60px);
-    height: clamp(40px, min(6vw, 6vh), 60px);
+    width: clamp(60px, min(7vw, 7vh), 70px);
+    height: clamp(60px, min(7vw, 7vh), 70px);
     aspect-ratio: 1 / 1;
     flex-shrink: 0;
     border-radius: 10px;
     object-fit: contain;
-    border: 2px solid var(--zdjecie-border);
     -webkit-user-drag: none;
 }
 
