@@ -22,15 +22,22 @@ export function zastosujZapisanyMotyw() {
 }
 
 export function podepnijWyborMotywu(wybor) {
-    if (!(wybor instanceof HTMLSelectElement)) return;
+    if (!(wybor instanceof HTMLElement)) return;
 
-    const motyw = pobierzMotyw(localStorage.getItem(KLUCZ_MOTYWU));
-    wybor.value = motyw;
-    zastosujMotyw(motyw);
+    const nazwa = document.getElementById('nazwa-koloru');
+    const kolka = wybor.querySelectorAll('input[name="motyw"]');
+    const zapisany = pobierzMotyw(localStorage.getItem(KLUCZ_MOTYWU));
 
-    wybor.addEventListener('change', () => {
-        const nowyMotyw = pobierzMotyw(wybor.value);
+    kolka.forEach((kolko) => {
+        kolko.checked = kolko.value === zapisany;
+        if (kolko.checked && nazwa) nazwa.textContent = kolko.title;
+    });
+    zastosujMotyw(zapisany);
+
+    wybor.addEventListener('change', (e) => {
+        const nowyMotyw = pobierzMotyw(e.target.value);
         localStorage.setItem(KLUCZ_MOTYWU, nowyMotyw);
         zastosujMotyw(nowyMotyw);
+        if (nazwa) nazwa.textContent = e.target.title;
     });
 }
