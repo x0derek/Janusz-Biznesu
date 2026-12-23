@@ -16,6 +16,22 @@ import { pokazPotwierdzenie } from './porwierdzenie.js';
     const nazwaGracza = document.querySelector('.uzytkownik-nazwa');
 
     if (!popup) return;
+    if (zdjecieGracza) {
+    const zapisane = localStorage.getItem('JanuszBiznesu-ZdjecieProfilowe');
+    if (zapisane) zdjecieGracza.src = `obrazy/pracownicy/${zapisane}`;
+
+    fetch('php/status.php', { cache: 'no-store' })
+        .then(odpowiedz => {
+            if (!odpowiedz.ok) throw new Error(`status.php: ${odpowiedz.status}`);
+            return odpowiedz.json();
+        })
+        .then(sesja => {
+            if (sesja.zalogowany) {
+                zdjecieGracza.src = `obrazy/pracownicy/${sesja.zdjecie_profilowe}`;
+            }
+        })
+        .catch(console.error);
+}
     podepnijWyborMotywu(document.getElementById('ustaw-motyw'));
 
     const wyborWaluty = document.getElementById('ustaw-waluta');
@@ -66,8 +82,11 @@ import { pokazPotwierdzenie } from './porwierdzenie.js';
                         headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
                         body: new URLSearchParams({ zdjecie_profilowe: plik }),
                     });
-                    if (!odpowiedz.ok) throw new Error('Nie udało się zapisać zdjęcia na koncie.');
-                } catch {
+                    const tekst = (await odpowiedz.text()).trim();
+                    console.log('Zapis zdjęcia:', odpowiedz.status, tekst);
+                    if (!odpowiedz.ok || tekst !== 'OK') throw new Error(tekst);
+                } catch (blad) {
+                    console.error(blad);
                     pokazSnackbar('Zdjęcie zmieniono lokalnie, ale nie udało się zapisać go na koncie.');
                 }
             });
