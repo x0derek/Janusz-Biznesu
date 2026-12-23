@@ -9,6 +9,11 @@
     gap: clamp(2px, 1.7vh, 10px);
     box-sizing: border-box;
     cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.balans:active {
+    transform: scale(0.98);
 }
 
 .stan-konta {

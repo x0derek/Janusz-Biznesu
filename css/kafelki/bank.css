@@ -17,7 +17,7 @@
     color: var(--biały);
     cursor: pointer;
     touch-action: manipulation;
-    transition: filter 0.2s ease, transform 0.1s ease;
+    transition: all 0.2s ease;
 }
 
 .bank:active {
