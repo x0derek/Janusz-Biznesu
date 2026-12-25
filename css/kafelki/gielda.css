@@ -18,11 +18,17 @@
     grid-row: 1;
     display: flex;
     align-items: center;
-    justify-content: flex-end;
+    flex-direction: column;
     gap: clamp(6px, 1.2vw, 12px);
     min-width: 0;
     padding-bottom: clamp(3px, 0.5vh, 5px);
     border-bottom: 1px solid var(--rozdzielacz);
+}
+#gora {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
 }
 
 .panel-kontrolny-marketu {
@@ -46,8 +52,8 @@
 
 .uzytkownik-gielda-info {
     display: flex;
-    align-items: center;
-    font-size: clamp(0.85rem, min(3.4vw, 1.9vh), 1.7rem);
+    width: 100%;
+    font-size: clamp(0.65rem, min(2.4vw, 1.2vh), 1.7rem);
     color: var(--info);
     white-space: nowrap;
 }
@@ -141,18 +147,10 @@
 }
 
 #przyciski-wyboru-gieldy{
-    padding: 6px;
-    grid-column: 1;
-    grid-row: 1 / -1;
     margin-top: calc(0px - clamp(4px, 0.8vh, 8px));
     margin-bottom: calc(0px - clamp(4px, 0.8vh, 8px));
     display: flex;
-    flex-direction: column;
     gap: 6px;
-    min-height: 0;
-    flex: 0 0 auto;
-    direction: rtl;
-    border-right: 1px solid var(--rozdzielacz);
     overflow-y: auto;
 }
 

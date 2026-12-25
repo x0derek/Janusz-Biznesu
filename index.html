@@ -107,27 +107,31 @@
 
             <!-- gielda -->
             <div class="grid-item gielda">
-                <div id="przyciski-wyboru-gieldy">
-                    <button class="przycisk-wyboru-gieldy active" data-market="XAG">XAG</button>
-                    <button class="przycisk-wyboru-gieldy" data-market="XAU">XAU</button>
-                    <button class="przycisk-wyboru-gieldy" data-market="KRYPTO">BTC</button>
-                    <button class="przycisk-wyboru-gieldy" data-market="ZLOTO">ETH</button>
-                    <button class="przycisk-wyboru-gieldy" data-market="KGHM">LTC</button>
-                </div>
-                <div class="gielda-naglowek">
-                    <div class="gielda-cena"><span id="user-price">0.00</span> <span id="gielda-waluta">PLN</span></div>
-                </div>
 
-                <div class="panel-kontrolny-marketu">
+                <div class="gielda-naglowek">
+                    <div id="gora">
+                        <div id="przyciski-wyboru-gieldy">
+                            <button class="przycisk-wyboru-gieldy active" data-market="XAG">XAG</button>
+                            <button class="przycisk-wyboru-gieldy" data-market="XAU">XAU</button>
+                            <button class="przycisk-wyboru-gieldy" data-market="KRYPTO">BTC</button>
+                            <button class="przycisk-wyboru-gieldy" data-market="ZLOTO">ETH</button>
+                            <button class="przycisk-wyboru-gieldy" data-market="KGHM">LTC</button>
+                        </div>
+                        <div class="gielda-cena"><span id="user-price">0.00</span> <span id="gielda-waluta">PLN</span>
+                        </div>
+                    </div>
                     <div class="uzytkownik-gielda-info">
                         <span>Posiadasz: <span id="user-has">0</span></span>
                     </div>
+                </div>
+
+                <div class="panel-kontrolny-marketu">
                     <div class="gielda-przyciski">
                         <button type="button" class="wymiana-krok" data-amount="-10">-10</button>
                         <button type="button" class="wymiana-krok" data-amount="-1">-1</button>
                         <button type="button" class="wymiana-krok" data-amount="-0.1">-0.1</button>
-                        <input type="text" id="wymiana-amount" value="1.0" readonly
-                            aria-label="Ilość aktywów" class="wymiana-input">
+                        <input type="text" id="wymiana-amount" value="1.0" readonly aria-label="Ilość aktywów"
+                            class="wymiana-input">
                         <button type="button" class="wymiana-krok" data-amount="0.1">+0.1</button>
                         <button type="button" class="wymiana-krok" data-amount="1">+1</button>
                         <button type="button" class="wymiana-krok" data-amount="10">+10</button>
@@ -144,16 +148,16 @@
             <!-- mieszkania -->
             <div class="grid-item mieszkania" id="mieszkania">
                 <div id="zakladki-mieszkania">
-                    <button class="zakladka-przyciski-mieszkania active" type="button"
-                        data-kategoria="spozywcze" aria-selected="true">
+                    <button class="zakladka-przyciski-mieszkania active" type="button" data-kategoria="spozywcze"
+                        aria-selected="true">
                         <span>Produkty spożywcze</span>
                     </button>
-                    <button class="zakladka-przyciski-mieszkania" type="button"
-                        data-kategoria="elektronika" aria-selected="false">
+                    <button class="zakladka-przyciski-mieszkania" type="button" data-kategoria="elektronika"
+                        aria-selected="false">
                         <span>Elektronika</span>
                     </button>
-                    <button class="zakladka-przyciski-mieszkania" type="button"
-                        data-kategoria="mieszkania" aria-selected="false">
+                    <button class="zakladka-przyciski-mieszkania" type="button" data-kategoria="mieszkania"
+                        aria-selected="false">
                         <span>Mieszkania</span>
                     </button>
                 </div>
