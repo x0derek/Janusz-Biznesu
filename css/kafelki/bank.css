@@ -367,3 +367,70 @@
         justify-content: center;
     }
 }
+
+@media (min-width: 701px) and (max-width: 1200px) {
+    .bank {
+        justify-content: space-between;
+        gap: clamp(8px, 1.4vh, 14px);
+        padding: clamp(12px, 1.8vh, 18px) clamp(10px, 1.4vw, 16px);
+    }
+
+    .bank-naglowek {
+        flex-direction: column;
+        justify-content: center;
+        gap: 8px;
+        padding-bottom: clamp(8px, 1vh, 12px);
+        border-bottom: 1px solid var(--rozdzielacz);
+    }
+
+    .bank-status {
+        display: inline-flex;
+        margin-left: 0;
+        padding: 5px 10px;
+        font-size: 0.7rem;
+    }
+
+    .bank-dlug {
+        flex: 1 1 auto;
+        flex-direction: column;
+        align-items: center;
+        gap: 6px;
+    }
+
+    .bank-dlug-etykieta {
+        display: block;
+        font-size: 0.8rem;
+    }
+
+    .bank-dlug-kwota {
+        max-width: 100%;
+        font-size: clamp(0.78rem, 1.7vw, 1rem);
+    }
+
+    .bank-postep {
+        display: flex;
+    }
+
+    .bank-postep-opis {
+        flex-direction: column;
+        align-items: center;
+        gap: 4px;
+        font-size: 0.72rem;
+        text-align: center;
+    }
+
+    .bank-dostepne {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+    }
+
+    .bank-dostepne-etykieta {
+        font-size: 0.68rem;
+    }
+
+    #bank-kafelek-procent {
+        white-space: normal;
+        text-align: center;
+    }
+}

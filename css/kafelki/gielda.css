@@ -113,10 +113,16 @@
     border-radius: 6px;
     padding: clamp(5px, 0.6vh, 6px) clamp(9px, 1vh, 10px);
     cursor: pointer;
-    font-size: clamp(0.75rem, min(3vw, 1.5vh), 1.3rem);
+    font-size: clamp(0.65rem, min(2.6vw, 1.4vh), 1.3rem);
     font-weight: 700;
     letter-spacing: 0.5px;
     transition: all 0.2s ease;
+}
+
+#kup-sprzedaj{
+    display: flex;
+    justify-content: space-between;
+    gap: clamp(3px, 0.6vw, 6px);
 }
 
 .przycisk-wymiana:active {
