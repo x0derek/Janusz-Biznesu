@@ -1,7 +1,7 @@
 import { utworzPopup } from './popup.js';
 import { podepnijWyborMotywu } from '../motyw.js';
 import { pokazSnackbar } from './snackbar-popup.js';
-import { pokazSuccessbarPoOdswiezeniu } from './successbar-popup.js';
+import { pokazSuccessbar, pokazSuccessbarPoOdswiezeniu } from './successbar-popup.js';
 import { pobierzWalute, ustawWalute } from '../waluta.js';
 import { pokazPotwierdzenie } from './porwierdzenie.js';
 
@@ -84,9 +84,9 @@ import { pokazPotwierdzenie } from './porwierdzenie.js';
                     });
                     const tekst = (await odpowiedz.text()).trim();
                     console.log('Zapis zdjęcia:', odpowiedz.status, tekst);
+                    pokazSuccessbar('Zmieniono zdjęcie profilowe.');
                     if (!odpowiedz.ok || tekst !== 'OK') throw new Error(tekst);
-                } catch (blad) {
-                    console.error(blad);
+                } catch (_) {
                     pokazSnackbar('Zdjęcie zmieniono lokalnie, ale nie udało się zapisać go na koncie.');
                 }
             });
