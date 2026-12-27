@@ -52,8 +52,8 @@
 
 .uzytkownik-gielda-info {
     display: flex;
-    width: 100%;
-    font-size: clamp(0.65rem, min(2.4vw, 1.2vh), 1.7rem);
+    align-items: center;
+    font-size: clamp(0.85rem, min(3.4vw, 1.9vh), 1.7rem);
     color: var(--info);
     white-space: nowrap;
 }
@@ -157,7 +157,6 @@
     margin-bottom: calc(0px - clamp(4px, 0.8vh, 8px));
     display: flex;
     gap: 6px;
-    overflow-y: auto;
 }
 
 #przyciski-wyboru-gieldy::-webkit-scrollbar-button {
@@ -169,18 +168,14 @@
 .przycisk-wyboru-gieldy {
     -webkit-appearance: none;
     appearance: none;
-    flex: 0 0 auto;
-    min-height: clamp(30px, 4vh, 36px);
-    direction: ltr;
-    padding: 5px clamp(8px, 1vw, 10px);
+    padding: clamp(5px, 0.6vh, 6px) clamp(9px, 1vh, 10px);
     border: 1px solid var(--przycisk-border);
-    border-radius: 8px;
+    border-radius: 6px;
     background: var(--przycisk-bg);
     color: var(--przycisk);
-    font-size: clamp(0.7rem, min(3vw, 1.5vh), 0.95rem);
-    font-weight: 700;
+    font-size: clamp(0.6rem, min(1.7vw, 1.4vh), 1.2rem);
+    font-weight: 600;
     line-height: 1;
-    letter-spacing: 0.04em;
     white-space: nowrap;
     cursor: pointer;
     transition: all 0.2s ease;
@@ -227,19 +222,23 @@
     }
 }
 
-@media (max-width: 480px) {
-    .gielda-cena {
+@media (max-width: 900px) and (min-width: 700px){
+    #posiadasz{
         display: none;
     }
+}
+
+@media (max-width: 390px){
+    #posiadasz{
+        display: none;
+    }
+}
+
+@media (max-width: 480px) {
 
     .panel-kontrolny-marketu {
-        flex-direction: column;
         align-items: stretch;
         gap: 4px;
-    }
-
-    .uzytkownik-gielda-info {
-        font-size: 0.75rem;
     }
 
     .gielda-przyciski {
