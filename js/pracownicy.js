@@ -1,5 +1,6 @@
 import { bank } from './pieniadze.js';
 import { formatujWalute } from './waluta.js';
+import { gotowyZapis, zapiszStanLokalnie } from './zapis.js';
 
 const KLUCZ_PRACOWNICY = "Pracownicy";
 const KLUCZ_ZARZAD = "Zarzad";
@@ -74,6 +75,7 @@ function zapiszPracownikow() {
         doZapisu[p.id] = p.poziom;
     });
     localStorage.setItem(KLUCZ_PRACOWNICY, JSON.stringify(doZapisu));
+    zapiszStanLokalnie();
 }
 
 function zapiszZarzad() {
@@ -82,6 +84,7 @@ function zapiszZarzad() {
         doZapisu[osoba.id] = osoba.poziom;
     });
     localStorage.setItem(KLUCZ_ZARZAD, JSON.stringify(doZapisu));
+    zapiszStanLokalnie();
 }
 
 function obliczKoszt(pracownik) {
@@ -178,7 +181,8 @@ function renderujPracownikow() {
 
 }
 
-document.addEventListener('DOMContentLoaded', () => {
+document.addEventListener('DOMContentLoaded', async () => {
+    await gotowyZapis;
     wczytajPracownikow();
     wczytajZarzad();
     renderujPracownikow();

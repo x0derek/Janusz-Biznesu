@@ -4,6 +4,14 @@ import { pokazSnackbar } from './snackbar-popup.js';
 import { pokazSuccessbar, pokazSuccessbarPoOdswiezeniu } from './successbar-popup.js';
 import { pobierzWalute, ustawWalute } from '../waluta.js';
 import { pokazPotwierdzenie } from './porwierdzenie.js';
+import {
+    gotowyZapis,
+    zapiszTeraz,
+    wyczyscZapisLokalny,
+    wyczyscZapisSerwerowy
+} from '../zapis.js';
+
+await gotowyZapis;
 
 (() => {
     const popup = document.getElementById('uzytkownik-popup');
@@ -114,6 +122,7 @@ import { pokazPotwierdzenie } from './porwierdzenie.js';
 
         document.getElementById('wyloguj')?.addEventListener('click', async () => {
             try {
+                await zapiszTeraz();
                 const odpowiedz = await fetch('php/wyloguj.php');
                 if (!odpowiedz.ok) throw new Error('Nie udało się wylogować.');
                 pokazSuccessbarPoOdswiezeniu('Wylogowano pomyślnie.');
@@ -133,10 +142,15 @@ import { pokazPotwierdzenie } from './porwierdzenie.js';
 
         if (!potwierdzono) return;
 
-        ['Portfel', 'Pracownicy', 'Mieszkania', 'JanuszBiznesu-Nazwa']
-            .forEach(klucz => localStorage.removeItem(klucz));
-        pokazSuccessbarPoOdswiezeniu('Postęp gry został zresetowany.');
-        window.location.reload();
+        try {
+            await wyczyscZapisSerwerowy();
+            wyczyscZapisLokalny();
+            pokazSuccessbarPoOdswiezeniu('Postęp gry został zresetowany.');
+            window.location.reload();
+        } catch (blad) {
+            console.error('Nie udało się zresetować zapisu gry.', blad);
+            pokazSnackbar('Nie udało się zresetować gry. Spróbuj ponownie.');
+        }
     });
 
     document.getElementById('usun-konto')?.addEventListener('click', async () => {
@@ -152,8 +166,8 @@ import { pokazPotwierdzenie } from './porwierdzenie.js';
             const odpowiedz = await fetch('php/usun-konto.php', { method: 'POST' });
             const tekst = (await odpowiedz.text()).trim();
             if (!odpowiedz.ok || tekst !== 'OK') throw new Error(tekst);
-            ['Portfel', 'Pracownicy', 'Mieszkania', 'JanuszBiznesu-Nazwa']
-                .forEach(klucz => localStorage.removeItem(klucz));
+            wyczyscZapisLokalny();
+            localStorage.removeItem('JanuszBiznesu-ZdjecieProfilowe');
             pokazSuccessbarPoOdswiezeniu('Konto zostało usunięte.');
             window.location.reload();
         } catch (blad) {

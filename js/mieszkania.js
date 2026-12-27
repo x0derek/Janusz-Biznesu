@@ -1,5 +1,6 @@
 import { bank } from './pieniadze.js';
 import { formatujWalute } from './waluta.js';
+import { gotowyZapis, zapiszStanLokalnie } from './zapis.js';
 
 const KLUCZ_MIESZKAN = 'Mieszkania';
 const OBRAZ_PRODUKTU = 'obrazy/pieniadze/prop-stack.svg';
@@ -66,6 +67,7 @@ function zapiszProdukty() {
         zapis[produkt.id] = produkt.poziom;
     });
     localStorage.setItem(KLUCZ_MIESZKAN, JSON.stringify(zapis));
+    zapiszStanLokalnie();
 }
 
 function renderujProdukty() {
@@ -107,7 +109,8 @@ function renderujProdukty() {
     }).join('');
 }
 
-document.addEventListener('DOMContentLoaded', () => {
+document.addEventListener('DOMContentLoaded', async () => {
+    await gotowyZapis;
     wczytajProdukty();
     renderujProdukty();
 

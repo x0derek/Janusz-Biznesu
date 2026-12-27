@@ -1,6 +1,9 @@
 import { bank } from '../pieniadze.js';
 import { utworzPopup } from './popup.js';
 import { formatujWalute } from '../waluta.js';
+import { gotowyZapis, zapiszStanLokalnie } from '../zapis.js';
+
+await gotowyZapis;
 
 const KLUCZ_ZAPISU = 'Zadania';
 const CEL_ZAKUPOW = 10;
@@ -38,6 +41,7 @@ if (zapisanyStan) {
 
 function zapiszStan() {
     localStorage.setItem(KLUCZ_ZAPISU, JSON.stringify(stan));
+    zapiszStanLokalnie();
 }
 
 function ustawPostep(pasek, postep, cel) {

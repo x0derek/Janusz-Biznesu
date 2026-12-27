@@ -1,9 +1,11 @@
 import { bank } from './pieniadze.js';
 import { formatujWalute } from './waluta.js';
+import { gotowyZapis, zapiszStanLokalnie } from './zapis.js';
 
 const MIN_ODSTEPU_WYDARZEN = 180_000;
 const MAX_ODSTEPU_WYDARZEN = 420_000;
 const CZAS_TRWANIA_BOOSTU = 30_000;
+const KLUCZ_WYDARZEN = 'Wydarzenia';
 
 export const mnoznikiWydarzen = {
     zakup: 1,
@@ -11,15 +13,62 @@ export const mnoznikiWydarzen = {
 };
 
 const timeryBoostow = {};
+const terminyBoostow = {};
+
+await gotowyZapis;
+
+function zapiszBoosty() {
+    const zapis = {};
+    Object.keys(mnoznikiWydarzen).forEach(nazwa => {
+        if (terminyBoostow[nazwa] > Date.now()) {
+            zapis[nazwa] = {
+                mnoznik: mnoznikiWydarzen[nazwa],
+                wygasa: terminyBoostow[nazwa]
+            };
+        }
+    });
+    localStorage.setItem(KLUCZ_WYDARZEN, JSON.stringify(zapis));
+    zapiszStanLokalnie();
+}
 
 function ustawBoost(nazwa, mnoznik) {
     window.clearTimeout(timeryBoostow[nazwa]);
     mnoznikiWydarzen[nazwa] = mnoznik;
+    terminyBoostow[nazwa] = Date.now() + CZAS_TRWANIA_BOOSTU;
     timeryBoostow[nazwa] = window.setTimeout(() => {
         mnoznikiWydarzen[nazwa] = 1;
         delete timeryBoostow[nazwa];
+        delete terminyBoostow[nazwa];
+        zapiszBoosty();
     }, CZAS_TRWANIA_BOOSTU);
+    zapiszBoosty();
 }
+
+try {
+    const zapisaneBoosty = JSON.parse(localStorage.getItem(KLUCZ_WYDARZEN) || '{}');
+    Object.entries(zapisaneBoosty).forEach(([nazwa, boost]) => {
+        if (!Object.hasOwn(mnoznikiWydarzen, nazwa)
+            || !boost
+            || !Number.isFinite(boost.mnoznik)
+            || boost.mnoznik <= 0
+            || !Number.isFinite(boost.wygasa)) {
+            return;
+        }
+        const pozostalo = boost.wygasa - Date.now();
+        if (pozostalo <= 0) return;
+        mnoznikiWydarzen[nazwa] = boost.mnoznik;
+        terminyBoostow[nazwa] = boost.wygasa;
+        timeryBoostow[nazwa] = window.setTimeout(() => {
+            mnoznikiWydarzen[nazwa] = 1;
+            delete timeryBoostow[nazwa];
+            delete terminyBoostow[nazwa];
+            zapiszBoosty();
+        }, pozostalo);
+    });
+} catch (error) {
+    console.error('Nie udało się odczytać zapisanych mnożników wydarzeń.', error);
+}
+zapiszBoosty();
 
 const mozliweWydarzenia = [
     {
@@ -107,7 +156,7 @@ function wylosujWydarzenie() {
     dodajDoDziennika(wydarzenie.klasa, wydarzenie.uruchom());
 }
 
-document.addEventListener('DOMContentLoaded', () => {
+function inicjalizujWydarzenia() {
     let timerUruchomiony = false;
     const kontenerWydarzen = document.getElementById('wydarzenia-kontener');
 
@@ -159,4 +208,10 @@ document.addEventListener('DOMContentLoaded', () => {
 
     aktualizujWydarzenia();
     bank.onAktualizacja(aktualizujWydarzenia);
-});
+}
+
+if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', inicjalizujWydarzenia, { once: true });
+} else {
+    inicjalizujWydarzenia();
+}
