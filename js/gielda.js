@@ -3,8 +3,10 @@ import { mnoznikiWydarzen } from './wydarzenia.js';
 import { zarejestrujZakup } from './popupy/zadania-popup.js';
 import { pokazSnackbar } from './popupy/snackbar-popup.js';
 import { pobierzSymbolWaluty, pobierzWalute, przewalutowanie } from './waluta.js';
+import { gotowyZapis, zapiszStanLokalnie } from './zapis.js';
 
-document.addEventListener('DOMContentLoaded', () => {
+async function inicjalizujGielde() {
+    await gotowyZapis;
     let aktualnyRynek = 'XAG';
     const aktywa = {
         XAG: { ilosc: 0, sredniaCena: 0 },
@@ -13,6 +15,23 @@ document.addEventListener('DOMContentLoaded', () => {
         ZLOTO: { ilosc: 0, sredniaCena: 0 },
         KGHM: { ilosc: 0, sredniaCena: 0 }
     };
+    try {
+        const zapisaneAktywa = JSON.parse(localStorage.getItem('Aktywa') || '{}');
+        Object.keys(aktywa).forEach(nazwa => {
+            const zapis = zapisaneAktywa[nazwa];
+            if (zapis && Number.isFinite(zapis.ilosc) && zapis.ilosc >= 0
+                && Number.isFinite(zapis.sredniaCena) && zapis.sredniaCena >= 0) {
+                aktywa[nazwa] = zapis;
+            }
+        });
+    } catch (error) {
+        console.error('Nie udało się odczytać zapisanych aktywów giełdowych.', error);
+    }
+
+    function zapiszAktywa() {
+        localStorage.setItem('Aktywa', JSON.stringify(aktywa));
+        zapiszStanLokalnie();
+    }
 
     const rynki = {
         XAG: { etykieta: 'XAG' },
@@ -504,6 +523,7 @@ document.addEventListener('DOMContentLoaded', () => {
         aktywo.sredniaCena =
             (aktywo.ilosc * aktywo.sredniaCena + koszt) / nowaIlosc;
         aktywo.ilosc = nowaIlosc;
+        zapiszAktywa();
         zarejestrujZakup();
         aktualizujInterfejs();
     });
@@ -525,8 +545,15 @@ document.addEventListener('DOMContentLoaded', () => {
         bank.dodaj(ilosc * aktualnaCena() * mnoznikiWydarzen.sprzedaz);
         aktywo.ilosc = zaokraglijIlosc(aktywo.ilosc - ilosc);
         if (aktywo.ilosc === 0) aktywo.sredniaCena = 0;
+        zapiszAktywa();
         aktualizujInterfejs();
     });
 
     aktualizujInterfejs();
-});
+}
+
+if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', inicjalizujGielde, { once: true });
+} else {
+    void inicjalizujGielde();
+}

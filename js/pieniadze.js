@@ -1,4 +1,5 @@
 import { pobierzSymbolWaluty, pobierzWalute, przewalutowanie } from './waluta.js';
+import { gotowyZapis, zapiszStanLokalnie } from './zapis.js';
 
 const KLUCZ_ZAPISU = "Portfel"
 const OKRES_ODSETEK = 10 * 60 * 1000;
@@ -280,6 +281,7 @@ export const bank = {
             pozyczki: this.pozyczki,
             limitPozyczek: this.limitPozyczek
         }));
+        zapiszStanLokalnie();
     },
 
     wczytaj() {
@@ -312,7 +314,8 @@ export const bank = {
     }
 };
 
-document.addEventListener('DOMContentLoaded', () => {
+document.addEventListener('DOMContentLoaded', async () => {
+    await gotowyZapis;
     bank.wczytaj();
 });
 

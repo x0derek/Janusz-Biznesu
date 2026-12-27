@@ -1,11 +1,12 @@
+import { pobierzSesje } from '../zapis.js';
+
 export async function sprawdzSesje() {
     try {
         const obrazek = document.querySelector('.uzytkownik > img');
         const lokalneZdjecie = localStorage.getItem('JanuszBiznesu-ZdjecieProfilowe');
         if (lokalneZdjecie && obrazek) obrazek.src = `obrazy/pracownicy/${lokalneZdjecie}`;
 
-        const odp = await fetch('php/status.php', { cache: 'no-store' });
-        const dane = await odp.json();
+        const dane = await pobierzSesje();
         const zalogowany = dane.zalogowany;
 
         const gorny = document.getElementById('gorny-panel');
