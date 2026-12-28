@@ -7,8 +7,13 @@ const OBRAZ_PRODUKTU = 'obrazy/pieniadze/prop-stack.svg';
 const KURCZAK = 'obrazy/produkty/kurczak.svg';
 const MASLO = 'obrazy/produkty/maslo.svg';
 const CHLEB = 'obrazy/produkty/chleb.svg';
+const BANAN = 'obrazy/produkty/banan.svg';
 const DOM = 'obrazy/produkty/dom.svg';
 const MIESZKANIE = 'obrazy/produkty/mieszkanie.svg';
+const KOMPUTER = 'obrazy/produkty/komputer.svg';
+const LAPTOP = 'obrazy/produkty/laptop.svg';
+const MONITOR = 'obrazy/produkty/monitor.svg';
+const SERWER = 'obrazy/produkty/serwer.svg';
 const MNOZNIK_DOCHODU = 0.1;
 const kategorie = {
     mieszkania: [
@@ -21,13 +26,13 @@ const kategorie = {
         { id: 'kurczak', nazwa: 'Kurczak', koszt: 10, dochod: 0.1, poziom: 0, obraz: KURCZAK },
         { id: 'maslo', nazwa: 'Masło', koszt: 25, dochod: 0.2, poziom: 0, obraz: MASLO },
         { id: 'chleb', nazwa: 'Chleb', koszt: 50, dochod: 0.5, poziom: 0, obraz: CHLEB },
-        { id: 'koszyk-produktow', nazwa: 'Koszyk produktów', koszt: 150, dochod: 2, poziom: 0, obraz: OBRAZ_PRODUKTU }
+        { id: 'banan', nazwa: 'Banan', koszt: 150, dochod: 2, poziom: 0, obraz: BANAN }
     ],
     elektronika: [
-        { id: 'komputer-uzywany', nazwa: 'Używany komputer', koszt: 500, dochod: 5, poziom: 0, obraz: OBRAZ_PRODUKTU },
-        { id: 'laptop', nazwa: 'Laptop', koszt: 3000, dochod: 40, poziom: 0, obraz: OBRAZ_PRODUKTU },
-        { id: 'komputer-gamingowy', nazwa: 'Komputer gamingowy', koszt: 15000, dochod: 300, poziom: 0, obraz: OBRAZ_PRODUKTU },
-        { id: 'serwerownia', nazwa: 'Serwerownia', koszt: 100000, dochod: 2500, poziom: 0, obraz: OBRAZ_PRODUKTU }
+        { id: 'komputer', nazwa: 'Komputer', koszt: 500, dochod: 5, poziom: 0, obraz: KOMPUTER },
+        { id: 'laptop', nazwa: 'Laptop', koszt: 3000, dochod: 40, poziom: 0, obraz: LAPTOP },
+        { id: 'monitor', nazwa: 'Monitor', koszt: 15000, dochod: 300, poziom: 0, obraz: MONITOR },
+        { id: 'serwerownia', nazwa: 'Serwerownia', koszt: 100000, dochod: 2500, poziom: 0, obraz: SERWER }
     ]
 };
 
