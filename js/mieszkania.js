@@ -9,7 +9,9 @@ const MASLO = 'obrazy/produkty/maslo.svg';
 const CHLEB = 'obrazy/produkty/chleb.svg';
 const BANAN = 'obrazy/produkty/banan.svg';
 const DOM = 'obrazy/produkty/dom.svg';
-const MIESZKANIE = 'obrazy/produkty/mieszkanie.svg';
+const MIESZKANIE = 'obrazy/produkty/kawalerka.svg';
+const KAWALERKA = 'obrazy/produkty/willa.svg';
+const WILLA = 'obrazy/produkty/mieszkanie.svg';
 const KOMPUTER = 'obrazy/produkty/komputer.svg';
 const LAPTOP = 'obrazy/produkty/laptop.svg';
 const MONITOR = 'obrazy/produkty/monitor.svg';
@@ -17,10 +19,10 @@ const SERWER = 'obrazy/produkty/serwer.svg';
 const MNOZNIK_DOCHODU = 0.1;
 const kategorie = {
     mieszkania: [
-        { id: 'kawalerka', nazwa: 'Kawalerka', koszt: 1000, dochod: 10, poziom: 0, obraz: OBRAZ_PRODUKTU },
+        { id: 'kawalerka', nazwa: 'Kawalerka', koszt: 1000, dochod: 10, poziom: 0, obraz: KAWALERKA },
         { id: 'mieszkanie', nazwa: 'Mieszkanie', koszt: 5000, dochod: 75, poziom: 0, obraz: MIESZKANIE },
         { id: 'dom', nazwa: 'Dom', koszt: 25000, dochod: 450, poziom: 0, obraz: DOM },
-        { id: 'willa', nazwa: 'Willa', koszt: 125000, dochod: 3000, poziom: 0, obraz: OBRAZ_PRODUKTU }
+        { id: 'willa', nazwa: 'Willa', koszt: 125000, dochod: 3000, poziom: 0, obraz: WILLA }
     ],
     spozywcze: [
         { id: 'kurczak', nazwa: 'Kurczak', koszt: 10, dochod: 0.1, poziom: 0, obraz: KURCZAK },
